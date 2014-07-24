@@ -2,6 +2,8 @@ Based on Buildroot's http://git.buildroot.net/buildroot/tree/package/perf/perf.m
 
 ```bash
 cd tools/perf
-ARCH=arc CROSS_COMPILE=arc-linux-uclibc- make NO_LIBAUDIT=1 NO_NEWT=1 NO_GTK2=1 NO_LIBPERL=1 NO_LIBPYTHON=1 \
+export ARCH=arc
+export CROSS_COMPILE=arc-linux-uclibc-
+make NO_LIBAUDIT=1 NO_NEWT=1 NO_GTK2=1 NO_LIBPERL=1 NO_LIBPYTHON=1 \
 WERROR=0 ASCIIDOC= NO_BACKTRACE=1 NO_LIBELF=1 NO_DWARF=1
 ```
