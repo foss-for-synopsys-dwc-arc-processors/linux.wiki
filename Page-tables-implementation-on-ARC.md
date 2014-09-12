@@ -34,9 +34,9 @@ Basic concept is as follows (let's consider page size is 8kB):
 
 4. This saves us a lot of CPU cycles when zeroing PTE page (256 vs 2048 "ST 0, [mem]") on its allocation.
 
-https://github.com/foss-for-synopsys-dwc-arc-processors/linux-v2/blob/master/arch/arc/include/uapi/asm/page.h
-
 ```C
+arch/arc/include/uapi/asm/page.h
+
 /* PAGE_SHIFT determines the page size */
 #if defined(CONFIG_ARC_PAGE_SIZE_16K)
 #define PAGE_SHIFT 14
@@ -64,8 +64,9 @@ https://github.com/foss-for-synopsys-dwc-arc-processors/linux-v2/blob/master/arc
 #define PAGE_MASK	(~(PAGE_SIZE-1))
 ```
 
-https://github.com/foss-for-synopsys-dwc-arc-processors/linux-v2/blob/master/arch/arc/include/asm/pgtable.h
 ```C
+arch/arc/include/asm/pgtable.h
+
 /****************************************************************
  * Page Table Lookup split
  *
