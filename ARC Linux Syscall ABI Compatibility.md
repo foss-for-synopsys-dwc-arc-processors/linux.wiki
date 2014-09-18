@@ -39,21 +39,21 @@ By definition ABI v2 was not backward-compatible, meaning that a GNU 4.4-based t
 A run-time ABI version check was introduced to make the transition as easy as possible.  The GNU 4.4 tools explicitly tagged ELF binaries with syscall ABI version 2 in ELF header e_flags, as shown in the following snippet:
 
 ```bash
-    arc-linux-uclibc-readelf -h busybox_dyn_v2_old  | grep Flags
-     Flags:                             0x3, ARC700, legacy syscall ABI
-                                        ^^^^^^
-    arc-linux-uclibc-readelf -h busybox_dyn_v2_chk | grep Flags
-      Flags:                             0x23, ARC700, v2 syscall ABI
-                                        ^^^^^^
+arc-linux-uclibc-readelf -h busybox_dyn_v2_old  | grep Flags
+Flags:                             0x3, ARC700, legacy syscall ABI
+                                   ^^^^^^
+arc-linux-uclibc-readelf -h busybox_dyn_v2_chk | grep Flags
+Flags:                             0x23, ARC700, v2 syscall ABI
+                                   ^^^^^^
 ```
 
 The 3.2 kernel ensured that any userspace program trying to run had “v2” in its ELF header.  If not, the application was likely built with older tools and the kernel pro-actively terminated it to prevent random runtime crashes, and printed the following message to the console:
 
 ```bash
-    [ARCLinux]$ /mnt/arc/ltp/testcases/bin/mmap01
-    ABI mismatch - you need newer toolchain
-    ABI mismatch - you need newer toolchain
-    Segmentation fault
+[ARCLinux]$ /mnt/arc/ltp/testcases/bin/mmap01
+ABI mismatch - you need newer toolchain
+ABI mismatch - you need newer toolchain
+Segmentation fault
 ```
 
 ## 3.2. ABI v3
