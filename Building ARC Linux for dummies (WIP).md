@@ -1,10 +1,10 @@
 A minimal Designware ARC Linux system requires the following:
 
-* ARC Linux kernel (OS itself) built for a specific ISA (ARcompact/ARCv2) and corresponding supported platform (SDP Boards, nSIM based virtual platform...)
-* A rootfs (root file system) containing init program, command shell and essential utilities (mount, ls etc) which are executed by the kernel after bootup
+* ARC Linux kernel (OS itself) built for a specific ISA (ARCompact/ARCv2) and corresponding supported platform (SDP Boards, nSIM based virtual platform...)
+* A rootfs (root file system) containing system libraries (libc, libm ...), system programs (init, shell ...) and utilities (mount, ls ...) which are executed after bootup
 * Host GNU tool-chain to generate one/both of the above from the corresponding sources: essentially to cross-compile anything to run for ARC on typical x86 host
 
-ARC Linux is typically built with initramfs i.e. the root file system embedded within kernel image at build time given the typical minimal boot environment.
+ARC Linux is typically built with initramfs i.e. the rootfs embedded within kernel image at build time given the typical minimal boot environment.
 * lack of external storage peripherals (which would otherwise host the rootfs file system)
 * lack of boot loader (which would otherwise notify kernel of the root fs continer/path)
 
