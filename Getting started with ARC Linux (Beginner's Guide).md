@@ -1,7 +1,7 @@
 A minimal Designware ARC Linux system requires the following:
 
-* ARC Linux kernel (OS itself) built for a specific ISA (ARCompact/ARCv2) and corresponding supported platform (SDP Boards, nSIM based virtual platform...)
-* A rootfs (root file system) containing system libraries (libc, libm ...), system programs (init, shell ...) and utilities (mount, ls ...) which are executed after bootup
+* Linux kernel built for a specific ISA (ARCompact/ARCv2) and corresponding supported platform (SDP Boards, nSIM based virtual platform...)
+* rootfs (root file system) containing system libraries (libc, libm ...), system programs (init, shell ...) and utilities (mount, ls ...) which are executed after bootup
 * Host GNU tool-chain to generate one/both of the above from the corresponding sources: essentially to cross-compile anything to run for ARC on typical x86 host
 
 ARC Linux is typically built with initramfs i.e. the rootfs embedded within kernel image at build time given the typical minimal boot environment.
@@ -12,35 +12,35 @@ There are two ways to build a Linux system for ARC Cores with GNU tools:
     using Buildroot
     manually
 
-Buildroot is click-n-go system and recommended for new Linux users to  quickly try out ARC Linux, skipping lot of details under the hood. Manual build is opted by advanced users who need specific versions or build configurations of tool chain, uClibc, kernel.
+Buildroot is click-n-go system and recommended for new Linux users to  quickly try out ARC Linux, skipping lot of details under the hood. Manual build is opted by advanced users who need specific versions or build configurations of tool-chain, uClibc, kernel.
 
 Buildroot
 
-Buildroot is an open source project (essentially set of smart Makefiles) that automates the process of (optionally) building a tool-chain, downloading and cross-compiling various packages (including the kernel) and combining those into a binary image which can be run.
+Buildroot is an open source project (essentially set of smart Makefiles) that automates the process of (optionally) building a tool-chain, downloading and cross-compiling various packages (including the kernel) and combining those into a binary image which can be run on target.
 
-To use buildroot, the ARC Buildroot repository (upstream doesn't support HS38 Processors yet) needs to be fetched first
+To use buildroot, fetch its repository (upstream ARC support doesn't include the HS38 Processors yet, so this is @ ARC github)
 
 $ git clone git//github.com:foss-for-synopsys-dwc-arc-processors/buildroot.git
 $ cd buildroot
 $ make axs103_defconfig  # Configures system for ARC HS processor (ARC AXS103 SDP FPGA board)
             OR
-$ make axs101_defconfig  # Configures system for ARC700 processor (ARC AXS101 SDP board)
+$ make axs101_defconfig  # Configures system for ARC700 processor (ARC AXS101 SDP CPU board)
 $ make
 
 After a few hours, kernel with built-in initramfs is generated at output/images/vmlinux
 
 Manual Build
 
-In this method one/more of ARC Linux system components are built or available prebuilt versions are used.
+In this method the ARC Linux system components are built explicitly (or prebuilt versions are used).
 
-1. Availability of ARC GNU tool-chain
+1. ARC GNU tool-chain
 1a. Prebuilt toolchain (for xxx) can be downloaded from
 1b. For building your own tool-chain refer to < URL of README.md >
 
-Assuming tool-chain is installed at INSTALL_ROOT, add it's bin folder to PATH
+Assuming tool-chain is installed at INSTALL_ROOT, add its bin folder to PATH
 $ export PATH=/abs-path-to-gnu-tools/bin:$PATH
 
-2. Availability of minimal root file system (for use as initramfs)
+2. Root file system (for use as initramfs)
 
 Download the prebuilt rootfs from github
 
