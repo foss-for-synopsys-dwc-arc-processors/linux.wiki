@@ -23,9 +23,11 @@ To use buildroot, fetch its repository (upstream ARC support doesn't include the
 ```bash
 $ git clone git://github.com:foss-for-synopsys-dwc-arc-processors/buildroot.git
 $ cd buildroot
-$ make axs103_defconfig  # Configures system for ARC HS processor (ARC AXS103 SDP FPGA board with multi-core ARC HS CPU)
+$ make axs103_defconfig  # Configures system for AXS103 SDP FPGA board (single-core ARC HS CPU)
             OR
-$ make axs101_defconfig  # Configures system for ARC700 processor (ARC AXS101 SDP CPU board with ARC 770D CPU)
+$ make axs103_smp_defconfig  # Configures system for AXS103 SDP FPGA board (multi-core ARC HS CPU)
+            OR
+$ make axs101_defconfig  # Configures system for ARC AXS101 SDP board: (ARC 770D CPU)
 $ make
 ```
 After build process is finished, kernel with built-in initramfs is generated at output/images/vmlinux.
