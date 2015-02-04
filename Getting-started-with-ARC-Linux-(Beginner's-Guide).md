@@ -21,7 +21,7 @@ Buildroot is an open source project (essentially set of smart Makefiles) that au
 
 To use buildroot, fetch its repository (upstream ARC support doesn't include the HS38 Processors yet, so this is @ ARC github)
 ```bash
-$ git clone git://github.com:foss-for-synopsys-dwc-arc-processors/buildroot.git
+$ git clone git://github.com/foss-for-synopsys-dwc-arc-processors/buildroot.git
 $ cd buildroot
 $ make axs103_defconfig  # Configures system for AXS103 SDP FPGA board (single-core ARC HS CPU)
             OR
