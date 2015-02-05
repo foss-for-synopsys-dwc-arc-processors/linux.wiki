@@ -1,21 +1,34 @@
+# Simulation
+## Instruction-set simulator (olde good MDB's built-in)
+####  ARC770 defaut configuration (matches "nsim_700_defconfig")
+```bash
+mdb -sim -a7 -mmu -Xmpy -toggle=deadbeef=1 -icache=16384,64,2,o -dcache=16384,64,4,o -simextp=SCDIR/bin/termsim,term_base=0xc0fc1000,term_port=1,term_int_vector=5,term_tcpport=+0 -memalloc=0x14000000 -on=enable_exceptions -core4 -mmuv3 -prop=icache_version=3 -prop=dcache_version=3 -prop=jtlb_ways=2 -prop=mmu_pagesize=8192 vmlinux
+```
+## nSIM via MDB
+####  ARC770 defaut configuration (matches "nsim_700_defconfig")
+```bash
+mdb -a7 -nsim -Xlib -prop=nsim_mmu=3 -Xtimer0 -Xtimer1 -icache=16384,64,2,o -dcache=32768,64,4,o -prop=cpunum=0 -prop=nsim_mem-dev=uart0 -prop=nsim_isa_atomic_option=1 -prop=nsim_isa_num_actionpoints=8 -prop=nsim_isa_aps_feature=1 vmlinux
+```
+
+# Real hardware (ASIC/FPGA) via JTAG
 ## Command lines
 * Single-core (either single-core HW or the first core of multi-core HW)
 ```bash
-# Ashling Opella-XD
+### Ashling Opella-XD
 mdb -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -nooptions -OK -memxfersize=0x8000 vmlinux
 
-# Digilent
+### Digilent
 mdb -digilent -prop=dig_speed=10000000 vmlinux
 ```
 
 * Dual-core SMP (first 2 cores of mutil-core HW)
 ```bash
-# Ashling Opella-XD
+### Ashling Opella-XD
 mdb -pset=1 -psetname=core0 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -memxfersize=0x8000 vmlinux
 mdb -pset=2 -psetname=core1 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 vmlinux
 mdb -multifiles=core0,core1 -OK
 
-# Digilent
+### Digilent
 mdb -pset=1 -psetname=core0 -digilent -prop=dig_speed=10000000 vmlinux
 mdb -pset=2 -psetname=core1 -digilent -prop=download=2 vmlinux
 mdb -multifiles=core0,core1 -OK
@@ -23,14 +36,14 @@ mdb -multifiles=core0,core1 -OK
 
 * Quad-core SMP (first 4 cores of mutil-core HW)
 ```bash
-# Ashling Opella-XD
+### Ashling Opella-XD
 mdb -pset=1 -psetname=core0 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -memxfersize=0x8000 vmlinux
 mdb -pset=2 -psetname=core1 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 vmlinux
 mdb -pset=3 -psetname=core2 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 vmlinux
 mdb -pset=4 -psetname=core3 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 vmlinux
 mdb -multifiles=core0,core1,core2,core3 -OK
 
-# Digilent
+### Digilent
 mdb -pset=1 -psetname=core0 -digilent -prop=dig_speed=10000000 vmlinux
 mdb -pset=2 -psetname=core1 -digilent -prop=download=2 vmlinux
 mdb -pset=3 -psetname=core2 -digilent -prop=download=2 vmlinux
