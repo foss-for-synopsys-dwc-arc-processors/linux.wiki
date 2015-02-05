@@ -10,6 +10,11 @@ mdb -sim -a7 -mmu -Xmpy -toggle=deadbeef=1 -icache=16384,64,2,o -dcache=16384,64
 mdb -a7 -nsim -Xlib -prop=nsim_mmu=3 -Xtimer0 -Xtimer1 -icache=16384,64,2,o -dcache=32768,64,4,o -prop=cpunum=0 -prop=nsim_mem-dev=uart0 -prop=nsim_isa_atomic_option=1 -prop=nsim_isa_num_actionpoints=8 -prop=nsim_isa_aps_feature=1 vmlinux
 ```
 
+### ARC HS38 default configuration (matches "nsim_hs_defconfig")
+```bash
+mdb -arcv2hs -nsim -Xlib -prop=nsim_mmu=4 -Xtimer0 -Xtimer1 -icache=16384,64,2,o -dcache=32768,64,4,o -prop=cpunum=0 -prop=nsim_mem-dev=uart0 -prop=nsim_isa_atomic_option=1 -prop=nsim_isa_num_actionpoints=8 -prop=nsim_isa_aps_feature=1 vmlinux
+```
+
 # Real hardware (ASIC/FPGA) via JTAG
 ## Command lines
 * Single-core (either single-core HW or the first core of multi-core HW)
