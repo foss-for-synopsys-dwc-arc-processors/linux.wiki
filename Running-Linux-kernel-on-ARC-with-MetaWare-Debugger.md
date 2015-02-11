@@ -26,7 +26,7 @@ mdb -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -nooptions 
 mdb -digilent -prop=dig_speed=10000000 vmlinux
 ```
 
-* Dual-core SMP (first 2 cores of mutil-core HW)
+* Dual-core SMP (first 2 cores of multi-core HW)
 ```bash
 ### Ashling Opella-XD
 mdb -pset=1 -psetname=core0 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -memxfersize=0x8000 vmlinux
@@ -39,7 +39,7 @@ mdb -pset=2 -psetname=core1 -digilent -prop=download=2 vmlinux
 mdb -multifiles=core0,core1 -OK
 ```
 
-* Quad-core SMP (first 4 cores of mutil-core HW)
+* Quad-core SMP (first 4 cores of multi-core HW)
 ```bash
 ### Ashling Opella-XD
 mdb -pset=1 -psetname=core0 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -memxfersize=0x8000 vmlinux
