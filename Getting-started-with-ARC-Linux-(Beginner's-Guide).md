@@ -32,6 +32,23 @@ These distributions have pretty long life cycle (Ubuntu 14.04 will be supported 
 
 Buildroot is an open source project (essentially set of smart Makefiles) that automates the process of (optionally) building a tool-chain, downloading and cross-compiling various packages (including the kernel) and combining those into a binary image which can be run on target.
 
+## Prerequisites
+
+Please refer to Buildroot documentation and in particular section [System requirements](http://buildroot.uclibc.org/downloads/manual/manual.html#requirement) that lists mandatory and optional packages needed for successful completion of Buildroot execution.
+
+Depending on Linux distribution installed on development host procedure of package installation will differ.
+On RedHat-based distros (RedHat, CentOS, Fedora etc) user needs to run:
+```bash
+yum install -y subversion binutils bzip2 gcc gcc-c++ gawk gettext flex ncurses-devel zlib-devel make patch unzip perl-ExtUtils-MakeMaker glibc glibc-devel glibc-static quilt ncurses-lib sed sdcc intltool sharutils bison wget
+```
+
+On Debian-based distros (Debian, Ubuntu, Mint etc) user needs to run:
+```bash
+sudo apt-get install build-essential subversion libncurses5-dev zlib1g-dev gawk gcc-multilib flex git-core gettext libssl-dev
+```
+
+## Getting Buildroot
+
 To use buildroot, fetch its repository (upstream ARC support doesn't include the HS38 Processors yet, so this is @ ARC github)
 ```bash
 $ git clone git://github.com/foss-for-synopsys-dwc-arc-processors/buildroot.git
