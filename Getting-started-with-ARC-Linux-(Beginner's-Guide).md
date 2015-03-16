@@ -15,6 +15,19 @@ There are two ways to build a Linux system for ARC Cores with GNU tools:
 
 Buildroot is click-n-go system and recommended for new Linux users to  quickly try out ARC Linux, skipping lot of details under the hood. Manual build is opted by advanced users who need specific versions or build configurations of tool-chain, uClibc, kernel.
 
+# Requirements
+
+Linux kernel build system is meant to be run on Linux host and because of that fact to proceed with instructions below it is necessary to have access to Linux-powered host computer (be it laptop, desktop or remote server) or virtual machine (for example VirtulBox or VMWare player).
+
+Most probably Linux host user has access to doesn't have all required software packages installed. This means that there will be a need to install new software packages on the machine which in its turn requires rood/administrator privileges. That's why for starters it might be useful and definitely it's very safe to setup virtual machine (it's possible even if user already uses Linux host).
+
+Two most popular virtual machines available free of charge are VirtualBox from Oracle ([Installing VirtualBox and extension packs](https://www.virtualbox.org/manual/ch01.html#intro-installing)) and VMWare Player ([VMware Player Documentation](https://www.vmware.com/support/pubs/player_pubs.html)).
+
+Once virtual machine is installed Linux distribution of choice has to be installed as a guest OS in virtual machine. Please follow instructions provided for your virtual machine.
+
+We recommend to use either Ubuntu LTS (as of writing this is 14.04) or CentOS 6 or 7.
+These distributions have pretty long life cycle (Ubuntu 14.04 will be supported by Canonical until April 2019, CentOS 6 will reach end of life in November 2020 and CentOS 7 in June 2024) so they will be around for quite some time and user may expect instructions below to work through all this time.
+
 #Buildroot
 
 Buildroot is an open source project (essentially set of smart Makefiles) that automates the process of (optionally) building a tool-chain, downloading and cross-compiling various packages (including the kernel) and combining those into a binary image which can be run on target.
