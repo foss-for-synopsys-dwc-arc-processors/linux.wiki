@@ -71,12 +71,12 @@ $ cd buildroot-2015.02
 $ make menuconfig
 ```
 
- 1. Select target architecture "Target options -> Target architecture": little-endian or big-endian ARC
+ 1. Select target architecture "Target options -> Target Architecture": little-endian or big-endian ARC
 [[images/buildroot/01.png]]
 [[images/buildroot/02.png]]
-[[images/buildroot/03.png]]
 
  2. Select target architecture: little-endian or big-endian ARC
+[[images/buildroot/03.png]]
 
 After build process is finished, kernel with built-in initramfs is generated at output/images/vmlinux.
 For instance on not that up-to-date Quad-core i7 CPU full building takes about 15 minutes.
