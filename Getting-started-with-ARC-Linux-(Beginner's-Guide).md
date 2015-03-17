@@ -49,17 +49,28 @@ sudo apt-get install build-essential subversion libncurses5-dev zlib1g-dev gawk 
 
 ## Getting Buildroot
 
-To use buildroot, fetch its repository (upstream ARC support doesn't include the HS38 Processors yet, so this is @ ARC github)
+Download latest official Buildroot release tarball from [http://buildroot.uclibc.org/download.html](http://buildroot.uclibc.org/download.html) (as of this writing it is version 2015.02).
 ```bash
-$ git clone git://github.com/foss-for-synopsys-dwc-arc-processors/buildroot.git
-$ cd buildroot
-$ make axs103_defconfig  # Configures system for AXS103 SDP FPGA board (single-core ARC HS CPU)
-            OR
-$ make axs103_smp_defconfig  # Configures system for AXS103 SDP FPGA board (multi-core ARC HS CPU)
-            OR
-$ make axs101_defconfig  # Configures system for ARC AXS101 SDP board: (ARC 770D CPU)
-$ make
+$ wget http://buildroot.uclibc.org/downloads/buildroot-2015.02.tar.gz
+$ tar -xf buildroot-2015.02.tar.gz
 ```
+
+## Configuring Buildroot
+
+Now it is required to configure Buildroot so it generates executables for desired hardware, select origin of Linux kernel sources, its version and defconfig name, software packages to be built as well.
+
+In our case it will be building for one of ARC cores - currently available are:
+
+ * ARC 750D
+ * ARC 770D
+ * ARC HS38
+
+Below is a step-by-step Buildroot configuration guide with screen-shots:
+```bash
+$ cd buildroot-2015.02
+$ make menuconfig
+```
+
 After build process is finished, kernel with built-in initramfs is generated at output/images/vmlinux.
 For instance on not that up-to-date Quad-core i7 CPU full building takes about 15 minutes.
 Note that buildroot also downloads tarballs with sources and this may take significantly longer compared to building itself if your internet connection is slow.
