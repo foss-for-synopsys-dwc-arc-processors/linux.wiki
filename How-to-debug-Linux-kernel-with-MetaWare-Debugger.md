@@ -1,21 +1,37 @@
 # Simulation
-## Instruction-set simulator (olde good MDB's built-in)
-####  ARC770 defaut configuration (matches "nsim_700_defconfig")
+
+Currently there're 2 widely use simulation engines for ARC.
+
+ 1. ISS (Instruction Set Simulator)<br>
+This is a legacy simulator for ARC which is not supposed to be used especially for debugging ARC Linux. For example serial port won't work properly due to dropped support of ISS in recent versions of Linux. In upstream kernel it was dropped in [ARC: [arcfpga] RIP early uart platform device stuff](http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/arch/arc/plat-arcfpga/platform.c?id=1b9bff759b03f79173035236ea6f5ff44d9aa866), in arc-3.13 it was dropped [ARC: RIP @running_on_hw](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/commit/be929e9e4b5870a698729185b913d364aba92ab9)
+
+ 2. nSIM<br>
+This is a new generation simulation engine for ARC intended to be used for widely and for ARC Linux debugging as well.
+
+Still in sake of compatibility we'll put command lines for both simulation engines below.
+
+## Command lines
+
+### Instruction-set simulator (olde good MDB's built-in)
+ *  ARC770 defaut configuration (matches "nsim_700_defconfig")
 ```bash
 mdb -sim -a7 -mmu -Xmpy -toggle=deadbeef=1 -icache=16384,64,2,o -dcache=16384,64,4,o -simextp=SCDIR/bin/termsim,term_base=0xc0fc1000,term_port=1,term_int_vector=5,term_tcpport=+0 -memalloc=0x14000000 -on=enable_exceptions -core4 -mmuv3 -prop=icache_version=3 -prop=dcache_version=3 -prop=jtlb_ways=2 -prop=mmu_pagesize=8192 vmlinux
 ```
-## nSIM via MDB
-####  ARC770 defaut configuration (matches "nsim_700_defconfig")
+### nSIM via MDB
+ *  ARC770 defaut configuration (matches "nsim_700_defconfig")
 ```bash
 mdb -a7 -nsim -Xlib -prop=nsim_mmu=3 -Xtimer0 -Xtimer1 -icache=16384,64,2,o -dcache=32768,64,4,o -prop=cpunum=0 -prop=nsim_mem-dev=uart0 -prop=nsim_sc_mem_range_end=0xc0fbffff -prop=nsim_isa_atomic_option=1 -prop=nsim_isa_num_actionpoints=8 -prop=nsim_isa_aps_feature=1 -OK vmlinux
 ```
 
-### ARC HS38 default configuration (matches "nsim_hs_defconfig")
+ * ARC HS38 default configuration (matches "nsim_hs_defconfig")
 ```bash
 mdb -nsim -av2hs -prop=cpunum=0 -mmuv4 -Xrtc -Xatomic -Xtimer0 -Xtimer1 -Xmpyd -Xqmpyh -Xdiv_rem -toggle=deadbeef=1 -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24 -prop=mmu_pagesize=8192 -prop=mmu_super_pagesize=2097152 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 -icache=16384,64,2,o -dcache=16384,64,4,o -prop=nsim_isa_aps_feature=1 -prop=nsim_isa_num_actionpoints=4 -prop=nsim_isa_ll64_option=1 -run -cl vmlinux
 ```
 
 # Real hardware (ASIC/FPGA) via JTAG
+
+Linux kernel being just an ordinary .elf (if built as vmlinux) could be debugged as a simple bare-metal application on real hardware target via JTAG.
+
 ## Command lines
 * Single-core (either single-core HW or the first core of multi-core HW)
 ```bash
