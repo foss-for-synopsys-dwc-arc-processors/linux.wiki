@@ -102,6 +102,11 @@ As soon as this step is complete it's possible to build toolchain only. Just exi
 
 ### Select software packages to be built
 
+Buildroot has more than 1200 packages available that user may build with 1 mouse click.
+Go to "Target packages" and select packages you need.
+
+[[images/buildroot/11.png]]
+
 ### Configure Linux kernel to be built
 
 If there's a need to build not only toolchain and software packages but Linux kernel as well it is possible to do automatically with Buildroot.
@@ -133,13 +138,16 @@ This is used for putting root filesystem on embedded flash media on the target
  3. tar the root filesystem<br>
 This will generate a tarball with full copy of root filesystem. Contents could be extracted for example on removable device (Sd/MMC-card, USB-flash drive or external HDD) and then attached to the target.
 
-After build process is finished, kernel with built-in initramfs is generated at output/images/vmlinux.
-For instance on not that up-to-date Quad-core i7 CPU full building takes about 15 minutes.
-Note that buildroot also downloads tarballs with sources and this may take significantly longer compared to building itself if your internet connection is slow.
+### Building everything
 
-Still you may split download phase from building executing first following command that will download all tarballs that will be required for building: `make source`
+Once user is done with configuration it's time to execute a build process.
+This is done as simple as issing `make` command in terminal.
 
-And now when all archives with sources are in place execute simple `make` for building of everything.
+After build process is finished, results could be found in ```output/images/```.
+
+Note that buildroot also downloads tarballs with sources and this may take significantly longer compared to building itself especially if your internet connection is slow.
+
+To address mentioned problem user may use so-called offline build. First user downloads all sources with `make source` command and then building itself could be done without connection to internet at all.
 
 # Manual Build
 
