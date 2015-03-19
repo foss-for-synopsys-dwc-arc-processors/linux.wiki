@@ -138,7 +138,7 @@ This is used for putting root filesystem on embedded flash media on the target
  3. tar the root filesystem<br>
 This will generate a tarball with full copy of root filesystem. Contents could be extracted for example on removable device (Sd/MMC-card, USB-flash drive or external HDD) and then attached to the target.
 
-### Building everything
+## Building everything
 
 Once user is done with configuration it's time to execute a build process.
 This is done as simple as issing `make` command in terminal.
