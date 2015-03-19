@@ -2,6 +2,8 @@ This article provides basic information on how to get AXS103 board with working 
 
 # Preparation of the hardware (SDP mother-board and AXC003 FPGA-tile).
 
+Please refer to AXC003_UserGuide.pdf for getting information on proper settings of DIP-switches and jumpers.
+
 # Creation of software image that includes Linux kernel and filesystem
 
 Before you start please take a look at this article that covers Buildroot usage in more details: [How to build filesystem and kernel images for ARC cores with Buildroo](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
