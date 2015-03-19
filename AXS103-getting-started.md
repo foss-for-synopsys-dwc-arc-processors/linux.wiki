@@ -63,5 +63,189 @@ mdb -multifiles=core0,core1 -run -cl
 ```
 
 At this point you'll see a greeting in console like this:
-```bash
+```
+Linux version 3.13.11 (abrodkin@abrodkin-e7440l) (gcc version 4.8.3 (Buildroot 2015.02) ) #2 SMP PREEMPT Thu Mar 19 15
+Memory size set via devicetree 512M
+Machine model: snps,axs103
+Early serial console at MMIO32 0xe0022000 (options '115200n8')
+bootconsole [uart0] enabled
+AXS103: MB FPGA Date: 16-10-2014
+AXS103: CPU FPGA Date: 19-2-2015
+Freq is 50MHz
+
+IDENTITY        : ARCVER [0x51] ARCNUM [0x0] CHIPID [ 0x0]
+processor [0]   : ARC HS38 (ARCv2 ISA) 
+CPU speed       : 50.00 Mhz
+Timers          : Timer0 Timer1 
+ISA Extn        : atomic ll64 unalign (not used)
+                : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
+BPU             : full match, cache:512, Predict Table:8192
+MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 512 (128x4), uDTLB 8, uITLB 4 
+I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
+D-Cache         : 64K, 2way/set, 64B Line, PIPT
+SLC             : 512K, 64B Line
+Vector Table    : 0x80000000
+Uncached Base   : 0xc0000000
+FPU             : SP DP 
+DEBUG           : ActionPoint smaRT RTT 
+OS ABI [v3]     : no-legacy-syscalls
+Extn [SMP]      : ARConnect (v3): 2 cores with IPI IDU DEBUG GRTC
+CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
+On node 0 totalpages: 65536
+free_area_init_node: node 0, pgdat 8110eec0, node_mem_map 9fdc0000
+  Normal zone: 288 pages used for memmap
+  Normal zone: 0 pages reserved
+  Normal zone: 65536 pages, LIFO batch:15
+PERCPU: Embedded 3 pages/cpu @9fd96000 s6464 r0 d18112 u32768
+pcpu-alloc: s6464 r0 d18112 u32768 alloc=4*8192
+pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 65248
+Kernel command line: earlycon=uart8250,mmio32,0xe0022000,115200n8 console=ttyS3,115200n8 debug print-fatal-signals=1
+PID hash table entries: 2048 (order: 0, 8192 bytes)
+Dentry cache hash table entries: 65536 (order: 5, 262144 bytes)
+Inode-cache hash table entries: 32768 (order: 4, 131072 bytes)
+Memory: 503376K/524288K available (3511K kernel code, 143K rwdata, 552K rodata, 13288K init, 238K bss, 20912K reserve)
+Preemptible hierarchical RCU implementation.
+NR_IRQS:128
+ARConnect: IDU referenced from Devicetree 2 irqs
+Console: colour dummy device 80x25
+Calibrating delay loop... 49.56 BogoMIPS (lpj=247808)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 2048 (order: 0, 8192 bytes)
+Mountpoint-cache hash table entries: 2048 (order: 0, 8192 bytes)
+Idle Task [1] 9f061740
+Trying to bring up CPU1 ...
+
+IDENTITY        : ARCVER [0x51] ARCNUM [0x1] CHIPID [ 0x0]
+processor [1]   : ARC HS38 (ARCv2 ISA) 
+CPU speed       : 50.00 Mhz
+Timers          : Timer0 Timer1 
+ISA Extn        : atomic ll64 unalign (not used)
+                : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
+BPU             : full match, cache:512, Predict Table:8192
+MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 512 (128x4), uDTLB 8, uITLB 4 
+I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
+D-Cache         : 64K, 2way/set, 64B Line, PIPT
+SLC             : 512K, 64B Line
+Vector Table    : 0x80000000
+Uncached Base   : 0xc0000000
+FPU             : SP DP 
+DEBUG           : ActionPoint smaRT RTT 
+OS ABI [v3]     : no-legacy-syscalls
+Extn [SMP]      : ARConnect (v3): 2 cores with IPI IDU DEBUG GRTC
+CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
+## CPU1 LIVE ##: Executing Code...
+Idle Task [2] 9f061400
+Trying to bring up CPU2 ...
+Timeout: CPU2 FAILED to comeup !!!
+Idle Task [3] 9f0610c0
+Trying to bring up CPU3 ...
+Timeout: CPU3 FAILED to comeup !!!
+Brought up 2 CPUs
+devtmpfs: initialized
+NET: Registered protocol family 16
+bio: create slab <bio-0> at 0
+SCSI subsystem initialized
+pps_core: LinuxPPS API ver. 1 registered
+pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+PTP clock support registered
+Switched to clocksource ARConnect GRTC
+NET: Registered protocol family 2
+TCP established hash table entries: 4096 (order: 1, 16384 bytes)
+TCP bind hash table entries: 4096 (order: 2, 32768 bytes)
+TCP: Hash tables configured (established 4096 bind 4096)
+TCP: reno registered
+UDP hash table entries: 256 (order: 0, 8192 bytes)
+UDP-Lite hash table entries: 256 (order: 0, 8192 bytes)
+NET: Registered protocol family 1
+RPC: Registered named UNIX socket transport module.
+RPC: Registered udp transport module.
+RPC: Registered tcp transport module.
+RPC: Registered tcp NFSv4.1 backchannel transport module.
+unpack rootfs image as initramfs...
+unpack initramfs done !
+ARC perf        : 8 counters (48 bits), 111 conditions, [overflow IRQ support]
+msgmni has been set to 983
+Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
+io scheduler noop registered
+io scheduler deadline registered
+io scheduler cfq registered (default)
+Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+f0005000.dw-apb-uart: ttyS0 at MMIO 0xf0005000 (irq = 35, base_baud = 2083312) is a 16550A
+e0020000.uart: ttyS1 at MMIO 0xe0020000 (irq = 39, base_baud = 2083333) is a 16550A
+e0021000.uart: ttyS2 at MMIO 0xe0021000 (irq = 40, base_baud = 2083333) is a 16550A
+e0022000.uart: ttyS3 at MMIO 0xe0022000 (irq = 41, base_baud = 2083333) is a 16550A
+console [ttyS3] enabled
+console [ttyS3] enabled
+bootconsole [uart0] disabled
+bootconsole [uart0] disabled
+stmmac - user ID: 0x10, Synopsys ID: 0x37
+ Ring mode enabled
+ DMA HW capability register supported
+ Normal descriptors
+ RX Checksum Offload Engine supported (type 2)
+ TX Checksum insertion supported
+ Enable RX Mitigation via HW Watchdog Timer
+libphy: stmmac: probed
+eth0: PHY ID 20005c7a at 1 IRQ 0 (stmmac-0:01) active
+mousedev: PS/2 mouse device common for all mice
+sdhci: Secure Digital Host Controller Interface driver
+sdhci: Copyright(c) Pierre Ossman
+Synopsys Designware Multimedia Card Interface Driver
+dw_mmc e0015000.mmc: Using internal DMA controller.
+dw_mmc e0015000.mmc: Version ID is 270a
+dw_mmc e0015000.mmc: DW MMC controller at irq 38, 32 bit host data width, 16 deep fifo
+dw_mmc e0015000.mmc: 1 slots initialized
+sdhci-pltfm: SDHCI platform and OF driver helper
+TCP: bic registered
+TCP: cubic registered
+TCP: westwood registered
+TCP: htcp registered
+NET: Registered protocol family 17
+Freeing unused kernel memory: 13288K (80002000 - 80cfc000)
+trying to start first userland process /init
+Starting logging: OK
+Initializing random number generator... random: dd urandom read with 56 bits of entropy available
+done.
+Starting network...
+Starting dropbear sshd: OK
+
+Welcome to the ARC Software Development Platform
+axs103 login:
+```
+
+Enter login `root` and press Enter.
+
+Now you may run whatever programs are installed:
+
+ * Lots of standard Linux utilities provided by [Busybox](http://www.busybox.net/)
+ * mplayer
+ * ffmpeg
+ * perf
+
+```bash 
+# ls /dev
+console             tty14               tty35               tty56
+cpu_dma_latency     tty15               tty36               tty57
+full                tty16               tty37               tty58
+input               tty17               tty38               tty59
+kmsg                tty18               tty39               tty6
+log                 tty19               tty4                tty60
+mem                 tty2                tty40               tty61
+mmcblk0             tty20               tty41               tty62
+network_latency     tty21               tty42               tty63
+network_throughput  tty22               tty43               tty7
+null                tty23               tty44               tty8
+psaux               tty24               tty45               tty9
+ptmx                tty25               tty46               ttyS0
+pts                 tty26               tty47               ttyS1
+random              tty27               tty48               ttyS2
+shm                 tty28               tty49               ttyS3
+tty                 tty29               tty5                urandom
+tty0                tty3                tty50               vcs
+tty1                tty30               tty51               vcs1
+tty10               tty31               tty52               vcsa
+tty11               tty32               tty53               vcsa1
+tty12               tty33               tty54               zero
+tty13               tty34               tty55
 ```
