@@ -6,7 +6,7 @@ Please refer to AXC003_UserGuide.pdf for getting information on proper settings 
 
 # Creation of software image that includes Linux kernel and filesystem
 
-Before you start please take a look at this article that covers Buildroot usage in more details: [How to build filesystem and kernel images for ARC cores with Buildroo](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
+Before you start please take a look at this article that covers Buildroot usage in more details: [How to build filesystem and kernel images for ARC cores with Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
 
 ```bash
 $ wget http://buildroot.uclibc.org/downloads/buildroot-2015.02.tar.gz
@@ -38,7 +38,7 @@ Once Buildroot successfully creates output images it's time to load Linux image 
  3. Connect USB-cable from your host PC to the DataPort (used for serial communication and for built-in Digilent JTAG)
 
 Debug consoles will be instantiated on both so-called "data-port" and on HDMI/USB.
-It means that user may interact with running Linux distribution by means of either serial console or pair LCD (that displays console) and keyboard (that sends keypresses to the console).
+It means that user may interact with running Linux distribution by means of either serial console or pair LCD (that displays console) and keyboard (that sends key presses to the console).
 
 To use serial console user must setup serial-port terminal on his host PC/laptop. In case of Windows it might be HyperTerminal or Putty, in case of Linux host it might be minicom, gtkterm or cutecom. Terminal client must be set to baud-rate 115200, 8 bits.
 
