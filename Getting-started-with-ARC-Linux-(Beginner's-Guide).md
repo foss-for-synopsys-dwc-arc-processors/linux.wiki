@@ -59,24 +59,48 @@ $ tar -xf buildroot-2015.02.tar.gz
 
 Now it is required to configure Buildroot so it generates executables for desired hardware, select origin of Linux kernel sources, its version and defconfig name, software packages to be built as well.
 
-In our case it will be building for one of ARC cores - currently available are:
-
- * ARC 750D
- * ARC 770D
- * ARC HS38
-
 Below is a step-by-step Buildroot configuration guide with screen-shots:
 ```bash
 $ cd buildroot-2015.02
 $ make menuconfig
 ```
 
- 1. Select target architecture "Target options -> Target Architecture": little-endian or big-endian ARC
+### Select target architecture
+
+Go to Target options -> Target Architecture
+
 [[images/buildroot/01.png]]
 [[images/buildroot/02.png]]
 
- 2. Select target architecture: little-endian or big-endian ARC
+### Select target architecture
+
+Little-endian or big-endian ARC
+
 [[images/buildroot/03.png]]
+[[images/buildroot/04.png]]
+
+### Select preferred version of ARC core
+
+As of this writing following ARC cores are supported:
+ * ARC 750D
+ * ARC 770D
+ * ARC HS38
+
+[[images/buildroot/05.png]]
+
+### Modify toolchain configuration
+To do it first return to the main menu with exit "button" until you're at the top-level menu and navigate to "Toolchain" sub-menu.
+
+[[images/buildroot/06.png]]
+
+There're lots of options to enable. You only need to select either one if you do need it.
+
+For example if you need C++ compiler then select *Enable C++ support*.
+Some packages that you can build with Buildroot may require support of particular features of toolchain so if that requirement is not met you'll need to go back to toolchain configuration to enable a missing feature.
+
+As soon as this step is complete it's possible to build toolchain only. Just exit configuration utility saving your new configuration and issue `make toolchain` command in console.
+
+### If there's a need to build not only toolchain
 
 After build process is finished, kernel with built-in initramfs is generated at output/images/vmlinux.
 For instance on not that up-to-date Quad-core i7 CPU full building takes about 15 minutes.
