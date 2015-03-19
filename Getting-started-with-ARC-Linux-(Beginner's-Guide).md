@@ -100,7 +100,38 @@ Some packages that you can build with Buildroot may require support of particula
 
 As soon as this step is complete it's possible to build toolchain only. Just exit configuration utility saving your new configuration and issue `make toolchain` command in console.
 
-### If there's a need to build not only toolchain
+### Select software packages to be built
+
+### Configure Linux kernel to be built
+
+If there's a need to build not only toolchain and software packages but Linux kernel as well it is possible to do automatically with Buildroot.
+
+Go to "Kernel" sub-menu, enable kernel building...
+
+[[images/buildroot/07.png]]
+
+Select version, and output format.
+
+If you're going to use JTAG to load built kernel image onto the target then select ***vmlinux***. If you're going to load kernel via U-Boot then select ***uImage***.
+
+[[images/buildroot/08.png]]
+
+### Filesystem images
+
+Depending on your use-case you may need different type of filesystem image.
+
+[[images/buildroot/09.png]]
+
+The most common use-cases are:
+
+ 1. Initial RAM filesystem built linked into Linux kernel.<br>
+This builds filesystem in the same binary together with kernel itself and so user will need to load only one file on target and execute it. No additional storage is required in this case.
+
+ 2. jffs2 root filesystem<br>
+This is used for putting root filesystem on embedded flash media on the target
+
+ 3. tar the root filesystem<br>
+This will generate a tarball with full copy of root filesystem. Contents could be extracted for example on removable device (Sd/MMC-card, USB-flash drive or external HDD) and then attached to the target.
 
 After build process is finished, kernel with built-in initramfs is generated at output/images/vmlinux.
 For instance on not that up-to-date Quad-core i7 CPU full building takes about 15 minutes.
