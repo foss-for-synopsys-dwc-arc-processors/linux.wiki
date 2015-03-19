@@ -48,15 +48,15 @@ It's possible to use either Ashling Opella-XD JTAG probe or Digilent HS1/HS2 pro
 
 In case of Ashling Opella-XD following command-line should be used:
 ```bash
-mdb -pset=1 -psetname=core0 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -memxfersize=0x8000 vmlinux
-mdb -pset=2 -psetname=core1 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 vmlinux
+mdb -pset=1 -psetname=core0 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -memxfersize=0x8000 output/images/vmlinux
+mdb -pset=2 -psetname=core1 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 output/images/vmlinux
 mdb -multifiles=core0,core1 -run -cl
 ```
 
 In case of Digilent HS1/HS2 following command-line should be used:
 ```bash
-mdb -pset=1 -psetname=core0 -digilent -prop=dig_speed=10000000 vmlinux
-mdb -pset=2 -psetname=core1 -digilent -prop=download=2 vmlinux
+mdb -pset=1 -psetname=core0 -digilent -prop=dig_speed=10000000 output/images/vmlinux
+mdb -pset=2 -psetname=core1 -digilent -prop=download=2 output/images/vmlinux
 mdb -multifiles=core0,core1 -run -cl
 ```
 
