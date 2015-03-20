@@ -1,26 +1,29 @@
-This article provides basic information on how to get AXS103 board with working Linux distribution on top of it.
+This article provides basic information on how to get linux up and running on the AXS103 development system.
 
-# Preparation of the hardware (SDP mother-board and AXC003 FPGA-tile).
+# AXS103 Hardware setup
 
-Please refer to AXC003_UserGuide.pdf for getting information on proper settings of DIP-switches and jumpers.
+The AXS103 development system consists of a ARC SDP mainboard and a new AXC003 card with an FPGA containing the ARC HS38x2 (dual core).  
 
-# Creation of software image that includes Linux kernel and filesystem
+Please refer to AXC003_UserGuide.pdf document contained in your AXS103 Product Documentation for detailed information on proper settings of various DIP-switches and jumpers on the AXS103 board.
 
-Before you start please take a look at this article that covers Buildroot usage in more details: [How to build filesystem and kernel images for ARC cores with Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
+# Creation of software image including Linux kernel and filesystem
 
+This process involves using Buildroot.  Users not already familiar with Buildroot should first read this article which covers Buildroot usage in more details: [How to build filesystem and kernel images for ARC cores with Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
+
+Download Buildroot from upstream Buildroot project repository:
 ```bash
 $ wget http://buildroot.uclibc.org/downloads/buildroot-2015.02.tar.gz
 $ tar -xf buildroot-2015.02.tar.gz
 $ cd buildroot-2015.02
 ```
 
-Download and apply patch that adds defconfigs for AXS10x boards and necessary files:
+Download and apply patch from our local buildroot repository.  This patch is required to add defconfigs for AXS10x boards and necessary files:
 ```bash
 $ wget https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/commit/0d2f0c4035058caf0c8e766238c93c58b0c47088.patch
 $ patch -p1 < 0d2f0c4035058caf0c8e766238c93c58b0c47088.patch
 ```
 
-Now configure Buildroot from default configuration for AXS103 and execute building procedure:
+Now configure Buildroot to use default configuration for AXS103 and execute building procedure:
 ```bash
 $ make snps_axs103_defconfig
 $ make
@@ -28,41 +31,41 @@ $ make
 
 # Execution of Linux image on the target board
 
-Once Buildroot successfully creates output images it's time to load Linux image onto the target and run it.
+After Buildroot has successfully created the image we need to load this Linux image onto the target and run it.
 
 ## Preparation of the target board
 
-### Console
+### IO connections for Console
  1. Connect LCD display to HDMI port of the board
  2. Connect USB-keyboard to the USB-port of the board
  3. Connect USB-cable from your host PC to the DataPort (used for serial communication and for built-in Digilent JTAG)
 
 Debug consoles will be instantiated on both so-called "data-port" and on HDMI/USB.
-It means that user may interact with running Linux distribution by means of either serial console or pair LCD (that displays console) and keyboard (that sends key presses to the console).
+As a result, we may interact with running Linux distribution by means of either serial console or pair LCD (that displays console) and keyboard (that sends key presses to the console).
 
-To use serial console user must setup serial-port terminal on his host PC/laptop. In case of Windows it might be HyperTerminal or Putty, in case of Linux host it might be minicom, gtkterm or cutecom. Terminal client must be set to baud-rate 115200, 8 bits.
+To use serial console we must setup serial-port terminal on host PC/laptop. In case of Windows we may use HyperTerminal or Putty, in case of Linux host we may use minicom, gtkterm or cutecom. Terminal client must be set to baud-rate 115200, 8 bits.
 
 ### Execution
 
 Make sure JTAG-probe is attached to the board.
 
-It's possible to use either Ashling Opella-XD JTAG probe or Digilent HS1/HS2 probe.
+We may use either Ashling Opella-XD JTAG probe or Digilent HS1/HS2 probe to connect to the AXS103.
 
-In case of Ashling Opella-XD following command-line should be used:
+In case of Ashling Opella-XD the following command-line should be used (for MetaWare Debugger (mdb)):
 ```bash
 mdb -pset=1 -psetname=core0 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -memxfersize=0x8000 output/images/vmlinux
 mdb -pset=2 -psetname=core1 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 output/images/vmlinux
 mdb -multifiles=core0,core1 -run -cl
 ```
 
-In case of Digilent HS1/HS2 following command-line should be used:
+In case of Digilent HS1/HS2 the following command-line should be used:
 ```bash
 mdb -pset=1 -psetname=core0 -digilent -prop=dig_speed=10000000 output/images/vmlinux
 mdb -pset=2 -psetname=core1 -digilent -prop=download=2 output/images/vmlinux
 mdb -multifiles=core0,core1 -run -cl
 ```
 
-At this point you'll see a greeting in console like this:
+At this point we should the following log messages appear in the console:
 ```
 Linux version 3.13.11 (abrodkin@abrodkin-e7440l) (gcc version 4.8.3 (Buildroot 2015.02) ) #2 SMP PREEMPT Thu Mar 19 15
 Memory size set via devicetree 512M
@@ -216,9 +219,9 @@ axs103 login:
 
 Enter login `root` and press Enter.
 
-Now you may run whatever programs are installed:
+Now you may run whatever programs were built from your Buildroot selections.  For the default arc3.13 linux release for AXS103 the following utilities are built and installed:
 
- * Lots of standard Linux utilities provided by [Busybox](http://www.busybox.net/)
+ * standard Linux utilities provided by [Busybox](http://www.busybox.net/)
  * mplayer
  * ffmpeg
  * perf
