@@ -65,6 +65,8 @@ mdb -pset=2 -psetname=core1 -digilent -prop=download=2 output/images/vmlinux
 mdb -multifiles=core0,core1 -run -cl
 ```
 
+As an alternative to MDB for downloading elf to AXS103 it's possible to use OpenOCD and Digilent HS1/HS2 probe - more information on how to do it avaialble in this article: [AXS10x and OpenOCD](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/AXS10x-and-OpenOCD).
+
 At this point we should the following log messages appear in the console:
 ```
 Linux version 3.13.11 (abrodkin@abrodkin-e7440l) (gcc version 4.8.3 (Buildroot 2015.02) ) #2 SMP PREEMPT Thu Mar 19 15
