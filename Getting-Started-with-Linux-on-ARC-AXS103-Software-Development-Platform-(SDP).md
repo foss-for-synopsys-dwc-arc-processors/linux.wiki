@@ -71,14 +71,14 @@ As an alternative to MDB for downloading elf to AXS103 it's possible to use Open
 
 At this point we should the following log messages appear in the console:
 ```
-Linux version 3.13.11 (abrodkin@abrodkin-e7440l) (gcc version 4.8.3 (Buildroot 2015.02) ) #2 SMP PREEMPT Thu Mar 19 15
+Linux version 3.13.11 (abrodkin@abrodkin-e7440l) (gcc version 4.8.3 (Buildroot 2015.02) ) #2 SMP PREEMPT Fri Apr 3 175
 Memory size set via devicetree 512M
 Machine model: snps,axs103
 Early serial console at MMIO32 0xe0022000 (options '115200n8')
 bootconsole [uart0] enabled
-AXS103: MB FPGA Date: 16-10-2014
-AXS103: CPU FPGA Date: 19-2-2015
-Freq is 50MHz
+AXS103: MB FPGA Date: 20-10-2014
+AXS103: CPU FPGA Date: 26-3-2015
+Freq is 75MHz
 
 IDENTITY        : ARCVER [0x51] ARCNUM [0x0] CHIPID [ 0x0]
 processor [0]   : ARC HS38 (ARCv2 ISA) 
@@ -91,6 +91,7 @@ MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 512 (128x4), uDTLB 8, u
 I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
 D-Cache         : 64K, 2way/set, 64B Line, PIPT
 SLC             : 512K, 64B Line
+SLC             : disabled, no IO coherency unit
 Vector Table    : 0x80000000
 Uncached Base   : 0xc0000000
 FPU             : SP DP 
@@ -99,7 +100,7 @@ OS ABI [v3]     : no-legacy-syscalls
 Extn [SMP]      : ARConnect (v3): 2 cores with IPI IDU DEBUG GRTC
 CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
 On node 0 totalpages: 65536
-free_area_init_node: node 0, pgdat 8110eec0, node_mem_map 9fdc0000
+free_area_init_node: node 0, pgdat 811cb5c0, node_mem_map 9fdc0000
   Normal zone: 288 pages used for memmap
   Normal zone: 0 pages reserved
   Normal zone: 65536 pages, LIFO batch:15
@@ -107,15 +108,16 @@ PERCPU: Embedded 3 pages/cpu @9fd96000 s6464 r0 d18112 u32768
 pcpu-alloc: s6464 r0 d18112 u32768 alloc=4*8192
 pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
 Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 65248
-Kernel command line: earlycon=uart8250,mmio32,0xe0022000,115200n8 console=ttyS3,115200n8 debug print-fatal-signals=1
+Kernel command line: earlycon=uart8250,mmio32,0xe0022000,115200n8 console=tty0 console=ttyS3,115200n8 consoleblank=0 1
 PID hash table entries: 2048 (order: 0, 8192 bytes)
 Dentry cache hash table entries: 65536 (order: 5, 262144 bytes)
 Inode-cache hash table entries: 32768 (order: 4, 131072 bytes)
-Memory: 503376K/524288K available (3511K kernel code, 143K rwdata, 552K rodata, 13288K init, 238K bss, 20912K reserve)
+Memory: 502560K/524288K available (4103K kernel code, 181K rwdata, 672K rodata, 13336K init, 249K bss, 21728K reserve)
 Preemptible hierarchical RCU implementation.
 NR_IRQS:128
 ARConnect: IDU referenced from Devicetree 2 irqs
 Console: colour dummy device 80x25
+console [tty0] enabled
 Calibrating delay loop... 49.56 BogoMIPS (lpj=247808)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 2048 (order: 0, 8192 bytes)
@@ -134,6 +136,7 @@ MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 512 (128x4), uDTLB 8, u
 I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
 D-Cache         : 64K, 2way/set, 64B Line, PIPT
 SLC             : 512K, 64B Line
+SLC             : disabled, no IO coherency unit
 Vector Table    : 0x80000000
 Uncached Base   : 0xc0000000
 FPU             : SP DP 
@@ -153,6 +156,10 @@ devtmpfs: initialized
 NET: Registered protocol family 16
 bio: create slab <bio-0> at 0
 SCSI subsystem initialized
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+i2c_designware e001e000.i2c: Unknown Synopsys component type: 0x00000030
 pps_core: LinuxPPS API ver. 1 registered
 pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
 PTP clock support registered
@@ -172,11 +179,15 @@ RPC: Registered tcp NFSv4.1 backchannel transport module.
 unpack rootfs image as initramfs...
 unpack initramfs done !
 ARC perf        : 8 counters (48 bits), 111 conditions, [overflow IRQ support]
-msgmni has been set to 983
+NTFS driver 2.1.30 [Flags: R/O].
+jffs2: version 2.2. (NAND) �© 2001-2006 Red Hat, Inc.
+msgmni has been set to 981
 Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
 io scheduler noop registered
 io scheduler deadline registered
 io scheduler cfq registered (default)
+arcpgufb e0017000.pgu: arc_pgu ID# 0xabbabaab, using the: ADV7511 HDMI Transmitter 1280x720@30, pixclk 75
+Console: switching to colour frame buffer device 160x45
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
 f0005000.dw-apb-uart: ttyS0 at MMIO 0xf0005000 (irq = 35, base_baud = 2083312) is a 16550A
 e0020000.uart: ttyS1 at MMIO 0xe0020000 (irq = 39, base_baud = 2083333) is a 16550A
@@ -186,6 +197,9 @@ console [ttyS3] enabled
 console [ttyS3] enabled
 bootconsole [uart0] disabled
 bootconsole [uart0] disabled
+NAND device: Manufacturer ID: 0x2c, Chip ID: 0xcc (Micron axs_nand)
+NAND bus width 8 instead 16 bit
+No NAND device found
 stmmac - user ID: 0x10, Synopsys ID: 0x37
  Ring mode enabled
  DMA HW capability register supported
@@ -195,7 +209,34 @@ stmmac - user ID: 0x10, Synopsys ID: 0x37
  Enable RX Mitigation via HW Watchdog Timer
 libphy: stmmac: probed
 eth0: PHY ID 20005c7a at 1 IRQ 0 (stmmac-0:01) active
+ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+ehci-platform: EHCI generic platform driver
+ehci-platform e0040000.ehci: EHCI Host Controller
+ehci-platform e0040000.ehci: new USB bus registered, assigned bus number 1
+ehci-platform e0040000.ehci: irq 37, io mem 0xe0040000
+ehci-platform e0040000.ehci: USB 2.0 started, EHCI 1.00
+usb usb1: New USB device found, idVendor=1d6b, idProduct=0002
+usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb1: Product: EHCI Host Controller
+usb usb1: Manufacturer: Linux 3.13.11 ehci_hcd
+usb usb1: SerialNumber: e0040000.ehci
+hub 1-0:1.0: USB hub found
+hub 1-0:1.0: 1 port detected
+ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+ohci-platform: OHCI generic platform driver
+ohci-platform e0060000.ohci: Generic Platform OHCI controller
+ohci-platform e0060000.ohci: new USB bus registered, assigned bus number 2
+ohci-platform e0060000.ohci: irq 37, io mem 0xe0060000
+usb usb2: New USB device found, idVendor=1d6b, idProduct=0001
+usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb2: Product: Generic Platform OHCI controller
+usb usb2: Manufacturer: Linux 3.13.11 ohci_hcd
+usb usb2: SerialNumber: e0060000.ohci
+hub 2-0:1.0: USB hub found
+hub 2-0:1.0: 1 port detected
+usbcore: registered new interface driver usb-storage
 mousedev: PS/2 mouse device common for all mice
+i2c /dev entries driver
 sdhci: Secure Digital Host Controller Interface driver
 sdhci: Copyright(c) Pierre Ossman
 Synopsys Designware Multimedia Card Interface Driver
@@ -204,15 +245,17 @@ dw_mmc e0015000.mmc: Version ID is 270a
 dw_mmc e0015000.mmc: DW MMC controller at irq 38, 32 bit host data width, 16 deep fifo
 dw_mmc e0015000.mmc: 1 slots initialized
 sdhci-pltfm: SDHCI platform and OF driver helper
+usbcore: registered new interface driver usbhid
+usbhid: USB HID core driver
 TCP: bic registered
 TCP: cubic registered
 TCP: westwood registered
 TCP: htcp registered
 NET: Registered protocol family 17
-Freeing unused kernel memory: 13288K (80002000 - 80cfc000)
+Freeing unused kernel memory: 13336K (80002000 - 80d08000)
 trying to start first userland process /init
 Starting logging: OK
-Initializing random number generator... random: dd urandom read with 56 bits of entropy available
+Initializing random number generator... random: dd urandom read with 74 bits of entropy available
 done.
 Starting network...
 Starting dropbear sshd: OK
