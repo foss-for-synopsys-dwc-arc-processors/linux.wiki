@@ -17,10 +17,10 @@ $ tar -xf buildroot-2015.02.tar.gz
 $ cd buildroot-2015.02
 ```
 
-Download and apply patch from our local buildroot repository.  This patch is required to add defconfigs for AXS10x boards and necessary files:
+Download and apply patch that adds support of AXS101 and AXS103 boards:
 ```bash
-$ wget https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/commit/0d2f0c4035058caf0c8e766238c93c58b0c47088.patch
-$ patch -p1 < 0d2f0c4035058caf0c8e766238c93c58b0c47088.patch
+$ wget https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/patches/0001-board-add-support-for-ARC-AXS101-and-AXS103-Software.patch
+$ patch -p1 < 0001-board-add-support-for-ARC-AXS101-and-AXS103-Software.patch
 ```
 
 Now configure Buildroot to use default configuration for AXS103 and execute building procedure:
