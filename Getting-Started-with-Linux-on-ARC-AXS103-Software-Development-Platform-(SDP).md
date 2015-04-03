@@ -29,6 +29,8 @@ $ make snps_axs103_defconfig
 $ make
 ```
 
+Except loading tarballs with sources building takes about 30 minutes on modern dual-core machine.
+
 # Execution of Linux image on the target board
 
 After Buildroot has successfully created the image we need to load this Linux image onto the target and run it.
