@@ -3,6 +3,6 @@ Sometimes when something goes wrong during kernel boot it might be helpful to ge
 Most of drivers and even entire kernel subsystems are well instrumented with dynamic printk messages. And this is how to enable output of all them.
 
  1. In kernel configuration enable **CONFIG_DYNAMIC_DEBUG**, note it depends on **CONFIG_PRINTK** & **CONFIG_DEBUG_FS** so enable them beforehand.
- 2. In kernel **bootargs** add "dyndbg=+p".
+ 2. In kernel **bootargs** add **"debug dyndbg=+p"**.
 
 Now boot kernel and capture very verbose console output.
