@@ -31,7 +31,7 @@ $ make
 
 Except loading tarballs with sources building takes about 30 minutes on modern dual-core machine.
 
-# Execution of Linux image on the target board
+# Execution of Linux image on the target board with MetaWare debugger via JTAG
 
 After Buildroot has successfully created the image we need to load this Linux image onto the target and run it.
 
@@ -299,3 +299,125 @@ tty11               tty32               tty53               vcsa1
 tty12               tty33               tty54               zero
 tty13               tty34               tty55
 ```
+
+# Execution of Linux image on the target board with U-Boot
+
+It's possible to use U-Boot bootloader for loading and starting Linux image on AXS103 board.
+U-Boot itself could be whether pre-programmed in on-board SPI flash and start automatically on power-on or user may load it via JTAG similarly to how kernel image was loaded above.
+
+## Preparing image with Linux kernel for loading with U-Boot
+
+Linux kernel built with Buildroot as described above will not be suitable for use with U-Boot as it requires post-processing resulting ELF-file to add U-Boot specific header in the beginning of the image.
+
+Fortunately Buildroot may handle it easily. Just start Buildroot's configuration utility with ```make menuconfig```, go to ***Kernel -> Kernel binary format*** and select ***uImage***. Save your new configuration, exit configuration utility and issue ```make``` command once again. You'll get "uImage" file in "output/images/vmlinux" folder. Now put that file in the root of FAT32-formatted SD-card or in shared folder on TFTP server.
+
+## Building U-Boot for AXS103 board
+
+Anyway U-Boot for AXS103 board could be built from upstream sources starting from v2015.04 (as of the writing this is the most recent release of U-Boot) that way:
+```bash
+wget ftp://ftp.denx.de/pub/u-boot/u-boot-2015.04.tar.bz2
+tar -xf u-boot-2015.04.tar.bz2
+cd u-boot-2015.04/
+make axs103_defconfig
+```
+
+Now depending on use-case 2 different commands should be used.
+ * for programming in on-board SPI flash: ```make u-boot.bin```
+ * for loading U-Boot with debugger via JTAG: ```make mdbtrick```
+
+## Preparing U-Boot for automatic load of Linux kernel
+
+Once U-Boot is loaded on the AXS103 board it could be used for loading Linux kernel image from different media manually and automatically.
+
+On execution of U-Boot you'll see this in serial console:
+```
+U-Boot 2015.04 (Apr 20 2015 - 17:41:57)
+
+I2C:   ready
+DRAM:  512 MiB
+NAND:  512 MiB
+MMC:   Synopsys Mobile storage: 0
+In:    serial
+Out:   serial
+Err:   serial
+Net:   dwmac.e0018000
+Hit any key to stop autoboot:  3 
+AXS#
+```
+
+Press any key to stop count-down and make sure U-Boot doesn't go to execute automatic boot sequence.
+
+U-Boot is controlled with its specific set of commands. List of available commands could be obtained with ```?``` or ```help``` command like that:
+```bash
+AXS# ?
+?       - alias for 'help'
+base    - print or set address offset
+bdinfo  - print Board Info structure
+boot    - boot default, i.e., run 'bootcmd'
+bootd   - boot default, i.e., run 'bootcmd'
+bootelf - Boot from an ELF image in memory
+bootm   - boot application image from memory
+bootp   - boot image via network using BOOTP/TFTP protocol
+bootvx  - Boot vxWorks from an ELF image
+cmp     - memory compare
+coninfo - print console devices and information
+cp      - memory copy
+crc32   - checksum calculation
+dhcp    - boot image via network using DHCP/TFTP protocol
+echo    - echo args to console
+editenv - edit environment variable
+eeprom  - EEPROM sub-system
+env     - environment handling commands
+fatinfo - print information about filesystem
+fatload - load binary file from a dos filesystem
+fatls   - list files in a directory (default /)
+fatsize - determine a file's size
+fdt     - flattened device tree utility commands
+go      - start application at address 'addr'
+help    - print command description/usage
+i2c     - I2C sub-system
+iminfo  - print header information for application image
+imxtract- extract a part of a multi-image
+itest   - return true/false on integer compare
+loadb   - load binary file over serial line (kermit mode)
+loads   - load S-Record file over serial line
+loadx   - load binary file over serial line (xmodem mode)
+loady   - load binary file over serial line (ymodem mode)
+loop    - infinite loop on address range
+md      - memory display
+mm      - memory modify (auto-incrementing address)
+mmc     - MMC sub system
+mmcinfo - display MMC info
+mw      - memory write (fill)
+nand    - NAND sub-system
+nboot   - boot from NAND device
+nfs     - boot image via network using NFS protocol
+nm      - memory modify (constant address)
+ping    - send ICMP ECHO_REQUEST to network host
+printenv- print environment variables
+rarpboot- boot image via network using RARP/TFTP protocol
+reset   - Perform RESET of the CPU
+run     - run commands in an environment variable
+saveenv - save environment variables to persistent storage
+setenv  - set environment variables
+sleep   - delay execution for some time
+source  - run script from memory
+tftpboot- boot image via network using TFTP protocol
+version - print monitor, compiler and linker version
+```
+
+It's also possible to create scripts - sequences of commands to be executed one by one. And a script with special name ```bootcmd``` is automatically executed after boot delay gets expired.
+
+And so we may tune that script for our purposes.
+
+ * To load Linux image from SD-card: ```setenv bootcmd fatload mmc 0\; bootm```
+ * To load Linux image from TFTP server: ```setenv dhcp\; bootm```
+
+Note that for loading image from TFTP server it's required:
+ 1. To assign a valid MAC-address to AXS103 board with the following command: ```setenv ethaddr 66:55:44:33:22:11```
+ 2. Specify IP-address of TFTP server with command: ```setenv serverip 10.11.12.13```
+
+When all preparations are done it's good to save modifications of U-Boot environment with ```saveenv``` command.
+
+And with ```boot``` command or with restart of U-Boot (whether with reset button if U-Boot is pre-programmed in SPI flash or with reload of U-Boot elf with MDB) you'll be able to load and start Linux kernel.
+
