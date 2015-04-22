@@ -2,7 +2,7 @@ This article provides basic information on how to get linux up and running on th
 
 # AXS103 Hardware setup
 
-The AXS103 development system consists of a ARC SDP mainboard and a new AXC003 card with an FPGA containing the ARC HS38x2 (dual core).  
+The AXS103 development system consists of an ARC SDP mainboard and a new AXC003 card with an FPGA containing the ARC HS38x2 (dual core).  
 
 Please refer to AXC003_UserGuide.pdf document contained in your AXS103 Product Documentation for detailed information on proper settings of various DIP-switches and jumpers on the AXS103 board.
 
@@ -69,7 +69,7 @@ mdb -multifiles=core0,core1 -run -cl
 
 As an alternative to MDB for downloading elf to AXS103 it's possible to use OpenOCD and Digilent HS1/HS2 probe - more information on how to do it avaialble in this article: [AXS10x and OpenOCD](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/AXS10x-and-OpenOCD).
 
-At this point we should the following log messages appear in the console:
+At this point the following log messages should appear in the console:
 ```
 Linux version 3.13.11 (abrodkin@abrodkin-e7440l) (gcc version 4.8.3 (Buildroot 2015.02) ) #2 SMP PREEMPT Fri Apr 3 175
 Memory size set via devicetree 512M
