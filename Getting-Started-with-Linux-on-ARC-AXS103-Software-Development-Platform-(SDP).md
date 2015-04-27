@@ -421,7 +421,7 @@ When all preparations are done it's good to save modifications of U-Boot environ
 
 And with ```boot``` command or with restart of U-Boot (whether with reset button if U-Boot is pre-programmed in SPI flash or with reload of U-Boot elf with MDB) you'll be able to load and start Linux kernel.
 
-# Playing video from extarnal storage
+# Playing video from external storage
 
 ## Preparation of storage with video
 
