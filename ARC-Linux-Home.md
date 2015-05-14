@@ -11,7 +11,7 @@ Running ARC Linux on various supported Platforms
 
 kernel Internals
 ----------------
- * [ARC Linux Syscall ABI Compatibility](wiki/ARC-Linux-Syscall-ABI-Compatibility)
+ * [ARC Linux Syscall ABI Compatibility](ARC-Linux-Syscall-ABI-Compatibility)
  * [Page tables implementation on ARC](Page-tables-implementation-on-ARC)
 
 Tips and Tricks
