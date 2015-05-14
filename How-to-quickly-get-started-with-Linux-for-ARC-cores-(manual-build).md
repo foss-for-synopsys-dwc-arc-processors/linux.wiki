@@ -11,6 +11,8 @@ Typically Root file system is hosted on a persistent storage media such as SD Ca
 
 Typically embedded systems use a bootloader which we will avoid here for the sake of simplicity (although u-boot is well supported for both ARC cores).
 
+As the title suggests this document covers manual build using more of prebuilt components. There's a richer build environment based on **Buildroot** project which u can use to build a customized/tweaked ARC Linux system from scratch. Refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
+
 # (B) Prerequisites
  (1). This document assumes a **Linux host** (even if it is a VM such as VirtualBox/VMware Player) or a Linux server
 
