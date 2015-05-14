@@ -2,11 +2,8 @@
 A minimal Designware ARC Linux system involves the following:
 
  1. Linux kernel built for a specific core (ARC700 or HS38x) and the corresponding supported board/platform
- * nSIM OSCI Linux Virtual Platform (uses nSIM simulator) can run Linux for both ARC 770D and HS38
- * DesignWare ARC Software Development Platforms (FPGA based):
-  * AXS101 can run Linux for ARC 770D
-  * AXS103 can run Linux for ARC HS38
-
+  * nSIM OSCI Linux Virtual Platform (for both ARC770D and HS38)
+  * DesignWare ARC Software Development Platforms (FPGA based): AXS101 (ARC 770D), AXS103 (HS38x)
  2. rootfs (root file system) containing system libraries (libc.so, libm.so ...), system programs (init, shell ...) and utilities (mount, ls ...) which are executed after bootup
  3. Host GNU toolchain to generate one/both of the above from the corresponding sources: essentially to cross-compile anything to run for ARC on typical x86 host
 
