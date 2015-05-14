@@ -1,3 +1,5 @@
+_**Please note that this is meant for historical users of ARC Linux: The current syscall ABI for 3.9+ kernels (first upstream revision) is v3 and will remain stable.**_
+
 # 1. Introduction
 
 Some revisions of ARC GNU toolchain are not compatible with certain ARC kernel revisions due to syscall ABI changes made in the kernel. This document explains the concept of the Linux syscall ABI and provides a kernel-toolchain compatibility matrix.
