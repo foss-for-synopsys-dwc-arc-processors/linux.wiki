@@ -1,0 +1,19 @@
+Welcome to the ARC Linux wiki!<br>
+This site provides guides / how-tos for building, running ARC Linux, some kernel Internals and miscellaneous tips and tricks
+
+Building ARC Linux
+------------------
+ * [How to quickly get started with Linux for ARC cores (manual build)](How-to-quickly-get-started-with-Linux-for-ARC-cores-(manual-build))
+
+Running ARC Linux on various supported Platforms
+------------------------------------------------
+ * [Getting Started with Linux on ARC AXS103 Software Development Platform (SDP)](Getting-Started-with-Linux-on-ARC-AXS103-Software-Development-Platform-(SDP))
+
+kernel Internals
+----------------
+ * [ARC Linux Syscall ABI Compatibility](wiki/ARC-Linux-Syscall-ABI-Compatibility)
+ * [Page tables implementation on ARC](Page-tables-implementation-on-ARC)
+
+Tips and Tricks
+---------------
+ * [How to get all dynamic printk messages on boot](How-to-get-all-dynamic-printk-messages-on-boot)
