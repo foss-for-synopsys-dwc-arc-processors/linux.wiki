@@ -1,7 +1,7 @@
 # (A) Introduction
 A minimal Designware ARC Linux system comprises of follow components:
 
- 1. Linux kernel built for a specific core (ARC700 or HS38x) and the corresponding supported board/platform
+ 1. Linux kernel built for a specific core (ARC770D or HS38x) and the corresponding supported board/platform
   * nSIM OSCI Linux Virtual Platform (VP) for both ARC770D and HS38
   * DesignWare ARC FPGA Software Development Platforms (SDP): AXS101 (ARC 770D based), AXS103 (HS38x based)
  2. rootfs (root file system) containing system libraries (libc.so, libm.so ...), system programs (init, shell ...) and utilities (mount, ls ...) which are executed after bootup
@@ -41,7 +41,7 @@ arc_gnu/2014.12-elf32(default) arc_gnu/2014.12-linux-arc700   arc_gnu/2014.12-li
   * For building your own toolchain refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md)
 
  4. prepend ARC GNU toolchain's bin folder to PATH
-$ export PATH=/abs-path-to-gnu-tools/bin:$PATH
+`$ export PATH=/abs-path-to-gnu-tools/bin:$PATH`
 
 # (C) Preparations for Linux kernel
 
@@ -63,7 +63,7 @@ $ tar -zxvf arc-3.18.zip ; cd linux
 (note that the initramfs extracted in step (B)2 and kernel source need to be at same directory hierarchy.
 
  3. Configure Linux kernel for a specific ARC Core / platform<br>
-For each supported platform, ARC Linux has a defconfig which pre-selects the right ISA, cpu, drivers etc.
+For each supported platform, ARC Linux has a defconfig which pre-selects the right ISA, cpu, drivers etc.<br>
   For AXS103 SDP        : `$ make ARCH=arc axs103_defconfig`<br>
   For AXS101 SDP        : `$ make ARCH=arc axs101_defconfig`<br>
   For OSCI VP for HS38  : `$ make ARCH=arc nsimosci_hs_defconfig`<br>
