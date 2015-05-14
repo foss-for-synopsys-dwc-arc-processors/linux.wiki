@@ -1,5 +1,5 @@
 # (A) Introduction
-A minimal Designware ARC Linux system comprises of follow components:
+A minimal Designware ARC Linux system is comprised of the following components:
 
  1. Linux kernel built for a specific core (ARC770D or HS38x) and the corresponding supported board/platform
   * nSIM OSCI Linux Virtual Platform (VP) for both ARC770D and HS38
@@ -7,16 +7,16 @@ A minimal Designware ARC Linux system comprises of follow components:
  2. rootfs (root file system) containing system libraries (libc.so, libm.so ...), system programs (init, shell ...) and utilities (mount, ls ...) which are executed after bootup
  3. Host GNU toolchain to generate one/both of the above from the corresponding sources: essentially to cross-compile anything to run for ARC on typical x86 host
 
-Typically Root file system is hosted on a persistent storage media such as SD Card or Disk or network share. However to reduce external dependencies specially in simulation environments, and to quickly get started, we will build ARC Linux with an initramfs (CONFIG_INITRAMFS_SOURCE) where the rootfs is embedded within kernel image at build time.
+Typically Root file system is hosted on a persistent storage media such as SD Card or Disk or network share. However to reduce external dependencies, especially in simulation environments, and to quickly get started, we will build ARC Linux with an initramfs (CONFIG_INITRAMFS_SOURCE) where the rootfs is embedded within kernel image at build time.
 
-Typically embedded systems use a bootloader which we will avoid here for the sake of simplicity (although u-boot is well supported for both ARC cores).
+embedded systems generally use a bootloader which we will avoid here for the sake of simplicity (although u-boot is well supported for both ARC cores).
 
-As the title suggests this document covers manual build using more of prebuilt components. There's a richer build environment based on **Buildroot** project which u can use to build a customized/tweaked ARC Linux system from scratch. Refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
+As the title suggests this document covers manual build using more of prebuilt components. There's a richer build environment based on **Buildroot** project which you can use to build a customized ARC Linux system from scratch. Refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
 
 # (B) Prerequisites
  (1). This document assumes a **Linux host** (even if it is a VM such as VirtualBox/VMware Player) or a Linux server
 
- (2). We will use a **prebuilt Busybox based rootfs** which can be download from SNPS github portal. There's a different rootfs for HS38 and ARC700 as they correspond to binary incompatible Instructions Sets (ISA): ARCv2 and ARCompact respectively.
+ (2). We will use a **prebuilt Busybox based rootfs** which can be downloaded from this organization's github portal.  HS38 and ARC700 require different rootfs's as they are based on different Instructions Set Architecture (ISA) versions: ARCv2 and ARCompact respectively.
 
 For Linux for ARC HS38:
 ```bash
@@ -33,7 +33,7 @@ As of this writing (May 2015) building Linux for HS38 vs. ARC700 core requires a
 
   * Prebuilt toolchains can be downloaded from [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases)
   * For building your own toolchain refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md)
-  * Synopsys Farm Machines in US01 host these tools as modules
+  * For Synopsys internal users, Farm Machines in US01 host these tools as modules
 ```bash
 $ csh
 $ module avail arc_gnu
@@ -45,10 +45,10 @@ arc_gnu/2014.12-elf32(default) arc_gnu/2014.12-linux-arc700   arc_gnu/2014.12-li
 
 # (C) Building ARC Linux kernel
 
- (1). Downloading/building kernel might require some **additional host packages** (git, make, ncurses-devel...) to be installed on Host machine. This might vary for your host distro (RedHat or Debain etc)
+ (1). Downloading/building kernel might require some **additional host packages** (git, make, ncurses-devel...) to be installed on Host machine. This might vary for your host distro (RedHat or Debian etc)
 
  (2). **Downloading ARC Linux** kernel sources
-Although ARC Linux is supported in upstream kernel repository maintained by Linus Torvalds (https://www.kernel.org/), as of this writing (May 2015), only ARC700 cores are supported. so get the kernel hosted at SNPS github site.
+Although ARC Linux is supported in upstream kernel repository maintained by Linus Torvalds (https://www.kernel.org/), as of this writing (May 2015), only ARC700 cores are supported. so get the kernel hosted at in our linux github repository.
 
   * Using git to fetch the kernel repository
 ```bash
