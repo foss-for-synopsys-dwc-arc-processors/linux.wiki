@@ -12,9 +12,9 @@ Typically Root file system is hosted on a persistent storage media such as SD Ca
 Typically embedded systems use a bootloader which we will avoid here for the sake of simplicity (although u-boot is well supported for both ARC cores).
 
 # (B) Prerequisites
- 1. This document assumes a Linux host (even if it is a VM such as VirtualBox/VMware Player) or a Linux server
+ (1). This document assumes a **Linux host** (even if it is a VM such as VirtualBox/VMware Player) or a Linux server
 
- 2. We will use a prebuilt Busybox based rootfs which can be download from SNPS github portal. There's a different rootfs for HS38 and ARC700 as they correspond to binary incompatible Instructions Sets (ISA): ARCv2 and ARCompact respectively.
+ (2). We will use a **prebuilt Busybox based rootfs** which can be download from SNPS github portal. There's a different rootfs for HS38 and ARC700 as they correspond to binary incompatible Instructions Sets (ISA): ARCv2 and ARCompact respectively.
 
 For Linux for ARC HS38:
 ```bash
@@ -26,28 +26,26 @@ For Linux for ARC 770D:
 $ wget --no-check-certificate https://raw.githubusercontent.com/foss-for-synopsys-dwc-arc-processors/arc_initramfs_archives/master/ARC700/arc_initramfs_12_2013_gnu_4_8_ABI_v3.tgz
 $ tar -jxvf arc_initramfs_12_2013_gnu_4_8_ABI_v3.tgz  # generates directory arc_initramfs
 ```
-
- 3. ARC GNU toolchain
+ (3). **ARC GNU toolchain**
 As of this writing (May 2015) building Linux for HS38 vs. ARC700 core requires a differently configured/built GNU toolchain [footnote]. Since the gcc driver is named the same for both (arc-linux-uclibc-gcc), please ensure you use the right variant of toolchain.
 
   * Prebuilt toolchains can be downloaded from [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases)
+  * For building your own toolchain refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md)
   * Synopsys Farm Machines in US01 host these tools as modules
 ```bash
 $ csh
 $ module avail arc_gnu
------------------ /global/etc/modulefiles/freeware/opensource --------------------------------------
+--------------- /global/etc/modulefiles/freeware/opensource -------------------------
 arc_gnu/2014.12-elf32(default) arc_gnu/2014.12-linux-arc700   arc_gnu/2014.12-linux-archs
 ```
-  * For building your own toolchain refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md)
-
- 4. prepend ARC GNU toolchain's bin folder to PATH
+ (4). Prepend GNU toolchain's bin folder to **PATH**
 `$ export PATH=/abs-path-to-gnu-tools/bin:$PATH`
 
-# (C) Preparations for Linux kernel
+# (C) Building ARC Linux kernel
 
- 1. Getting kernel sources and/or building them might require some additional packages (git, make, ncurses-devel...) to be installed on Host machine. This might vary for your host distro (RedHat or Debain etc)
+ (1). Downloading/building kernel might require some **additional host packages** (git, make, ncurses-devel...) to be installed on Host machine. This might vary for your host distro (RedHat or Debain etc)
 
- 2. Downloading ARC Linux kernel sources
+ (2). **Downloading ARC Linux** kernel sources
 Although ARC Linux is supported in upstream kernel repository maintained by Linus Torvalds (https://www.kernel.org/), as of this writing (May 2015), only ARC700 cores are supported. so get the kernel hosted at SNPS github site.
 
   * Using git to fetch the kernel repository
@@ -60,17 +58,17 @@ $ cd linux ; git checkout -t -b arc-3.18 origin/arc-3.18
 $ wget https://github.com/foss-for-synopsys-dwc-arc-processors/linux/archive/arc-3.18.zip
 $ tar -zxvf arc-3.18.zip ; cd linux
 ```
-(note that the initramfs extracted in step (B)2 and kernel source need to be at same directory hierarchy.
+Note that the initramfs extracted in step (B)2 and kernel source need to be at same directory hierarchy.
 
- 3. Configure Linux kernel for a specific ARC Core / platform<br>
-For each supported platform, ARC Linux has a defconfig which pre-selects the right ISA, cpu, drivers etc.<br>
-  For AXS103 SDP        : `$ make ARCH=arc axs103_defconfig`<br>
-  For AXS101 SDP        : `$ make ARCH=arc axs101_defconfig`<br>
-  For OSCI VP for HS38  : `$ make ARCH=arc nsimosci_hs_defconfig`<br>
-  For OSCI VP for HS38x2: `$ make ARCH=arc nsimosci_hs_smp_defconfig`<br>
-  For OSCI VP for ARC770: `$ make ARCH=arc nsimosci_defconfig`<br>
+ (3). **Configure Linux kernel** for a specific ARC Core / platform<br>
+    For each supported platform, ARC Linux contains a "defconfig" which preselects the right ISA, cpu, relevant device drivers etc.<br>
+       AXS103 SDP        : `$ make ARCH=arc axs103_defconfig`<br>
+       AXS101 SDP        : `$ make ARCH=arc axs101_defconfig`<br>
+       OSCI VP for HS38  : `$ make ARCH=arc nsimosci_hs_defconfig`<br>
+       OSCI VP for HS38x2: `$ make ARCH=arc nsimosci_hs_smp_defconfig`<br>
+       OSCI VP for ARC770: `$ make ARCH=arc nsimosci_defconfig`<br>
 
- 4. Build the kernel image
+ (4). **Build** the kernel image
 
 ```bash
 $ make ARCH=arc -j
