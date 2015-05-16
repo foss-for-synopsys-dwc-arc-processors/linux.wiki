@@ -9,7 +9,7 @@ A minimal Designware ARC Linux system is comprised of the following components:
 
 Typically Root file system is hosted on a persistent storage media such as SD Card or Disk or network share. However to reduce external dependencies, especially in simulation environments, and to quickly get started, we will build ARC Linux with an initramfs (CONFIG_INITRAMFS_SOURCE) where the rootfs is embedded within kernel image at build time.
 
-embedded systems generally use a bootloader which we will avoid here for the sake of simplicity (although u-boot is well supported for both ARC cores).
+Embedded systems generally use a bootloader which we will avoid here for the sake of simplicity (although u-boot is well supported for both ARC cores).
 
 As the title suggests this document covers manual build using more of prebuilt components. There's a richer build environment based on **Buildroot** project which you can use to build a customized ARC Linux system from scratch. Refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
 
@@ -28,7 +28,7 @@ For Linux for ARC 770D:
 $ wget --no-check-certificate https://raw.githubusercontent.com/foss-for-synopsys-dwc-arc-processors/arc_initramfs_archives/master/ARC700/arc_initramfs_12_2013_gnu_4_8_ABI_v3.tgz
 $ tar -jxvf arc_initramfs_12_2013_gnu_4_8_ABI_v3.tgz  # generates directory arc_initramfs
 ```
- (3). **ARC GNU toolchain**
+ (3). **ARC GNU toolchain**:
 As of this writing (May 2015) building Linux for HS38 vs. ARC700 core requires a differently configured/built GNU toolchain [footnote]. Since the gcc driver is named the same for both (arc-linux-uclibc-gcc), please ensure you use the right variant of toolchain.
 
   * Prebuilt toolchains can be downloaded from [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases)
@@ -48,14 +48,14 @@ arc_gnu/2014.12-elf32(default) arc_gnu/2014.12-linux-arc700   arc_gnu/2014.12-li
  (1). Downloading/building kernel might require some **additional host packages** (git, make, ncurses-devel...) to be installed on Host machine. This might vary for your host distro (RedHat or Debian etc)
 
  (2). **Downloading ARC Linux** kernel sources
-Although ARC Linux is supported in upstream kernel repository maintained by Linus Torvalds (https://www.kernel.org/), as of this writing (May 2015), only ARC700 cores are supported. so get the kernel hosted at in our linux github repository.
+Although ARC Linux is supported in upstream kernel repository maintained by Linus Torvalds (https://www.kernel.org/), as of this writing (May 2015), only ARC700 cores are supported. So get the kernel hosted in our linux github repository.
 
   * Using git to fetch the kernel repository
 ```bash
 $ git clone https://github.com/foss-for-synopsys-dwc-arc-processors/linux.git
 $ cd linux ; git checkout -t -b arc-3.18 origin/arc-3.18
 ```
-  * Downloading the kernel source tarball
+  * Alternately, a quicker way is to download the source tarball (which lacks any revision history)
 ```bash
 $ wget https://github.com/foss-for-synopsys-dwc-arc-processors/linux/archive/arc-3.18.zip
 $ tar -zxvf arc-3.18.zip ; cd linux
@@ -79,8 +79,8 @@ The kernel binary vmlinux is generated
 
 # (D) Troubleshooting
 
- 1. On SNPS Farm Machines, default versions of make or git might not work
-/depot/git-1.8.4.3/bin/git
+ 1. On SNPS Farm Machines, default versions of make or git might not work<br>
+/depot/git-1.8.4.3/bin/git<br>
 /depot/make-3.82.bin/make
 
  2. Trouble accessing github
