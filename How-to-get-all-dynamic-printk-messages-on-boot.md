@@ -6,3 +6,6 @@ Most of drivers and even entire kernel subsystems are well instrumented with dyn
  2. In kernel **bootargs** add **"debug dyndbg=+p"**.
 
 Now boot kernel and capture very verbose console output.
+
+
+A very good link on kernel printing: http://elinux.org/Debugging_by_printing
