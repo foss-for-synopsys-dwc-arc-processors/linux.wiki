@@ -5,6 +5,7 @@ Building ARC Linux
 ------------------
  * [How to quickly get started with Linux for ARC cores with prebuilt components](How-to-quickly-get-started-with-Linux-for-ARC-cores-with-prebuilt-components)
  * [How to build kernel image for ARC cores manually](How-to-build-kernel-image-for-ARC-cores-manually)
+ * [How to build filesystem and kernel images for ARC cores with Buildroot](How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
 
 Running ARC Linux on various supported Platforms
 ------------------------------------------------
