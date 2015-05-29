@@ -4,6 +4,7 @@ This site provides guides / how-tos for building, running ARC Linux, some kernel
 Building ARC Linux
 ------------------
  * [How to quickly get started with Linux for ARC cores with prebuilt components](How-to-quickly-get-started-with-Linux-for-ARC-cores-with-prebuilt-components)
+ * [How to build kernel image for ARC cores manually](How-to-build-kernel-image-for-ARC-cores-manually)
 
 Running ARC Linux on various supported Platforms
 ------------------------------------------------
