@@ -20,5 +20,5 @@ kernel Internals
 Tips and Tricks
 ---------------
  * [How to get all dynamic printk messages on boot](How-to-get-all-dynamic-printk-messages-on-boot)
- * [How to enable USB mouse & keyboard in Qt4 applications](How-to-enable-USB-mouse-&-keyboard-in-Qt4-applications)
+ * [How to enable USB mouse & keyboard in Qt applications](How-to-enable-USB-mouse-&-keyboard-in-Qt-applications)
  * [How to debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger)
