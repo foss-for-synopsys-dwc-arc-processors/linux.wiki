@@ -12,15 +12,9 @@ This process involves using Buildroot.  Users not already familiar with Buildroo
 
 Download Buildroot from upstream Buildroot project repository:
 ```bash
-$ wget http://buildroot.uclibc.org/downloads/buildroot-2015.02.tar.gz
-$ tar -xf buildroot-2015.02.tar.gz
-$ cd buildroot-2015.02
-```
-
-Download and apply patch that adds support of AXS101 and AXS103 boards:
-```bash
-$ wget https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/patches/0001-board-add-support-for-ARC-AXS101-and-AXS103-Software.patch
-$ patch -p1 < 0001-board-add-support-for-ARC-AXS101-and-AXS103-Software.patch
+$ https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/archive/arc-axs103-1.0-rc4.tar.gz
+$ tar -xf arc-axs103-1.0-rc4.tar.gz
+$ cd buildroot-arc-axs103-1.0-rc4
 ```
 
 Now configure Buildroot to use default configuration for AXS103 and execute building procedure:
@@ -29,7 +23,7 @@ $ make snps_axs103_defconfig
 $ make
 ```
 
-Except loading tarballs with sources building takes about 30 minutes on modern dual-core machine.
+Except loading tarballs with sources building takes about 60 minutes on modern dual-core machine.
 
 # Execution of Linux image on the target board with MetaWare debugger via JTAG
 
@@ -71,27 +65,26 @@ As an alternative to MDB for downloading elf to AXS103 it's possible to use Open
 
 At this point the following log messages should appear in the console:
 ```
-Linux version 3.13.11 (abrodkin@abrodkin-e7440l) (gcc version 4.8.3 (Buildroot 2015.02) ) #2 SMP PREEMPT Fri Apr 3 175
+Linux version 3.18.10 (abrodkin@abrodkin-e7440l) (gcc version 4.8.4 (Buildroot 2015.05-00006-g15b6bf0) ) #4 SMP PREEMPT Tue Jun 30 17:21:01 MSK 2015
 Memory size set via devicetree 512M
 Machine model: snps,axs103
 Early serial console at MMIO32 0xe0022000 (options '115200n8')
 bootconsole [uart0] enabled
-AXS103: MB FPGA Date: 20-10-2014
-AXS103: CPU FPGA Date: 26-3-2015
-Freq is 75MHz
+Freq is 90MHz
+AXS: AXC003 CPU Card FPGA Date: 8-4-2015
+AXS: MainBoard v3 FPGA Date: 25-6-2015
 
 IDENTITY        : ARCVER [0x51] ARCNUM [0x0] CHIPID [ 0x0]
 processor [0]   : ARC HS38 (ARCv2 ISA) 
-CPU speed       : 50.00 Mhz
+CPU speed       : 90.00 Mhz
 Timers          : Timer0 Timer1 
 ISA Extn        : atomic ll64 unalign (not used)
                 : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
 BPU             : full match, cache:512, Predict Table:8192
-MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 512 (128x4), uDTLB 8, uITLB 4 
+MMU [v4]        : 8k PAGE, 2M Super Page (not used), JTLB 512 (128x4), uDTLB 8, uITLB 4 
 I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
 D-Cache         : 64K, 2way/set, 64B Line, PIPT
 SLC             : 512K, 64B Line
-SLC             : disabled, no IO coherency unit
 Vector Table    : 0x80000000
 Uncached Base   : 0xc0000000
 FPU             : SP DP 
@@ -100,43 +93,41 @@ OS ABI [v3]     : no-legacy-syscalls
 Extn [SMP]      : ARConnect (v3): 2 cores with IPI IDU DEBUG GRTC
 CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
 On node 0 totalpages: 65536
-free_area_init_node: node 0, pgdat 811cb5c0, node_mem_map 9fdc0000
+free_area_init_node: node 0, pgdat 820fd940, node_mem_map 9fdc0000
   Normal zone: 288 pages used for memmap
   Normal zone: 0 pages reserved
   Normal zone: 65536 pages, LIFO batch:15
-PERCPU: Embedded 3 pages/cpu @9fd96000 s6464 r0 d18112 u32768
-pcpu-alloc: s6464 r0 d18112 u32768 alloc=4*8192
+PERCPU: Embedded 5 pages/cpu @9fd8c000 s5696 r8192 d27072 u40960
+pcpu-alloc: s5696 r8192 d27072 u40960 alloc=5*8192
 pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
 Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 65248
-Kernel command line: earlycon=uart8250,mmio32,0xe0022000,115200n8 console=tty0 console=ttyS3,115200n8 consoleblank=0 1
+Kernel command line: earlycon=uart8250,mmio32,0xe0022000,115200n8 console=ttyS3,115200n8 debug print-fatal-signals=1
 PID hash table entries: 2048 (order: 0, 8192 bytes)
 Dentry cache hash table entries: 65536 (order: 5, 262144 bytes)
 Inode-cache hash table entries: 32768 (order: 4, 131072 bytes)
-Memory: 502560K/524288K available (4103K kernel code, 181K rwdata, 672K rodata, 13336K init, 249K bss, 21728K reserve)
+Memory: 486888K/524288K available (4361K kernel code, 179K rwdata, 816K rodata, 28472K init, 264K bss, 37400K reserv)
 Preemptible hierarchical RCU implementation.
 NR_IRQS:128
-ARConnect: IDU referenced from Devicetree 2 irqs
+MCIP: IDU referenced from Devicetree 2 irqs
 Console: colour dummy device 80x25
-console [tty0] enabled
-Calibrating delay loop... 49.56 BogoMIPS (lpj=247808)
+Calibrating delay loop... 89.49 BogoMIPS (lpj=447488)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 2048 (order: 0, 8192 bytes)
 Mountpoint-cache hash table entries: 2048 (order: 0, 8192 bytes)
-Idle Task [1] 9f061740
+Idle Task [1] 9f051000
 Trying to bring up CPU1 ...
 
 IDENTITY        : ARCVER [0x51] ARCNUM [0x1] CHIPID [ 0x0]
 processor [1]   : ARC HS38 (ARCv2 ISA) 
-CPU speed       : 50.00 Mhz
+CPU speed       : 90.00 Mhz
 Timers          : Timer0 Timer1 
 ISA Extn        : atomic ll64 unalign (not used)
                 : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
 BPU             : full match, cache:512, Predict Table:8192
-MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 512 (128x4), uDTLB 8, uITLB 4 
+MMU [v4]        : 8k PAGE, 2M Super Page (not used), JTLB 512 (128x4), uDTLB 8, uITLB 4 
 I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
 D-Cache         : 64K, 2way/set, 64B Line, PIPT
 SLC             : 512K, 64B Line
-SLC             : disabled, no IO coherency unit
 Vector Table    : 0x80000000
 Uncached Base   : 0xc0000000
 FPU             : SP DP 
@@ -145,16 +136,16 @@ OS ABI [v3]     : no-legacy-syscalls
 Extn [SMP]      : ARConnect (v3): 2 cores with IPI IDU DEBUG GRTC
 CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
 ## CPU1 LIVE ##: Executing Code...
-Idle Task [2] 9f061400
+Idle Task [2] 9f050c00
 Trying to bring up CPU2 ...
 Timeout: CPU2 FAILED to comeup !!!
-Idle Task [3] 9f0610c0
+Idle Task [3] 9f050800
 Trying to bring up CPU3 ...
 Timeout: CPU3 FAILED to comeup !!!
 Brought up 2 CPUs
 devtmpfs: initialized
 NET: Registered protocol family 16
-bio: create slab <bio-0> at 0
+irq: no irq domain found for /cpu_card/dw-apb-gpio@0x2000/gpio-controller@0 !
 SCSI subsystem initialized
 usbcore: registered new interface driver usbfs
 usbcore: registered new interface driver hub
@@ -176,12 +167,11 @@ RPC: Registered named UNIX socket transport module.
 RPC: Registered udp transport module.
 RPC: Registered tcp transport module.
 RPC: Registered tcp NFSv4.1 backchannel transport module.
-unpack rootfs image as initramfs...
-unpack initramfs done !
 ARC perf        : 8 counters (48 bits), 111 conditions, [overflow IRQ support]
-NTFS driver 2.1.30 [Flags: R/O].
+futex hash table entries: 1024 (order: 3, 65536 bytes)
+ntfs: driver 2.1.31 [Flags: R/O].
 jffs2: version 2.2. (NAND) �© 2001-2006 Red Hat, Inc.
-msgmni has been set to 981
+msgmni has been set to 950
 Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
 io scheduler noop registered
 io scheduler deadline registered
@@ -189,17 +179,22 @@ io scheduler cfq registered (default)
 arcpgufb e0017000.pgu: arc_pgu ID# 0xabbabaab, using the: ADV7511 HDMI Transmitter 1280x720@30, pixclk 75
 Console: switching to colour frame buffer device 160x45
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
-f0005000.dw-apb-uart: ttyS0 at MMIO 0xf0005000 (irq = 35, base_baud = 2083312) is a 16550A
-e0020000.uart: ttyS1 at MMIO 0xe0020000 (irq = 39, base_baud = 2083333) is a 16550A
-e0021000.uart: ttyS2 at MMIO 0xe0021000 (irq = 40, base_baud = 2083333) is a 16550A
-e0022000.uart: ttyS3 at MMIO 0xe0022000 (irq = 41, base_baud = 2083333) is a 16550A
+f0005000.dw-apb-uart: ttyS0 at MMIO 0xf0005000 (irq = 47, base_baud = 2083312) is a 16550A
+e0020000.uart: ttyS1 at MMIO 0xe0020000 (irq = 36, base_baud = 2083333) is a 16550A
+e0021000.uart: ttyS2 at MMIO 0xe0021000 (irq = 37, base_baud = 2083333) is a 16550A
+console [ttyS3] disabled
+e0022000.uart: ttyS3 at MMIO 0xe0022000 (irq = 38, base_baud = 2083333) is a 16550A
 console [ttyS3] enabled
 console [ttyS3] enabled
 bootconsole [uart0] disabled
 bootconsole [uart0] disabled
-NAND device: Manufacturer ID: 0x2c, Chip ID: 0xcc (Micron axs_nand)
-NAND bus width 8 instead 16 bit
-No NAND device found
+nand: device found, Manufacturer ID: 0x2c, Chip ID: 0xcc
+nand: Micron MT29F4G16ABADAWP
+nand: 512MiB, SLC, page size: 2048, OOB size: 64
+nand: WARNING: e0016000.nand: the ECC used on your system is too weak compared to the one required by the NAND chip
+Scanning device for bad blocks
+Bad eraseblock 0 at 0x000000000000
+stmmaceth e0018000.ethernet: no reset control found
 stmmac - user ID: 0x10, Synopsys ID: 0x37
  Ring mode enabled
  DMA HW capability register supported
@@ -208,63 +203,81 @@ stmmac - user ID: 0x10, Synopsys ID: 0x37
  TX Checksum insertion supported
  Enable RX Mitigation via HW Watchdog Timer
 libphy: stmmac: probed
-eth0: PHY ID 20005c7a at 1 IRQ 0 (stmmac-0:01) active
+eth0: PHY ID 20005c7a at 1 IRQ POLL (stmmac-0:01) active
 ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
 ehci-platform: EHCI generic platform driver
 ehci-platform e0040000.ehci: EHCI Host Controller
 ehci-platform e0040000.ehci: new USB bus registered, assigned bus number 1
-ehci-platform e0040000.ehci: irq 37, io mem 0xe0040000
+ehci-platform e0040000.ehci: irq 34, io mem 0xe0040000
 ehci-platform e0040000.ehci: USB 2.0 started, EHCI 1.00
-usb usb1: New USB device found, idVendor=1d6b, idProduct=0002
-usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
-usb usb1: Product: EHCI Host Controller
-usb usb1: Manufacturer: Linux 3.13.11 ehci_hcd
-usb usb1: SerialNumber: e0040000.ehci
 hub 1-0:1.0: USB hub found
 hub 1-0:1.0: 1 port detected
 ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
 ohci-platform: OHCI generic platform driver
 ohci-platform e0060000.ohci: Generic Platform OHCI controller
 ohci-platform e0060000.ohci: new USB bus registered, assigned bus number 2
-ohci-platform e0060000.ohci: irq 37, io mem 0xe0060000
-usb usb2: New USB device found, idVendor=1d6b, idProduct=0001
-usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
-usb usb2: Product: Generic Platform OHCI controller
-usb usb2: Manufacturer: Linux 3.13.11 ohci_hcd
-usb usb2: SerialNumber: e0060000.ohci
+ohci-platform e0060000.ohci: irq 34, io mem 0xe0060000
 hub 2-0:1.0: USB hub found
 hub 2-0:1.0: 1 port detected
 usbcore: registered new interface driver usb-storage
 mousedev: PS/2 mouse device common for all mice
+usbcore: registered new interface driver synaptics_usb
 i2c /dev entries driver
 sdhci: Secure Digital Host Controller Interface driver
 sdhci: Copyright(c) Pierre Ossman
 Synopsys Designware Multimedia Card Interface Driver
 dw_mmc e0015000.mmc: Using internal DMA controller.
 dw_mmc e0015000.mmc: Version ID is 270a
-dw_mmc e0015000.mmc: DW MMC controller at irq 38, 32 bit host data width, 16 deep fifo
+dw_mmc e0015000.mmc: DW MMC controller at irq 35, 32 bit host data width, 16 deep fifo
+dw_mmc e0015000.mmc: No vmmc regulator found
+dw_mmc e0015000.mmc: No vqmmc regulator found
 dw_mmc e0015000.mmc: 1 slots initialized
 sdhci-pltfm: SDHCI platform and OF driver helper
 usbcore: registered new interface driver usbhid
 usbhid: USB HID core driver
-TCP: bic registered
 TCP: cubic registered
-TCP: westwood registered
-TCP: htcp registered
 NET: Registered protocol family 17
-Freeing unused kernel memory: 13336K (80002000 - 80d08000)
-trying to start first userland process /init
+NET: Registered protocol family 15
+Freeing unused kernel memory: 28472K (80002000 - 81bd0000)
 Starting logging: OK
-Initializing random number generator... random: dd urandom read with 74 bits of entropy available
+Initializing random number generator... random: dd urandom read with 61 bits of entropy available
+usb 2-1: new low-speed USB device number 2 using ohci-platform
 done.
 Starting network...
+eth0: device MAC address 66:55:44:33:22:11
+input: LITEON Technology USB Multimedia Keyboard as /devices/axs10x_mb/e0060000.ohci/usb2/2-1/2-1:1.0/0003:046D:C3120
+hid-generic 0003:046D:C312.0001: input: USB HID v1.10 Keyboard [LITEON Technology USB Multimedia Keyboard] on usb-e00
+udhcpc (v1.23.2) started
+Sending discover...
+Sending discover...
+Sending discover...
+No lease, failing
 Starting dropbear sshd: OK
 
 Welcome to the ARC Software Development Platform
-axs103 login:
+axs103 login: root
 ```
 
 Enter login `root` and press Enter.
+
+Note if you see following in bootlog:
+```
+udhcpc (v1.23.2) started
+Sending discover...
+Sending discover...
+Sending discover...
+No lease, failing
+```
+
+And also later:
+```
+stmmaceth e0018000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
+```
+
+That means Ethernet PHY became alive a bit too late. And that means it's required to execute DHCP discovery once again from console:
+```
+udhcpc
+```
 
 Now you may run whatever programs were built from your Buildroot selections.  For the default arc3.13 linux release for AXS103 the following utilities are built and installed:
 
@@ -272,6 +285,8 @@ Now you may run whatever programs were built from your Buildroot selections.  Fo
  * mplayer
  * ffmpeg
  * perf
+ * iperf
+ * browser
 
 ```bash 
 # ls /dev
@@ -461,3 +476,14 @@ mount /dev/sda1 /mount
 ```
 mplayer /mount/BigBuckBunny_320x180.mp4
 ```
+
+## Running web-browser on AXS103
+For this it's required to have at least USB-mouse or USB-keyboard (preferably both) connected to "USB2.0-Host" port of SDP base-board.
+
+```bash
+export QWS_MOUSE_PROTO=USB:/dev/input/event1
+export QWS_KEYBOARD=usb:/dev/input/event0
+browser -qws
+```
+
+Now 
