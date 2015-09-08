@@ -1,4 +1,4 @@
-# Run VDK with provided kernel and root filsystem
+# Run VDK with provided kernel and root filesystem
 
 1. Make sure 32-bit libSDL is installed. On RedHat/CentOS/Fedora run: ```sudo {yum|dnf} install SDL.i686 -y```
 2. Install latest VDK (as of writing latest is K-2015.06)
@@ -7,7 +7,7 @@
   2. ```export LD_LIBRARY_PATH=$PWD/libso-gcc-4.7.2:$PWD/InnoRuntime/Libraries/runtime/codebase/gcc-4.7.2```
 4. Run VDK: ```./bin/vpm```, note it is required to run "vpm" binary from VDK's root folder but bot from "bin".
 
-# Run VDK with modified kernel and/or root filsystem
+# Run VDK with modified kernel and/or root filesystem
 
 ## Replace provided kernel
 
