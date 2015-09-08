@@ -11,6 +11,7 @@ Building ARC Linux
 Running ARC Linux on various supported Platforms
 ------------------------------------------------
  * [Getting Started with Linux on ARC AXS103 Software Development Platform (SDP)](Getting-Started-with-Linux-on-ARC-AXS103-Software-Development-Platform-(SDP))
+ * [How to run ARC Linux on HS38 VDK](How-to-run-ARC-Linux-on-HS38-VDK)
 
 kernel Internals
 ----------------
