@@ -12,9 +12,8 @@ This process involves using Buildroot.  Users not already familiar with Buildroo
 
 Download Buildroot from upstream Buildroot project repository:
 ```bash
-$ https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/archive/arc-axs103-1.0-rc4.tar.gz
-$ tar -xf arc-axs103-1.0-rc4.tar.gz
-$ cd buildroot-arc-axs103-1.0-rc4
+$ git clone git://git.busybox.net/buildroot
+$ git checkout -b local-2015.08 2015.08
 ```
 
 Now configure Buildroot to use default configuration for AXS103 and execute building procedure:
@@ -23,7 +22,7 @@ $ make snps_axs103_defconfig
 $ make
 ```
 
-Except loading tarballs with sources building takes about 60 minutes on modern dual-core machine.
+Building takes about 60 minutes on modern dual-core machine.
 
 # Execution of Linux image on the target board with MetaWare debugger via JTAG
 
