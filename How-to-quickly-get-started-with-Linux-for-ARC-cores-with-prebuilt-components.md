@@ -14,7 +14,7 @@ Embedded systems generally use a bootloader which we will avoid here for the sak
 As the title suggests this document covers manual build using more of prebuilt components. There's a richer build environment based on **Buildroot** project which you can use to build a customized ARC Linux system from scratch. Refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
 
 # (B) Prerequisites
- (1). This document assumes a **Linux host** (even if it is a VM such as VirtualBox/VMware Player) or a Linux server
+ (1). This document assumes a **Linux host** (it could be a native Linux server or even a Virtual Machine such as VirtualBox/VMware Player running a Linux installation)
 
  (2). We will use a **prebuilt Busybox based rootfs** which can be downloaded from this organization's github portal.  HS38 and ARC700 require different rootfs's as they are based on different Instructions Set Architecture (ISA) versions: ARCv2 and ARCompact respectively.
 
