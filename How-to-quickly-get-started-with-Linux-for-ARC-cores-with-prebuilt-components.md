@@ -48,17 +48,18 @@ arc_gnu/2014.12-elf32(default) arc_gnu/2014.12-linux-arc700   arc_gnu/2014.12-li
  (1). Downloading/building kernel might require some **additional host packages** (git, make, ncurses-devel...) to be installed on Host machine. This might vary for your host distro (RedHat or Debian etc)
 
  (2). **Downloading ARC Linux** kernel sources
-Although ARC Linux is supported in upstream kernel repository maintained by Linus Torvalds (https://www.kernel.org/), as of this writing (May 2015), only ARC700 cores are supported. So get the kernel hosted in our linux github repository.
+ARC Linux is supported in upstream kernel repository maintained by Linus Torvalds (https://www.kernel.org/). As of August 2015 (v4.2 release), supports both ARC700 as well as ARC HS38x cores.
 
   * Using git to fetch the kernel repository
 ```bash
-$ git clone https://github.com/foss-for-synopsys-dwc-arc-processors/linux.git
-$ cd linux ; git checkout -t -b arc-3.18 origin/arc-3.18
+$ git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+$ cd linux
+$ # optionally get a specific upstream tag: git checkout -b arc-4.2 v4.2
 ```
   * Alternately, a quicker way is to download the source tarball (which lacks any revision history)
 ```bash
-$ wget https://github.com/foss-for-synopsys-dwc-arc-processors/linux/archive/arc-3.18.zip
-$ tar -zxvf arc-3.18.zip ; cd linux
+$ wget https://kernel.org/pub/linux/kernel/v4.x/linux-4.2.2.tar.xz
+$ tar -Jxf linux-4.2.2.tar.xz ; mv linux-4.2.2 linux
 ```
 Note that the initramfs extracted in step (B)2 and kernel source need to be at same directory hierarchy.
 
