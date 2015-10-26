@@ -24,10 +24,16 @@ $ make
 ```
 
 Building takes about 15 minutes on modern dual-core machine.
+Note that build will produce following files:
+
+* rootfs.cpio, rootfs.tar - these 2 files contain minimalistic rootfs, for example "rootfs.cpio" could be re-used when manually building Linux kernel for ARC boards.
+* u-boot.bin - this is a binary image of U-Boot bootloader, it is meant to be programmed in AXS' SPI flash and then autostart on power-on.
+* uImage - this is Linux kernel prepared for loading by U-Boot bootloader. When "u-boot.bin" is programmed in AXS' SPI flash and autostarts on power-on it will attempt to find uImage on the first partition of the SD-card. But if one wants to load Linux kernel directly via JTAG then "vmlinux" should be built, for that run ```make menuconfig```, go to "Kernel -> Kernel binary format" and  select "vmlinux" (BR2_LINUX_KERNEL_VMLINUX).
+
 
 # Execution of Linux image on the target board with MetaWare debugger via JTAG
 
-After Buildroot has successfully created the image we need to load this Linux image onto the target and run it.
+After Buildroot has successfully created the image we need to load this Linux image onto the target and run it. And that's exactly the case when we want to have "vmlinux" created by Buildroot instead of "uImage", so follow instructions above and enable BR2_LINUX_KERNEL_VMLINUX.
 
 ## Preparation of the target board
 
