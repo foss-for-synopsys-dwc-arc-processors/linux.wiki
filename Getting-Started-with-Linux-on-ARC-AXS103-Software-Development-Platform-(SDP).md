@@ -23,7 +23,7 @@ $ make snps_axs103_defconfig
 $ make
 ```
 
-Building takes about 60 minutes on modern dual-core machine.
+Building takes about 15 minutes on modern dual-core machine.
 
 # Execution of Linux image on the target board with MetaWare debugger via JTAG
 
@@ -32,12 +32,11 @@ After Buildroot has successfully created the image we need to load this Linux im
 ## Preparation of the target board
 
 ### IO connections for Console
- 1. Connect LCD display to HDMI port of the board
- 2. Connect USB-keyboard to the USB-port of the board
- 3. Connect USB-cable from your host PC to the DataPort (used for serial communication and for built-in Digilent JTAG)
+ 1. Connect USB-keyboard to the USB-port of the board
+ 2. Connect USB-cable from your host PC to the DataPort (used for serial communication and for built-in Digilent JTAG)
 
-Debug consoles will be instantiated on both so-called "data-port" and on HDMI/USB.
-As a result, we may interact with running Linux distribution by means of either serial console or pair LCD (that displays console) and keyboard (that sends key presses to the console).
+Debug console will be instantiated on so-called "data-port".
+As a result, we may interact with running Linux distribution by means of serial console.
 
 To use serial console we must setup serial-port terminal on host PC/laptop. In case of Windows we may use HyperTerminal or Putty, in case of Linux host we may use minicom, gtkterm or cutecom. Terminal client must be set to baud-rate 115200, 8 bits.
 
