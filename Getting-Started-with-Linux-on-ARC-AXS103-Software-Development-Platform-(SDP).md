@@ -12,9 +12,9 @@ This process involves using Buildroot.  Users not already familiar with Buildroo
 
 Download Buildroot from upstream Buildroot project repository:
 ```bash
-$ git clone git://git.busybox.net/buildroot
-$ cd buildroot
-$ git checkout -b local-2015.08 2015.08
+$ wget http://buildroot.uclibc.org/downloads/buildroot-2015.08.1.tar.gz
+$ tar -xvf buildroot-2015.08.1.tar.gz
+$ cd buildroot-2015.08.1
 ```
 
 Now configure Buildroot to use default configuration for AXS103 and execute building procedure:
