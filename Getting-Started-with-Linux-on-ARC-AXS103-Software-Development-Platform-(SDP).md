@@ -328,11 +328,11 @@ Fortunately Buildroot may handle it easily. Just start Buildroot's configuration
 
 ## Building U-Boot for AXS103 board
 
-Anyway U-Boot for AXS103 board could be built from upstream sources starting from v2015.04 (as of the writing this is the most recent release of U-Boot) that way:
+Anyway U-Boot for AXS103 board could be built from upstream sources starting from v2015.10 (as of the writing this is the most recent release of U-Boot) that way:
 ```bash
-wget ftp://ftp.denx.de/pub/u-boot/u-boot-2015.04.tar.bz2
-tar -xf u-boot-2015.04.tar.bz2
-cd u-boot-2015.04/
+wget ftp://ftp.denx.de/pub/u-boot/u-boot-2015.10.tar.bz2
+tar -xf u-boot-2015.10.tar.bz2
+cd u-boot-2015.10/
 make axs103_defconfig
 ```
 
@@ -346,7 +346,7 @@ Once U-Boot is loaded on the AXS103 board it could be used for loading Linux ker
 
 On execution of U-Boot you'll see this in serial console:
 ```
-U-Boot 2015.04 (Apr 20 2015 - 17:41:57)
+U-Boot 2015.10 (Oct 26 2015 - 20:18:13 +0300)
 
 I2C:   ready
 DRAM:  512 MiB
@@ -356,7 +356,7 @@ In:    serial
 Out:   serial
 Err:   serial
 Net:   dwmac.e0018000
-Hit any key to stop autoboot:  3 
+Hit any key to stop autoboot:  0 
 AXS#
 ```
 
