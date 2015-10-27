@@ -63,15 +63,18 @@ $ tar -Jxf linux-4.2.2.tar.xz ; mv linux-4.2.2 linux
 ```
 Note that the initramfs extracted in step (B)2 and kernel source need to be at same directory hierarchy.
 
- (3). **Configure Linux kernel** for a specific ARC Core / platform<br>
-    For each supported platform, ARC Linux contains a "defconfig" which preselects the right ISA, cpu, relevant device drivers etc.<br>
+ (3). **Configure Linux kernel** for one of the many supported ARC platforms / target systems.
+  *  nSIM OSCI Linux Virtual Platform (simulation based) for ARC 770D as well as HS38
+  *  ARC Software Development Platforms (SDP): AXS101 (ARC770D based), AXS103 (HS38x based)
+
+  For each supported platform, ARC Linux contains a "defconfig" which configures the kernel appropriately: preselects the right ISA, Processor, Device Tree, relevant device drivers etc.<br>
        AXS103 SDP        : `$ make ARCH=arc axs103_defconfig`<br>
        AXS101 SDP        : `$ make ARCH=arc axs101_defconfig`<br>
        OSCI VP for HS38  : `$ make ARCH=arc nsimosci_hs_defconfig`<br>
        OSCI VP for HS38x2: `$ make ARCH=arc nsimosci_hs_smp_defconfig`<br>
        OSCI VP for ARC770: `$ make ARCH=arc nsimosci_defconfig`<br>
 
- (4). **Build** the kernel image
+(4). **Build** the kernel image
 
 ```bash
 $ make ARCH=arc -j
