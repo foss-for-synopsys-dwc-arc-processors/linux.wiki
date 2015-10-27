@@ -4,9 +4,8 @@ This site provides guides / how-tos for building, running ARC Linux, some kernel
 Building ARC Linux
 ------------------
  * [How to quickly get started with Linux for ARC cores with prebuilt components](How-to-quickly-get-started-with-Linux-for-ARC-cores-with-prebuilt-components)
- * [How to build kernel image for ARC cores manually](How-to-build-kernel-image-for-ARC-cores-manually)
  * [How to build filesystem and kernel images for ARC cores with Buildroot](How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
- * [How to use Buildroot for ARC](http://www.synopsys.com/Company/Publications/DWTB/Pages/dwtb-arc-processors-2013Q3.aspx)
+
 
 Running ARC Linux on various supported Platforms
 ------------------------------------------------
