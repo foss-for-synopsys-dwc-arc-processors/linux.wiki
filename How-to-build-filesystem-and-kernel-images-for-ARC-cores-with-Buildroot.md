@@ -31,95 +31,56 @@ sudo apt-get install build-essential subversion libncurses5-dev zlib1g-dev gawk 
 ```
 
 # Getting Buildroot
+Stable Buildroot releases are published every three months. Tarballs are available for each stable release (http://buildroot.org/downloads/). However, it is generally more convenient to clone the upstream Git
+repository. 
 
-Download latest official Buildroot release tarball from [http://buildroot.uclibc.org/download.html](http://buildroot.uclibc.org/download.html) (as of this writing it is version 2015.02).
 ```bash
-$ wget http://buildroot.uclibc.org/downloads/buildroot-2015.02.tar.gz
-$ tar -xf buildroot-2015.02.tar.gz
+$ git clone git://git.busybox.net/buildroot
 ```
 
 # Configuring Buildroot
 
 Now it is required to configure Buildroot so it generates executables for desired hardware, select origin of Linux kernel sources, its version and defconfig name, software packages to be built as well.
-
-Below is a step-by-step Buildroot configuration guide with screen-shots:
+Buildroot comes with a number of existing defconfigs for various publicly available hardware platforms. List them using
 ```bash
-$ cd buildroot-2015.02
+$ make list-defconfigs 
+```
+ 
+To configure Buildroot for generating images of filesystems and Linux kernel for ARC cores you may need one of the following minimal defconfigs: 
+`snps_axs101_defconfig` (build for snps_axs101), 
+`snps_axs103_defconfig` (build for snps_axs103), 
+`snps_hs38_smp_vdk_defconfig` (build for snps_hs38_smp_vdk), 
+`snps_hs38_vdk_defconfig` (build for snps_hs38_vdk)
+.
+```bash
+$ cd buildroot
+$ make snps_axs101_defconfig
+```
+
+# Extra configuration
+For extra configuration use:
+```bash
 $ make menuconfig
 ```
 
-## Select target architecture
-
-Go to Target options -> Target Architecture
-
-[[images/buildroot/01.png]]
-[[images/buildroot/02.png]]
-
-## Select target architecture
-
-Little-endian or big-endian ARC
-
-[[images/buildroot/03.png]]
-[[images/buildroot/04.png]]
-
-## Select preferred version of ARC core
-
-As of this writing following ARC cores are supported:
- * ARC 750D
- * ARC 770D
- * ARC HS38
-
-[[images/buildroot/05.png]]
-
-## Modify toolchain configuration
-To do it first return to the main menu with exit "button" until you're at the top-level menu and navigate to "Toolchain" sub-menu.
-
-[[images/buildroot/06.png]]
-
 There're lots of options to enable. You only need to select either one if you do need it.
-
-For example if you need C++ compiler then select *Enable C++ support*.
-Some packages that you can build with Buildroot may require support of particular features of toolchain so if that requirement is not met you'll need to go back to toolchain configuration to enable a missing feature.
-
-As soon as this step is complete it's possible to build toolchain only. Just exit configuration utility saving your new configuration and issue `make toolchain` command in console.
-
-## Select software packages to be built
-
 Buildroot has more than 1200 packages available that user may build with 1 mouse click.
 Go to "Target packages" and select packages you need.
-
-[[images/buildroot/11.png]]
-
-## Configure Linux kernel to be built
-
-If there's a need to build not only toolchain and software packages but Linux kernel as well it is possible to do automatically with Buildroot.
-
-Go to "Kernel" sub-menu, enable kernel building...
-
-[[images/buildroot/07.png]]
-
-Select version, and output format.
-
-If you're going to use JTAG to load built kernel image onto the target then select ***vmlinux***. If you're going to load kernel via U-Boot then select ***uImage***.
-
-[[images/buildroot/08.png]]
-
-## Filesystem images
+Some packages that you can build with Buildroot may require support of particular features of toolchain so if that requirement is not met you'll need to go to toolchain configuration to enable a missing feature.
 
 Depending on your use-case you may need different type of filesystem image.
 
-[[images/buildroot/09.png]]
-
 The most common use-cases are:
 
- 1. Initial RAM filesystem built linked into Linux kernel.<br>
+ 1. Initial RAM filesystem built linked into Linux kernel (`BR2_TARGET_ROOTFS_INITRAMFS`).<br>
 This builds filesystem in the same binary together with kernel itself and so user will need to load only one file on target and execute it. No additional storage is required in this case.
 
- 2. jffs2 root filesystem<br>
+ 2. jffs2 root filesystem (`BR2_TARGET_ROOTFS_JFFS2`)<br>
 This is used for putting root filesystem on embedded flash media on the target
 
- 3. tar the root filesystem<br>
+ 3. tar the root filesystem (`BR2_TARGET_ROOTFS_TAR`)<br>
 This will generate a tarball with full copy of root filesystem. Contents could be extracted for example on removable device (Sd/MMC-card, USB-flash drive or external HDD) and then attached to the target.
+
 
 # Building everything
 
@@ -136,23 +97,14 @@ To address mentioned problem user may use so-called offline build. First user do
 
 Download and extract Buildroot
 ```bash
-$ wget http://buildroot.uclibc.org/downloads/buildroot-2015.02.tar.gz
-$ tar -xf buildroot-2015.02.tar.gz
-$ cd buildroot-2015.02
+$ git clone git://git.busybox.net/buildroot
+$ cd buildroot
+$ make 
 ```
 
-Create file `.config` with the following contents in `buildroot-2015.02` folder:
-```
-BR2_arcle=y
-BR2_LINUX_KERNEL=y
-BR2_LINUX_KERNEL_DEFCONFIG="fpga"
-BR2_LINUX_KERNEL_VMLINUX=y
-BR2_TARGET_ROOTFS_INITRAMFS=y
-```
-
-Configure Buildroot from our configuration:
+Configure Buildroot from axs101 configuration:
 ```bash
-make oldconfig
+make snps_axs101_defconfig
 ```
 
 Build everything:
