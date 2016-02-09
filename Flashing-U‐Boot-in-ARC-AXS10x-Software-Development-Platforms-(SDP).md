@@ -1,9 +1,8 @@
-ARC SDP board has built-in SPI-flash storage which might be used for hosting auto-started applications such as bootloaders etc.
+ARC AXS10x Software Development Platforms (SDP) have built-in SPI-flash storage which may be used to host auto-started applications such as bootloaders, etc.
 
-And U-Boot fits there perfectly fine.
-Moreover very early boot SDP's pre-bootloader application is able to find images in that SPI-flash, load them in specified memory location and then execute it.
+U-Boot is a good fit for such application. Very early boot SDP's pre-bootloader application is able to find images in that SPI-flash, load them in specified memory location and then execute it.
 
-What's also nice it's possible to have separate images to be loaded a executed for different CPU cores.
+It's also possible to have separate images to be loaded and executed for different CPU cores.
 This allows us to have U-Boot images for both ARC 770D and ARC HS38 at once each starting when appropriate CPU tile is mounted on the base-board.
 
 Below are command for preparing [if needed - for ARCv2 CPUs] and flashing U-Boot in SPI flash.
