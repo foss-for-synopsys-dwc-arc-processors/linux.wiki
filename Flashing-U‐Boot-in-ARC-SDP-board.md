@@ -1,5 +1,3 @@
-U+2010
-
 ARC SDP board has built-in SPI-flash storage which might be used for hosting auto-started applications such as bootloaders etc.
 
 And U-Boot fits there perfectly fine.
