@@ -60,7 +60,7 @@ For example in case of AXS101 board and built-in Digilent JTAG probe this is as 
 mdb -digilent bin/arc770-uClibc/openwrt-arc770-generic-axs101-initramfs.elf
 ```
 
-For more options please refer to an article which talks on how to [run and debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger).
+For more options please refer to an article which talks on how to [run and debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger#real-hardware-asicfpga-via-jtag).
 
 # Useful links
 1. [Development FAQ (OpenWRT Wiki)](https://wiki.openwrt.org/doc/faq/development)
