@@ -18,11 +18,10 @@ Please refer to OpenWRT Wiki where examples for different host Linux distributio
 
 For example for Fedora 22 it will be:
 ```bash
-dnf install -y subversion binutils bzip2 gcc gcc-c++ gawk \
-gettext git-core flex ncurses-devel zlib-devel zlib-static \
-make patch unzip perl-ExtUtils-MakeMaker glibc glibc-devel \
-glibc-static quilt sed sdcc intltool sharutils bison wget \
-openssl-devel
+dnf install -y subversion binutils bzip2 gcc gcc-c++ gawk gettext git-core \
+flex ncurses-devel zlib-devel zlib-static make patch unzip \
+perl-ExtUtils-MakeMaker glibc glibc-devel glibc-static quilt sed sdcc \
+intltool sharutils bison wget openssl-devel
 ```
 
 # Building OpenWRT for ARC
