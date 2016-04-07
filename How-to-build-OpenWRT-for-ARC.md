@@ -52,6 +52,16 @@ If target system was "Synopsys DesignWare ARC 770D" then following files will be
 
 # Running OpenWRT on ARC
 
+### Running on ARC SDP boards
+
+Currently OpenWRT images built for ARC SDP are meant to be downloaded and executed on board with JTAG.
+For example in case of AXS101 board and built-in Digilent JTAG probe this is as easy as:
+```bash
+mdb -digilent bin/arc770-uClibc/openwrt-arc770-generic-axs101-initramfs.elf
+```
+
+For more options please refer to an article which talks on how to [run and debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger).
+
 # Useful links
 1. [Development FAQ (OpenWRT Wiki)](https://wiki.openwrt.org/doc/faq/development)
 2. [OpenWrt build system – Installation (OpenWRT Wiki)](https://wiki.openwrt.org/doc/howto/buildroot.exigence)
