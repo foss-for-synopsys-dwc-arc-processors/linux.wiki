@@ -46,6 +46,8 @@ If target system was "Synopsys DesignWare ARC 770D" then following files will be
  * **archs38-uClibc/openwrt-archs38-generic-axs103_idu-initramfs.elf** – this ELF file is for use with AXS103 board
  * **archs38-uClibc/openwrt-archs38-generic-nsim_hs-initramfs.elf** – this ELF file is for use with nSIM for ARC HS
 
+# Running OpenWRT on ARC
+
 # Useful links
 1. [Development FAQ (OpenWRT Wiki)](https://wiki.openwrt.org/doc/faq/development)
 2. [OpenWrt build system – Installation (OpenWRT Wiki)](https://wiki.openwrt.org/doc/howto/buildroot.exigence)
