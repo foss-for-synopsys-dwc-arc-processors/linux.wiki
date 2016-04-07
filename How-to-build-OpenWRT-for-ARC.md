@@ -60,9 +60,24 @@ For example in case of AXS101 board and built-in Digilent JTAG probe this is as 
 mdb -digilent bin/arc770-uClibc/openwrt-arc770-generic-axs101-initramfs.elf
 ```
 
-For more options please refer to an article which talks on how to [run and debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger#real-hardware-asicfpga-via-jtag).
+For more options please refer to an article which talks on how to [run and debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger).
 
+### Running in nSIM
+
+For that user needs to have nSIM simulator (even Free) installed on development machine.
+And then following command-line will work:
+```
+nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 \
+-prop=icache=32768,32,2,0 -prop=dcache=32768,32,4,0 -prop=nsim_isa_dpfp=none \
+-prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 \
+-prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 \
+-prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 \
+-prop=nsim_mem-dev=uart0 bin/arc770-uClibc/openwrt-arc770-generic-nsim_700-initramfs.elf
+```
+
+Note compared to "How to debug Linux kernel with MetaWare Debugger" article here cache line length is set to 32 bytes. This value matches cache line length of AXS101 board and so base kernel binary (without built-in deviec tree blob) is built only once both both AXS101 and nSIM.
 # Useful links
 1. [Development FAQ (OpenWRT Wiki)](https://wiki.openwrt.org/doc/faq/development)
 2. [OpenWrt build system – Installation (OpenWRT Wiki)](https://wiki.openwrt.org/doc/howto/buildroot.exigence)
 3. [Compiling OpenWrt from source (ljdelight.com)](http://ljdelight.com/compiling-openwrt-from-source/)
+4. [How to debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger)
