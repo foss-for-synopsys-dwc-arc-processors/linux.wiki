@@ -9,6 +9,10 @@ Unfortunately not all USB Wi-Fi dongles may work in access point mode (most are 
 
 One of widely available dongles is TP-Link TL-WN722N (https://wikidevi.com/wiki/TP-LINK_TL-WN722N) and we use it as a reference device for OpenWRT on ARC SDP.
 
+Additionally it's possible to build and run OpenWRT in nSIM simulator environment. This is almost useful for debugging purposes and simple smoke-testing if image will boot at all in user-space or not.
+
+So in this guide we'll touch both kinds of images: for real ARC SDP board as well as nSIM simulator engine.
+
 # Prerequisites
 
 OpenWRT could only be built on Linux host, so either real Linux host or virtual machine with Linux installed in the client should be used.
