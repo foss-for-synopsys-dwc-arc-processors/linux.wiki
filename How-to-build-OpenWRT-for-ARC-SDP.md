@@ -11,7 +11,17 @@ One of widely available dongles is TP-Link TL-WN722N (https://wikidevi.com/wiki/
 
 # Prerequisites
 
+OpenWRT could only be built on Linux host, so either real Linux host or virtual machine with Linux installed in the client should be used.
 
+Before building OpenWRT it's important to make sure build machine has all required packages installed.
+Please refer to OpenWRT Wiki where examples for different host Linux distributions are provided: https://wiki.openwrt.org/doc/howto/buildroot.exigence#examples_of_package_installations
+
+For example for Fedora 22 it will be:
+```bash
+dnf install -y subversion binutils bzip2 gcc gcc-c++ gawk gettext git-core flex \
+ncurses-devel zlib-devel zlib-static make patch unzip perl-ExtUtils-MakeMaker \
+glibc glibc-devel glibc-static quilt sed sdcc intltool sharutils bison wget openssl-devel
+```
 
 # Building OpenWRT for ARC
 
