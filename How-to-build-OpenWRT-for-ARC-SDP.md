@@ -8,3 +8,22 @@ Note even though ARC SDP has no built-in wireless interfaces it's possible to at
 Unfortunately not all USB Wi-Fi dongles may work in access point mode (most are supposed to be used only as wireless clients) and not all wireless chipsets are supported in recent versions of Linux kernel it makes sense to use USB Wi-Fi dongles based on Atheros so-called ath9k_htc chips: AR7010 (list of known devices with that chipset - https://wikidevi.com/wiki/Atheros_AR7010) or AR9271 (list of known devices with that chipset - https://wikidevi.com/wiki/Atheros_AR9271).
 
 One of widely available dongles is TP-Link TL-WN722N (https://wikidevi.com/wiki/TP-LINK_TL-WN722N) and we use it as a reference device for OpenWRT on ARC SDP.
+
+# Prerequisites
+
+
+
+# Building OpenWRT for ARC
+
+There's been no OpenWRT release since introduction of ARC architecture in it and so one building OpenWRT for ARC will need to use either random snapshot of sources or just git clone OpenWRT repo and build right in it (which I recommend to do because it will be easier to switch to newer sources as they appear).
+
+Here we'll discuss approach with local git repo.
+
+1. Clone OpenWRT git repository ```git clone https://git.openwrt.org/openwrt.git```
+2. Go into folder with local repository: ```cd openwrt```
+3. Run configuration utility: ```make menuconfig```
+
+
+# Useful links
+1. [Development FAQ on OpenWRT Wiki](https://wiki.openwrt.org/doc/faq/development)
+2. [Compiling OpenWrt from source (blog post on ljdelight.com)](http://ljdelight.com/compiling-openwrt-from-source/)http://ljdelight.com/compiling-openwrt-from-source/
