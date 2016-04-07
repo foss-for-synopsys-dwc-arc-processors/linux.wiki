@@ -28,7 +28,7 @@ perl-ExtUtils-MakeMaker glibc glibc-devel glibc-static quilt sed sdcc \
 intltool sharutils bison wget openssl-devel
 ```
 
-# Building OpenWRT for ARC
+# Building
 
 There's been no OpenWRT release since introduction of ARC architecture in it and so one building OpenWRT for ARC will need to use either random snapshot of sources or just git clone OpenWRT repo and build right in it (which I recommend to do because it will be easier to switch to newer sources as they appear).
 
@@ -50,7 +50,7 @@ If target system was "Synopsys DesignWare ARC 770D" then following files will be
  * **archs38-uClibc/openwrt-archs38-generic-axs103_idu-initramfs.elf** – this ELF file is for use with AXS103 board
  * **archs38-uClibc/openwrt-archs38-generic-nsim_hs-initramfs.elf** – this ELF file is for use with nSIM for ARC HS
 
-# Running OpenWRT on ARC
+# Running
 
 ### Running on ARC SDP boards
 
