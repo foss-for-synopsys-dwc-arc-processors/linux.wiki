@@ -26,4 +26,4 @@ Here we'll discuss approach with local git repo.
 
 # Useful links
 1. [Development FAQ on OpenWRT Wiki](https://wiki.openwrt.org/doc/faq/development)
-2. [Compiling OpenWrt from source (blog post on ljdelight.com)](http://ljdelight.com/compiling-openwrt-from-source/)http://ljdelight.com/compiling-openwrt-from-source/
+2. [Compiling OpenWrt from source (ljdelight.com)](http://ljdelight.com/compiling-openwrt-from-source/)
