@@ -33,7 +33,18 @@ Here we'll discuss approach with local git repo.
 1. Clone OpenWRT git repository ```git clone https://git.openwrt.org/openwrt.git```
 2. Go into folder with local repository: ```cd openwrt```
 3. Run configuration utility: ```make menuconfig```
+4. Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system.
+5. Run build procedure: ```make```
 
+When building gets finished resulting images will be located in "bin" folder.
+
+If target system was "Synopsys DesignWare ARC 770D" then following files will be produced:
+ * **arc770-uClibc/openwrt-arc770-generic-axs101-initramfs.elf** – this ELF file is for use with AXS101 board
+ * **arc770-uClibc/openwrt-arc770-generic-nsim_700-initramfs.elf** – this ELF file is for use with nSIM for ARC 700
+
+If target system was "Synopsys DesignWare ARC 770D" then following files will be produced:
+ * **archs38-uClibc/openwrt-archs38-generic-axs103_idu-initramfs.elf** – this ELF file is for use with AXS103 board
+ * **archs38-uClibc/openwrt-archs38-generic-nsim_hs-initramfs.elf** – this ELF file is for use with nSIM for ARC HS
 
 # Useful links
 1. [Development FAQ (OpenWRT Wiki)](https://wiki.openwrt.org/doc/faq/development)
