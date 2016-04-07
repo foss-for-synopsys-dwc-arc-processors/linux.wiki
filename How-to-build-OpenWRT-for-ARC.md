@@ -55,12 +55,20 @@ If target system was "Synopsys DesignWare ARC 770D" then following files will be
 ### Running on ARC SDP boards
 
 Currently OpenWRT images built for ARC SDP are meant to be downloaded and executed on board with JTAG.
+Make sure USB cable is connected to AXS's "dataport" - this will be used for connection to both built-in JTAG and serial console.
+
 For example in case of AXS101 board and built-in Digilent JTAG probe this is as easy as:
 ```bash
 mdb -digilent bin/arc770-uClibc/openwrt-arc770-generic-axs101-initramfs.elf
 ```
 
 For more options please refer to an article which talks on how to [run and debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger).
+
+If recommended USB Wi-Fi dongle is attached to the AXS101 board then after boot it is required to enable wireless interface (it is disabled by default). This could be done from serial console (which is available via AXS's "dataport") this way:
+```bash
+uci set wireless.radio0.disabled=0
+/etc/init.d/network restart
+```
 
 ### Running in nSIM
 
