@@ -49,7 +49,7 @@ Here we'll discuss approach with local git repo.
   ```
 * Run configuration utility: ```make menuconfig```
 * Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system, save configuration and exit from configuration utility.
- * By default OpenWRT has no Web-UI, so the only way to communicate with the board will be a serial console. But it is possible to enable and build fancy LUA-based Web-UI (so-called LuCI) for OpenWRT. For this we need to enable LuCI packages like this:
+ * By default OpenWRT has no WebUI, so the only way to communicate with the board will be a serial console. But it is possible to enable and build fancy LUA-based WebUI (so-called LuCI) for OpenWRT. For this we need to enable LuCI packages like this:
 
    ```
    scripts/feeds update
@@ -90,7 +90,7 @@ uci set wireless.radio0.disabled=0
 
 At this point new (open, i.e. with no encryption) Wi-Fi network "OpenWrt" will appear and users will be able to connect to it.
 
-If LuCI Web-UI was enabled before building OpenWRT then from devices connected to OpenWRT Wi-Fi network one may navigate to http://192.168.1.1 and play with OpenWRT administration interface. Note by default user name is "root" and password is not set (i.e. leave "password" field empty).
+If LuCI WebUI was enabled before building OpenWRT then from devices connected to OpenWRT Wi-Fi network one may navigate to http://192.168.1.1 and play with OpenWRT administration interface. Note by default user name is "root" and password is not set (i.e. leave "password" field empty).
 
 ### Running in nSIM
 
@@ -126,7 +126,7 @@ Note compared to "How to debug Linux kernel with MetaWare Debugger" article here
  * There's no good work-around for this issue as of now. So if one would try to get a lot of traffic through wireless interface if will eventually fail. For example this easily happens when running Speedtest app on a smartphone. Still normal browsing works quite reliably.
 
 * By default WebUI is not available for connections via wired network (eth0).
- * This is not an issue by its nature but just a feature. Because ARC SDP is set a normal Wi-fi router it treats its wired connection as external network (WAN), keeping all wireless clients behind NAT. If it is required to access OpenWRT's Web-UI via wired connection it is necessary to allow the router to accept connections from WAN like this:
+ * This is not an issue by its nature but just a feature. Because ARC SDP is set a normal Wi-fi router it treats its wired connection as external network (WAN), keeping all wireless clients behind NAT. If it is required to access OpenWRT's WebUI via wired connection it is necessary to allow the router to accept connections from WAN like this:
 
    ```
    uci set firewall.@zone[1].input=accept
@@ -134,4 +134,4 @@ Note compared to "How to debug Linux kernel with MetaWare Debugger" article here
    /etc/init.d/firewall restart
    ```
 
-     Once done navigate to SDP's IP-address. Note this address is not in 192.168.1.0/24 subnet and to learn it one may run ```ifconfig``` command in serial terminal and see "inet addr" of "eth0" interface. Or alternatively from  a device that is connected to OpenWRT Wi-Fi network in OpenWRT Web-UI check "Status -> Overview" page and there see "Address" in "Network -> IPv4 WAN Status".
+     Once done navigate to SDP's IP-address. Note this address is not in 192.168.1.0/24 subnet and to learn it one may run ```ifconfig``` command in serial terminal and see "inet addr" of "eth0" interface. Or alternatively from  a device that is connected to OpenWRT Wi-Fi network in OpenWRT WebUI check "Status -> Overview" page and there see "Address" in "Network -> IPv4 WAN Status".
