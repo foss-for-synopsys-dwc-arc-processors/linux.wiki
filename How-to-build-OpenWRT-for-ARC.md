@@ -123,3 +123,4 @@ Note compared to "How to debug Linux kernel with MetaWare Debugger" article here
    /etc/init.d/network restart
    ```
 * TL-WN722N USB Wi-Fi adapter silently dies on heavy load (STAR 9000979181)
+ * There's no good work-around for this issue as of now. So if one would try to get a lot of traffic through wireless interface if will eventually fail. For example this easily happens when running Speedtest app on a smartphone. Still normal browsing works quite reliably.
