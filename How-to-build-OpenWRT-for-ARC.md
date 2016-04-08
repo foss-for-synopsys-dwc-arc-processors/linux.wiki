@@ -115,3 +115,4 @@ Note compared to "How to debug Linux kernel with MetaWare Debugger" article here
 # Known issues
 
 * Unaligned access in br_multicast_add_group() (STAR 9000974739)
+* TL-WN722N USB Wi-Fi adapter silently dies on heavy load (STAR 9000979181)
