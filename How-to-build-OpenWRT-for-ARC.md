@@ -105,8 +105,13 @@ nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu
 ```
 
 Note compared to "How to debug Linux kernel with MetaWare Debugger" article here cache line length is set to 32 bytes. This value matches cache line length of AXS101 board and so base kernel binary (without built-in deviec tree blob) is built only once both both AXS101 and nSIM.
+
 # Useful links
 1. [Development FAQ (OpenWRT Wiki)](https://wiki.openwrt.org/doc/faq/development)
 2. [OpenWrt build system – Installation (OpenWRT Wiki)](https://wiki.openwrt.org/doc/howto/buildroot.exigence)
 3. [Compiling OpenWrt from source (ljdelight.com)](http://ljdelight.com/compiling-openwrt-from-source/)
 4. [How to debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger)
+
+# Known issues
+
+* Unaligned access in br_multicast_add_group() (STAR 9000974739)
