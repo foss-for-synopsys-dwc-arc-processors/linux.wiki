@@ -81,6 +81,8 @@ uci set wireless.radio0.disabled=0
 /etc/init.d/network restart
 ```
 
+At this point new (open, i.e. with no encryption) Wi-Fi network "OpenWrt" will appear and users will be able to connect to it.
+
 ### Running in nSIM
 
 For that user needs to have nSIM simulator (even Free) installed on development machine.
