@@ -34,11 +34,22 @@ There's been no OpenWRT release since introduction of ARC architecture in it and
 
 Here we'll discuss approach with local git repo.
 
-1. Clone OpenWRT git repository ```git clone https://git.openwrt.org/openwrt.git```
-2. Go into folder with local repository: ```cd openwrt```
-3. Run configuration utility: ```make menuconfig```
-4. Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system.
-5. Run build procedure: ```make```
+* Clone OpenWRT git repository ```git clone https://git.openwrt.org/openwrt.git```
+* Go into folder with local repository: ```cd openwrt```
+* As of today there're 3 patches that were not yet applied to upstream master tree, these are:
+ * http://patchwork.ozlabs.org/patch/604854/
+ * http://patchwork.ozlabs.org/patch/604855/
+ * http://patchwork.ozlabs.org/patch/608143/
+
+  It is required to apply these patches to a local source tree which could be done with following commands:
+  ```
+  curl http://patchwork.ozlabs.org/patch/604854/mbox/ | git am
+  curl http://patchwork.ozlabs.org/patch/604855/mbox/ | git am
+  curl http://patchwork.ozlabs.org/patch/608143/mbox/ | git am
+  ```
+* Run configuration utility: ```make menuconfig```
+* Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system.
+* Run build procedure: ```make```
 
 When building gets finished resulting images will be located in "bin" folder.
 
