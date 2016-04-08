@@ -50,10 +50,11 @@ Here we'll discuss approach with local git repo.
 * Run configuration utility: ```make menuconfig```
 * Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system, save configuration and exit from configuration utility.
  * By default OpenWRT has no Web-UI, so the only way to communicate with the board will be a serial console. But it is possible to enable and build fancy LUA-based Web-UI (so-called LuCI) for OpenWRT. For this we need to enable LuCI packages like this:
- ```
- scripts/feeds update
- scripts/feeds install luci
- ```
+
+   ```
+   scripts/feeds update
+   scripts/feeds install luci
+   ```
  And then select LuCI in configuration. Run ```make menuconfig``` and enable **luci** in "LuCI -> Collections".
 * Run build procedure: ```make```
 
@@ -115,4 +116,10 @@ Note compared to "How to debug Linux kernel with MetaWare Debugger" article here
 # Known issues
 
 * Unaligned access in br_multicast_add_group() (STAR 9000974739)
+ * As a work-around one may try to disable "multicast to unicast" option this way:
+   
+   ```
+   uci set network.lan.multicast_to_unicast=0
+   /etc/init.d/network restart
+   ```
 * TL-WN722N USB Wi-Fi adapter silently dies on heavy load (STAR 9000979181)
