@@ -48,7 +48,13 @@ Here we'll discuss approach with local git repo.
   curl http://patchwork.ozlabs.org/patch/608143/mbox/ | git am
   ```
 * Run configuration utility: ```make menuconfig```
-* Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system.
+* Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system, save configuration and exit from configuration utility.
+ * By default OpenWRT has no Web-UI, so the only way to communicate with the board will be a serial console. But it is possible to enable and build fancy LUA-based Web-UI (so-called LuCI) for OpenWRT. For this we need to enable LuCI packages like this:
+ ```
+ scripts/feeds update
+ scripts/feeds install luci
+ ```
+ And then select LuCI in configuration. Run ```make menuconfig``` and enable **luci** in "LuCI -> Collections".
 * Run build procedure: ```make```
 
 When building gets finished resulting images will be located in "bin" folder.
