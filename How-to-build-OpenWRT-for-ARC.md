@@ -133,3 +133,5 @@ Note compared to "How to debug Linux kernel with MetaWare Debugger" article here
    uci commit firewall
    /etc/init.d/firewall restart
    ```
+
+     Once done navigate to SDP's IP-address. Note this address is not in 192.168.1.0/24 subnet and to learn it one may run ```ifconfig``` command in serial terminal and see "inet addr" of "eth0" interface. Or alternatively from  a device that is connected to OpenWRT Wi-Fi network in OpenWRT Web-UI check "Status -> Overview" page and there see "Address" in "Network -> IPv4 WAN Status".
