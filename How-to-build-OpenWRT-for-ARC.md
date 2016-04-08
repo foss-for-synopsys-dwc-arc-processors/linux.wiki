@@ -89,6 +89,8 @@ uci set wireless.radio0.disabled=0
 
 At this point new (open, i.e. with no encryption) Wi-Fi network "OpenWrt" will appear and users will be able to connect to it.
 
+If LuCI Web-UI was enabled before building OpenWRT then from devices connected to OpenWRT Wi-Fi network one may navigate to http://192.168.1.1 and play with OpenWRT administration interface. Note by default user name is "root" and password is not set (i.e. leave "password" field empty).
+
 ### Running in nSIM
 
 For that user needs to have nSIM simulator (even Free) installed on development machine.
