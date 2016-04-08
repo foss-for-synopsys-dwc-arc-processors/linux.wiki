@@ -132,6 +132,8 @@ Note compared to "How to debug Linux kernel with MetaWare Debugger" article here
 * TL-WN722N USB Wi-Fi adapter silently dies on heavy load (STAR 9000979181)
  * There's no good work-around for this issue as of now. So if one would try to get a lot of traffic through wireless interface if will eventually fail. For example this easily happens when running Speedtest app on a smartphone. Still normal browsing works quite reliably.
 
+    Anyways if wireless network OpenWRT silently disappears disconnect and connect back USB Wi-Fi adapter and issue ```/etc/init.d/network restart``` command in serial terminal. This will recover OpenWRT wireless network.
+
 * By default WebUI is not available for connections via wired network (eth0).
  * This is not an issue by its nature but just a feature. Because ARC SDP is set a normal Wi-fi router it treats its wired connection as external network (WAN), keeping all wireless clients behind NAT. If it is required to access OpenWRT's WebUI via wired connection it is necessary to allow the router to accept connections from WAN like this:
 
