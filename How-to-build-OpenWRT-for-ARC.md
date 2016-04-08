@@ -15,6 +15,8 @@ So in this guide we'll touch both kinds of images: for real ARC SDP board as wel
 
 # Prerequisites
 
+## Software
+
 OpenWRT could only be built on Linux host, so either real Linux host or virtual machine with Linux installed in the client should be used.
 
 Before building OpenWRT it's important to make sure build machine has all required packages installed.
@@ -27,6 +29,11 @@ flex ncurses-devel zlib-devel zlib-static make patch unzip \
 perl-ExtUtils-MakeMaker glibc glibc-devel glibc-static quilt sed sdcc \
 intltool sharutils bison wget openssl-devel
 ```
+
+## Hardware
+ * Right after fresh start OpenWRT on ARC SDP will have wireless disabled and wired interface won't accept connections from outside. Because of that it is required to have ARC SDP board is connected to development host via "data-port". Serial port terminal should be available on that machine. Anything like Hyperterinal, minicom, cutecom, putty will work. Terminal must be set for baud-rate 115200 with 8 data bits, no parity, and 1 stop bit.
+
+ * It is essential that for operating as a router ARC SDP must be connected to existing Ethernet network. Moreover it is supposed that on start the SDP board will gets its wired network settings from DHCP server, so it must present and serve wired clients.
 
 # Building
 
