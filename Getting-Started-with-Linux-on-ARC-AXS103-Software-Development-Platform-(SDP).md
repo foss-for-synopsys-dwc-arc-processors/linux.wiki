@@ -12,9 +12,9 @@ This process involves using Buildroot.  Users not already familiar with Buildroo
 
 Download Buildroot from upstream Buildroot project repository:
 ```bash
-$ wget http://buildroot.uclibc.org/downloads/buildroot-2015.08.1.tar.gz
-$ tar -xvf buildroot-2015.08.1.tar.gz
-$ cd buildroot-2015.08.1
+$ wget http://buildroot.uclibc.org/downloads/buildroot-2016.02.tar.gz
+$ tar -xvf buildroot-2016.02.tar.gz
+$ cd buildroot-2016.02
 ```
 
 Now configure Buildroot to use default configuration for AXS103 and execute building procedure:
@@ -70,84 +70,86 @@ As an alternative to MDB for downloading elf to AXS103 it's possible to use Open
 
 At this point the following log messages should appear in the console:
 ```
-Linux version 4.2.0-rc5 (abrodkin@abrodkin-e7440l) (gcc version 4.8.4 (Buildroot 2015.08.1) ) #3 SMP PREEMPT Mon Oct 5
-Memory size set via devicetree 512M
+Linux version 4.4.0 (ltrimas@ltrimas-z400) (gcc version 4.8.5 (Buildroot 2016.02-dirty) ) #10 SMP PREEMPT Fri Apr 8 18:37:36 MSK 2016
+Memory @ 80000000 [512M] 
 Machine model: snps,axs103
 earlycon: Early serial console at MMIO32 0xe0022000 (options '115200n8')
 bootconsole [uart0] enabled
-Freq is 90MHz
-AXS: AXC003 CPU Card FPGA Date: 1-6-2015
+Freq is 75MHz
+AXS: AXC003 CPU Card FPGA Date: 21-3-2016
 AXS: MainBoard v3 FPGA Date: 25-6-2015
 
-IDENTITY        : ARCVER [0x51] ARCNUM [0x0] CHIPID [ 0x0]
-processor [0]   : ARC HS38 R2.0 (ARCv2 ISA) 
-CPU speed       : 90.00 Mhz
-Timers          : Timer0 Timer1 
-ISA Extn        : atomic ll64 unalign (not used)
-                : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
-BPU             : full match, cache:512, Predict Table:8192
-MMU [v4]        : 8k PAGE, 2M Super Page (not used), JTLB 512 (128x4), uDTLB 8, uITLB 4 
-I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
-D-Cache         : 64K, 2way/set, 64B Line, PIPT
-SLC             : 512K, 64B Line
-Vector Table    : 0x80000000
-Uncached Base   : 0xc0000000
-FPU             : SP DP 
-DEBUG           : ActionPoint smaRT RTT 
-OS ABI [v3]     : no-legacy-syscalls
-Extn [SMP]      : ARConnect (v3): 2 cores with IPI IDU DEBUG GRTC
+IDENTITY	: ARCVER [0x52] ARCNUM [0x0] CHIPID [ 0x0]
+processor [0]	: ARC HS38 R2.1 (ARCv2 ISA) 
+CPU speed	: 75.00 Mhz
+Timers		: Timer0 Timer1 
+ISA Extn	: atomic ll64 unalign (not used)
+		: mpy[opt 9] div_rem norm barrel-shift swap minmax swape
+BPU		: full match, cache:512, Predict Table:8192
+MMU [v4]	: 8k PAGE, 2M Super Page(not used) , JTLB 512 (128x4), uDTLB 8, uITLB 4 
+I-Cache		: 64K, 4way/set, 64B Line, VIPT aliasing
+D-Cache		: 64K, 2way/set, 64B Line, PIPT
+SLC		: 512K, 64B Line
+IOC		:
+Vector Table	: 0x80000000
+Uncached Base	: 0xc0000000
+FPU		: SP DP 
+DEBUG		: ActionPoint smaRT RTT 
+OS ABI [v3]	: no-legacy-syscalls
+Extn [SMP]	: ARConnect (v2): 2 cores with IPI IDU DEBUG GRTC
 CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
 On node 0 totalpages: 65536
-free_area_init_node: node 0, pgdat 80618840, node_mem_map 9fdc0000
+free_area_init_node: node 0, pgdat 80d1fb40, node_mem_map 9fdc0000
   Normal zone: 288 pages used for memmap
   Normal zone: 0 pages reserved
   Normal zone: 65536 pages, LIFO batch:15
-PERCPU: Embedded 6 pages/cpu @9fd86000 s12736 r8192 d28224 u49152
-pcpu-alloc: s12736 r8192 d28224 u49152 alloc=6*8192
+PERCPU: Embedded 6 pages/cpu @9fd62000 s13184 r8192 d27776 u49152
+pcpu-alloc: s13184 r8192 d27776 u49152 alloc=6*8192
 pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
 Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 65248
-Kernel command line: earlycon=uart8250,mmio32,0xe0022000,115200n8 console=ttyS3,115200n8 debug print-fatal-signals=1
+Kernel command line: earlycon=uart8250,mmio32,0xe0022000,115200n8 console=tty0 console=ttyS3,115200n8 debug print-fatal-signals=1 consoleblank=0 video=1280x720@60
 PID hash table entries: 2048 (order: 0, 8192 bytes)
 Dentry cache hash table entries: 65536 (order: 5, 262144 bytes)
 Inode-cache hash table entries: 32768 (order: 4, 131072 bytes)
-Memory: 514360K/524288K available (4492K kernel code, 154K rwdata, 872K rodata, 752K init, 260K bss, 9928K reserved, )
+Memory: 506784K/524288K available (4705K kernel code, 155K rwdata, 968K rodata, 7640K init, 272K bss, 17504K reserved, 0K cma-reserved)
 Preemptible hierarchical RCU implementation.
-        Additional per-CPU info printed with stalls.
-        Build-time adjustment of leaf fanout to 32.
+	Build-time adjustment of leaf fanout to 32.
 NR_IRQS:128
 MCIP: IDU referenced from Devicetree 2 irqs
-clocksource: ARConnect GRTC: mask: 0xffffffffffffffff max_cycles: 0x14c1bad020, max_idle_ns: 440795203127 ns
+clocksource: ARConnect GRTC: mask: 0xffffffffffffffff max_cycles: 0x114c1bade8, max_idle_ns: 440795203839 ns
 Console: colour dummy device 80x25
-Calibrating delay loop... 89.49 BogoMIPS (lpj=447488)
+console [tty0] enabled
+Calibrating delay loop... 73.72 BogoMIPS (lpj=368640)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 2048 (order: 0, 8192 bytes)
 Mountpoint-cache hash table entries: 2048 (order: 0, 8192 bytes)
-Idle Task [1] 9f046800
+Idle Task [1] 9f046400
 Trying to bring up CPU1 ...
 
-IDENTITY        : ARCVER [0x51] ARCNUM [0x1] CHIPID [ 0x0]
-processor [1]   : ARC HS38 R2.0 (ARCv2 ISA) 
-CPU speed       : 90.00 Mhz
-Timers          : Timer0 Timer1 
-ISA Extn        : atomic ll64 unalign (not used)
-                : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
-BPU             : full match, cache:512, Predict Table:8192
-MMU [v4]        : 8k PAGE, 2M Super Page (not used), JTLB 512 (128x4), uDTLB 8, uITLB 4 
-I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
-D-Cache         : 64K, 2way/set, 64B Line, PIPT
-SLC             : 512K, 64B Line
-Vector Table    : 0x80000000
-Uncached Base   : 0xc0000000
-FPU             : SP DP 
-DEBUG           : ActionPoint smaRT RTT 
-OS ABI [v3]     : no-legacy-syscalls
-Extn [SMP]      : ARConnect (v3): 2 cores with IPI IDU DEBUG GRTC
+IDENTITY	: ARCVER [0x52] ARCNUM [0x1] CHIPID [ 0x0]
+processor [1]	: ARC HS38 R2.1 (ARCv2 ISA) 
+CPU speed	: 75.00 Mhz
+Timers		: Timer0 Timer1 
+ISA Extn	: atomic ll64 unalign (not used)
+		: mpy[opt 9] div_rem norm barrel-shift swap minmax swape
+BPU		: full match, cache:512, Predict Table:8192
+MMU [v4]	: 8k PAGE, 2M Super Page(not used) , JTLB 512 (128x4), uDTLB 8, uITLB 4 
+I-Cache		: 64K, 4way/set, 64B Line, VIPT aliasing
+D-Cache		: 64K, 2way/set, 64B Line, PIPT
+SLC		: 512K, 64B Line
+IOC		:
+Vector Table	: 0x80000000
+Uncached Base	: 0xc0000000
+FPU		: SP DP 
+DEBUG		: ActionPoint smaRT RTT 
+OS ABI [v3]	: no-legacy-syscalls
+Extn [SMP]	: ARConnect (v2): 2 cores with IPI IDU DEBUG GRTC
 CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
 ## CPU1 LIVE ##: Executing Code...
-Idle Task [2] 9f046400
+Idle Task [2] 9f046000
 Trying to bring up CPU2 ...
 Timeout: CPU2 FAILED to comeup !!!
-Idle Task [3] 9f046000
+Idle Task [3] 9f05fc00
 Trying to bring up CPU3 ...
 Timeout: CPU3 FAILED to comeup !!!
 Brought up 2 CPUs
@@ -175,9 +177,10 @@ RPC: Registered named UNIX socket transport module.
 RPC: Registered udp transport module.
 RPC: Registered tcp transport module.
 RPC: Registered tcp NFSv4.1 backchannel transport module.
+ARC perf	: 8 counters (48 bits), 113 conditions, [overflow IRQ support]
 futex hash table entries: 1024 (order: 3, 65536 bytes)
 ntfs: driver 2.1.32 [Flags: R/O].
-jffs2: version 2.2. (NAND) �© 2001-2006 Red Hat, Inc.
+jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
 Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
 io scheduler noop registered
 io scheduler deadline registered
@@ -192,6 +195,10 @@ console [ttyS3] enabled
 console [ttyS3] enabled
 bootconsole [uart0] disabled
 bootconsole [uart0] disabled
+[drm] Initialized drm 1.1.0 20060810
+arcpgu e0017000.pgu: arc_pgu ID: 0xabbabaab
+Console: switching to colour frame buffer device 160x45
+arcpgu e0017000.pgu: fb0:  frame buffer device
 stmmaceth e0018000.ethernet: no reset control found
 stmmac - user ID: 0x10, Synopsys ID: 0x37
  Ring mode enabled
@@ -227,7 +234,7 @@ Synopsys Designware Multimedia Card Interface Driver
 dw_mmc e0015000.mmc: IDMAC supports 32-bit address mode.
 dw_mmc e0015000.mmc: Using internal DMA controller.
 dw_mmc e0015000.mmc: Version ID is 270a
-dw_mmc e0015000.mmc: DW MMC controller at irq 35, 32 bit host data width, 16 deep fifo
+dw_mmc e0015000.mmc: DW MMC controller at irq 35,32 bit host data width,16 deep fifo
 dw_mmc e0015000.mmc: No vmmc regulator found
 dw_mmc e0015000.mmc: No vqmmc regulator found
 dw_mmc e0015000.mmc: 1 slots initialized
@@ -237,26 +244,22 @@ usbhid: USB HID core driver
 NET: Registered protocol family 17
 NET: Registered protocol family 15
 ttyS3 - failed to request DMA
-Freeing unused kernel memory: 752K (80002000 - 800be000)
-mmc_host mmc0: Bus speed (slot 0) = 50000000Hz (slot req 25000000Hz, actual 25000000HZ div = 1)
-mmc0: new SD card at address b368
-blk_queue_max_segment_size: set to minimum 8192
-mmcblk0: mmc0:b368 SDC   1.82 GiB 
- mmcblk0: p1 p2
+Freeing unused kernel memory: 7640K (80002000 - 80778000)
 Starting logging: OK
-Initializing random number generator... random: dd urandom read with 17 bits of entropy available
+Initializing random number generator... random: dd urandom read with 31 bits of entropy available
 done.
 Starting network...
-eth0: device MAC address 4e:cd:f8:9c:93:47
-udhcpc (v1.23.2) started
-Sending discover...
+eth0: device MAC address fa:3d:7c:78:02:44
+udhcpc (v1.24.1) started
 Sending discover...
 stmmaceth e0018000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
 Sending discover...
-Sending select for 10.42.0.246...
-Lease of 10.42.0.246 obtained, lease time 3600
+Sending discover...
+Sending select for 10.42.0.161...
+Lease of 10.42.0.161 obtained, lease time 3600
 deleting routers
 adding dns 10.42.0.1
+Starting dropbear sshd: OK
 
 Welcome to the ARC Software Development Platform
 axs103 login: root
@@ -330,9 +333,9 @@ Fortunately Buildroot may handle it easily. Just start Buildroot's configuration
 
 Anyway U-Boot for AXS103 board could be built from upstream sources starting from v2015.10 (as of the writing this is the most recent release of U-Boot) that way:
 ```bash
-wget ftp://ftp.denx.de/pub/u-boot/u-boot-2015.10.tar.bz2
-tar -xf u-boot-2015.10.tar.bz2
-cd u-boot-2015.10/
+wget ftp://ftp.denx.de/pub/u-boot/u-boot-2016.03.tar.bz2
+tar -xf u-boot-2016.03.tar.bz2
+cd u-boot-2016.03/
 make axs103_defconfig
 ```
 
@@ -340,23 +343,69 @@ Now depending on use-case 2 different commands should be used.
  * for programming in on-board SPI flash: ```make u-boot.bin```
  * for loading U-Boot with debugger via JTAG: ```make mdbtrick```
 
+## Flashing U‐Boot in ARC AXS10x Software Development Platforms (SDP)  
+ARC AXS10x Software Development Platforms (SDP) have built-in SPI-flash storage which may be used to host auto-started applications such as bootloaders, etc.  
+Detailed instructions are available in this article:  
+[Flashing U‐Boot in ARC AXS10x Software Development Platforms (SDP)](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/Flashing-U%E2%80%90Boot-in-ARC-AXS10x-Software-Development-Platforms-%28SDP%29)
+
+## Loading U-Boot with debugger via JTAG
+* Single-core (either single-core HW or the first core of multi-core HW)
+```bash
+### Ashling Opella-XD
+mdb -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -nooptions -OK -memxfersize=0x8000 u-boot
+
+### Digilent
+mdb -digilent -prop=dig_speed=10000000 u-boot
+```
+
+* Dual-core SMP (first 2 cores of multi-core HW)
+```bash
+### Ashling Opella-XD
+mdb -pset=1 -psetname=core0 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -memxfersize=0x8000 u-boot
+mdb -pset=2 -psetname=core1 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 u-boot
+mdb -multifiles=core0,core1 -OK
+
+### Digilent
+mdb -pset=1 -psetname=core0 -digilent -prop=dig_speed=10000000 u-boot
+mdb -pset=2 -psetname=core1 -digilent -prop=download=2 u-boot
+mdb -multifiles=core0,core1 -OK
+```
+
+* Quad-core SMP (first 4 cores of multi-core HW)
+```bash
+### Ashling Opella-XD
+mdb -pset=1 -psetname=core0 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -memxfersize=0x8000 u-boot
+mdb -pset=2 -psetname=core1 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 u-boot
+mdb -pset=3 -psetname=core2 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 u-boot
+mdb -pset=4 -psetname=core3 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 u-boot
+mdb -multifiles=core0,core1,core2,core3 -OK
+
+### Digilent
+mdb -pset=1 -psetname=core0 -digilent -prop=dig_speed=10000000 u-boot
+mdb -pset=2 -psetname=core1 -digilent -prop=download=2 u-boot
+mdb -pset=3 -psetname=core2 -digilent -prop=download=2 u-boot
+mdb -pset=4 -psetname=core3 -digilent -prop=download=2 u-boot
+mdb -multifiles=core0,core1,core2,core3 -OK   
+```
 ## Preparing U-Boot for automatic load of Linux kernel
 
 Once U-Boot is loaded on the AXS103 board it could be used for loading Linux kernel image from different media manually and automatically.
 
 On execution of U-Boot you'll see this in serial console:
 ```
-U-Boot 2015.10 (Oct 26 2015 - 20:18:13 +0300)
+U-Boot 2016.03 (Apr 12 2016 - 16:59:04 +0300)
 
 I2C:   ready
 DRAM:  512 MiB
 NAND:  512 MiB
 MMC:   Synopsys Mobile storage: 0
-In:    serial
-Out:   serial
-Err:   serial
-Net:   dwmac.e0018000
-Hit any key to stop autoboot:  0 
+In:    serial0@e0022000
+Out:   serial0@e0022000
+Err:   serial0@e0022000
+Net:   
+Warning: ethernet@e0018000 (eth0) using random MAC address - de:b2:a1:6e:99:4c
+eth0: ethernet@e0018000
+Hit any key to stop autoboot:  0
 AXS#
 ```
 
