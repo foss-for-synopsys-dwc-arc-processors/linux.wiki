@@ -8,7 +8,7 @@ Please refer to AXC003_UserGuide.pdf document contained in your AXS103 Product D
 
 # Creation of software image including Linux kernel and filesystem
 
-This process involves using Buildroot.  Users not already familiar with Buildroot should first read this article which covers Buildroot usage in more details: [How to build filesystem and kernel images for ARC cores with Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
+This process involves using Buildroot.  Users not already familiar with Buildroot should first read this article which covers Buildroot usage in more details: [How to build filesystem and kernel images for ARC cores with Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
 
 Download Buildroot from upstream Buildroot project repository:
 ```bash
