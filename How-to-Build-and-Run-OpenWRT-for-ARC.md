@@ -135,7 +135,7 @@ The ARC AXS101 is used for demonstration of OpenWRT port to ARC770D Processor ho
     If the wireless network OpenWRT silently disappears as described above,  disconnect and connect back USB Wi-Fi adapter and issue ```/etc/init.d/network restart``` command in serial terminal. This will recover OpenWRT wireless network.
 
 * By default WebUI is not available for connections via wired network (eth0).
- * This is not an issue but rather a feature. Because the ARC SDP is configured as a regular Wi-fi router, it treats its wired connection as external network (WAN), keeping all wireless clients behind NAT. If it is required to access OpenWRT's WebUI via wired connection it is necessary to allow the router to accept connections from WAN like this:
+ * This is not an issue but rather a feature. Because the ARC SDP is configured as a regular Wi-fi router, it treats its wired connection as external network (WAN), keeping all wireless clients behind NAT. If it is required to access OpenWRT's WebUI via wired connection it is necessary to allow the router to accept connections from WAN like this (run below commands in serial terminal):
 
    ```
    uci set firewall.@zone[1].input=accept
