@@ -18,9 +18,9 @@ Below are command for preparing [if needed - for ARCv2 CPUs] and flashing U-Boot
  - Add jump location just before the image:```printf "\x00\x00\x00\x81" | cat - u-boot.bin > u-boot-offset.bin```  
    
  - Flash image   
-For AXS103 version 1.0 arc_id is 0051 and for version 2.0 arc_id is 0052.  
+For ARC HS38 version 2.0 arc_id is 0x51 and for version 2.1 arc_id is 0x52.  
 You can use the same u-boot image for both versions but you need to pass different values to axs_comm "-c" option:  
-   AXS103 1.0: ```axs_comm -c 0051 -a 00080000 -p 80FFFFFC -f u-boot-offset.bin```   
-   AXS103 2.0: ```axs_comm -c 0052 -a 00100000 -p 80FFFFFC -f u-boot-offset.bin```  
+   ARC HS38 2.0: ```axs_comm -c 0051 -a 00080000 -p 80FFFFFC -f u-boot-offset.bin```   
+   ARC HS38 2.1: ```axs_comm -c 0052 -a 00100000 -p 80FFFFFC -f u-boot-offset.bin```  
 Note for ARC HS38 3rd pin in dip-switch SW2501 must be in "off" position (wich is closer to CPU tile).
 Otherwise image from SPI-flash won't be read.
