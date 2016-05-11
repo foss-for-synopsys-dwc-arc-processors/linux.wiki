@@ -43,14 +43,12 @@ The rest of this article uses method of building from a local git (clone) repo.
 
 * Clone OpenWRT git repository ```git clone https://git.openwrt.org/openwrt.git```
 * Go into folder with local repository: ```cd openwrt```
-* As of the writing of this article there are 2 patches that are required and has not yet been applied to upstream master tree:
+* As of the writing of this article there is a patch that is required and has not yet been applied to upstream master tree:
  * http://patchwork.ozlabs.org/patch/608143/
- * http://patchwork.ozlabs.org/patch/610565/
 
   Apply this patch to your local source tree using the following commands:
   ```
   curl http://patchwork.ozlabs.org/patch/608143/mbox/ | git am
-  curl http://patchwork.ozlabs.org/patch/610565/mbox/ | git am
   ```
 * Run configuration utility: ```make menuconfig```
 * Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system, save configuration and exit from configuration utility.  The AXS101 SDP is required for ARC770D and the AXS103 SDP is required for ARC HS38.
