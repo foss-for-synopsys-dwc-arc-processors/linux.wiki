@@ -68,7 +68,7 @@ Note that the initramfs extracted in step (B)2 and kernel source need to be at s
   *  ARC Software Development Platforms (SDP): AXS101 (ARC770D based), AXS103 (HS38x based)
 
   For each supported platform, ARC Linux contains a "defconfig" which configures the kernel appropriately: preselects the right ISA, Processor, Device Tree, relevant device drivers etc.<br>
-       AXS103 SDP        : `$ make ARCH=arc axs103_defconfig`<br>
+       AXS103 SDP        : `$ make ARCH=arc axs103_smp_defconfig`<br>
        AXS101 SDP        : `$ make ARCH=arc axs101_defconfig`<br>
        OSCI VP for HS38  : `$ make ARCH=arc nsimosci_hs_defconfig`<br>
        OSCI VP for HS38x2: `$ make ARCH=arc nsimosci_hs_smp_defconfig`<br>
