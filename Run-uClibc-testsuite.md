@@ -41,7 +41,8 @@ Wait a bit while Linux is starting. Login as root - no password is required.
 Go to `/root/uClibc/test` directory.  
 Start tests with next command line:
 ```
-make -i test UCLIBC_ONLY=y 2>&1 | tee testlog
+make -i test V=y UCLIBC_ONLY=y 2>&1 | tee testlog
 ```  
 + `-i` option forces make to ignore errors
 + UCLIBC_ONLY is required to run only uClibc tests
++ V is for verbose output
