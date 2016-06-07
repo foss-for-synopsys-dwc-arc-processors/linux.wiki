@@ -24,7 +24,7 @@ Here is an example that uses menuconfig:
 Now we are ready to start build. Run `make` in "buildroot" root directory (or somewhere else if you are using out-of-tree build).  
 Output files would be created in "images" sub-directory. 
 
-## Run Linux using standalone nSIM
+## Run Linux using nSIM
 Check that path nsimdrv is added to your PATH environmental variables.  
 Command line for standalone nSIM:
 ```bash
