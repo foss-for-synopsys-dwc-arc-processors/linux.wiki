@@ -46,3 +46,7 @@ make -i test V=y UCLIBC_ONLY=y 2>&1 | tee testlog
 + `-i` option forces make to ignore errors
 + UCLIBC_ONLY is required to run only uClibc tests
 + V is for verbose output
+UPD: If you have problem with previous command, start test with next command line:
+```
+./uclibcng-testrunner.sh 2>&1 | tee testlog
+```
