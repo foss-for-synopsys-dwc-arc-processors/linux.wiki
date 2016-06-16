@@ -8,7 +8,7 @@ end examples of how to use Buildroot:
 
 ## Configure buildroot 
 Here is an example that uses menuconfig:  
-1. Change to buildroot directory and clear your current configuration: `make defconfig`  
+1. Go to to buildroot directory and clear your current configuration: `make defconfig`  
 2. Run `make menuconfig`  
 3. Select `Target options  ---> Target Architecture  ---> ARC (little endian)`  
 4. Select `Target options  ---> Target CPU  ---> ARC HS38`  
@@ -19,6 +19,22 @@ Here is an example that uses menuconfig:
 9. Set up **_nsim_hs_** kernel defconfig `Kernel  ---> Defconfig name  ---> nsim_hs`  
 10. Enable `Filesystem images  ---> initial RAM filesystem linked into linux kernel`  
 11. Save configuration.  
+
+Another way is to save this lines as file "**uClibc_testsuite_defconfig**" in buildroot/configs/
+
+```
+BR2_arcle=y
+BR2_archs38=y
+BR2_UCLIBC_INSTALL_TEST_SUITE=y
+BR2_LINUX_KERNEL=y
+BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs"
+BR2_LINUX_KERNEL_VMLINUX=y
+BR2_TARGET_ROOTFS_INITRAMFS=y
+```
+and load it using menuconfig:
+```
+make uClibc_testsuite_defconfig
+```
 
 ## Build everything
 Now we are ready to start build. Run `make` in "buildroot" root directory (or somewhere else if you are using out-of-tree build).  
@@ -40,14 +56,16 @@ Wait a bit while Linux is starting. Login as root - no password is required.
 ## Running test suite
 Go to `/root/uClibc/test` directory.  
 Start tests with next command line:
-```
-make -i test V=y UCLIBC_ONLY=y 2>&1 | tee testlog
-```  
-+ `-i` option forces make to ignore errors
-+ UCLIBC_ONLY is required to run only uClibc tests
-+ V is for verbose output
+[]( ``` )
+[]( make -i test V=y UCLIBC_ONLY=y 2>&1 | tee testlog )
+[]( ```   )
+[]( + `-i` option forces make to ignore errors )
+[]( + UCLIBC_ONLY is required to run only uClibc tests )
+[]( + V is for verbose output )
+[]( UPD: If you have problem with previous command, start test with next command line: )
 
-UPD: If you have problem with previous command, start test with next command line:
 ```
 ./uclibcng-testrunner.sh 2>&1 | tee testlog
 ```
+Test log will be written to "testlog" file and shown on display.  
+```uclibcng-testrunner.sh``` script launches uClibs tests listed in ```uclibcng-testrunner.in``` file.  
