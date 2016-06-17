@@ -1,4 +1,4 @@
-uClibc provides test suite that verifies it's features. 
+uClibc provides test suite that verifies its features. 
 # Running test suite with standalone nSIM
 
 To run test suite you need to build Linux kernel, uClibc, busybox and some dependent packages.
@@ -20,7 +20,7 @@ Here is an example that uses menuconfig:
 10. Enable `Filesystem images  ---> initial RAM filesystem linked into linux kernel`  
 11. Save configuration.  
 
-Another way is to save this lines as file "**uClibc_testsuite_defconfig**" in buildroot/configs/
+Another way is to save this line as file "**uClibc_testsuite_defconfig**" in buildroot/configs/
 
 ```
 BR2_arcle=y
