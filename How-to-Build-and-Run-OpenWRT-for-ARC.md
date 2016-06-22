@@ -88,9 +88,10 @@ If "Synopsys DesignWare ARC HS38" target system was selected, the following file
 
 # Running
 
-### Running on ARC SDP systems (AXS10x)
+## Running on ARC SDP systems (AXS10x)
 
-Lede images built for ARC SDP are meant to be downloaded and executed on the appropriate board via JTAG.
+### Via JTAG
+Lede .elf images built for ARC SDP are meant to be downloaded and executed on the appropriate board via JTAG.
 Make sure a USB cable is connected to the AXS's "dataport" - this will be used for connection to both built-in JTAG and serial console.  Please refer to ARC SDP AXS User Documentation for more detailed information. 
 
 Example MetaWare Debugger command to load image on AXS101 board using Digilent JTAG probe:
@@ -100,6 +101,18 @@ mdb -digilent bin/targets/arc770/generic-uClibc/lede-arc770-generic-axs101-vmlin
 
 For more options please refer to this article on how to [run and debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger).
 
+### Via U-Boot
+
+On platforms which may have U-Boot bootloader installed (that's the case for ARC SDP) it's possible to load built image from either SD-card, TFTP server or USB mass-storage device and then run it in U-Boot. That approach doesn't require JTAG probe or any debugger like MDB to be used at all.
+
+Just rename .bin file to uImage and copy it on SD-card (formatted as FAT32), USB mass storage device (formatted as FAT32) or root of TFTP server, then load and run it with U-Boot as usual.
+
+ * SD card: ```fatload mmc 0; bootm```
+ * USB mass-storage device: ```fatload usb 0; bootm```
+ * TFTP server: ```dhcp; bootm```
+
+### Enabling wireless interface
+
 When a recommended USB Wi-Fi dongle is inserted into the AXS101's USB port it is required to enable wireless interface after boot up (it is disabled by default). This is done from the serial console (available via AXS's "dataport") as follows:
 ```bash
 uci set wireless.radio0.disabled=0
@@ -107,6 +120,8 @@ uci set wireless.radio0.disabled=0
 ```
 
 At this point new (open, i.e. with no encryption) Wi-Fi network "Lede" will appear and users will be able to connect to it.
+
+### Administration WebUI
 
 If LuCI WebUI was enabled before building Lede, users may navigate to http://192.168.1.1 to access the Lede administration interface from devices connected to LEde Wi-Fi network.  Default user name is "root" and password is not set (i.e. leave "password" field empty).
 
