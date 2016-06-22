@@ -1,15 +1,24 @@
+# Lede is a new OpenWRT
+
+Lede is a reboot of OpenWRT project that started in May 2016.
+See their announce in OpenWRT mailing list: https://lists.openwrt.org/pipermail/openwrt-devel/2016-May/041224.html
+
+More information about Lede is available on project's web-site: https://www.lede-project.org
+
+As of today Lede project shows much more development activities compared to old and still existing OpenWRT. Because of that we'll be using Lede for now. If Lede and OpenWRT projects get merged together at some point we'll reconsider switching again. But for now we'll be referring to Lede as the name of embedded Linux distribution for wireless routers.
+
 # Introduction
 
-OpenWRT is an embedded Linux distribution that is typically meant to be used on wireless routers.
-This article describes how to build OpenWRT for execution on the ARC AXS10x Software Development Platforms.
+Lede is an embedded Linux distribution that is typically meant to be used on wireless routers.
+This article describes how to build Lede for execution on the ARC AXS10x Software Development Platforms.
 
 The ARC SDP has no built-in wireless interfaces however it's possible to attach an external USB Wi-Fi dongle and use the ARC SDP as a wireless access point.
 
 Unfortunately not all USB Wi-Fi dongles may work in access point mode (most are supposed to be used only as wireless clients) and not all wireless chipsets are supported in recent versions of Linux kernel.  Best options are USB Wi-Fi dongles based on Atheros so-called ath9k_htc chips: AR7010 (list of known devices with that chipset - https://wikidevi.com/wiki/Atheros_AR7010) or AR9271 (list of known devices with that chipset - https://wikidevi.com/wiki/Atheros_AR9271).
 
-One widely available dongle is the TP-Link TL-WN722N (https://wikidevi.com/wiki/TP-LINK_TL-WN722N) and we use it as a reference device for OpenWRT on ARC SDP.
+One widely available dongle is the TP-Link TL-WN722N (https://wikidevi.com/wiki/TP-LINK_TL-WN722N) and we use it as a reference device for Lede on ARC SDP.
 
-Additionally it's possible to build and run OpenWRT in the ARC nSIM simulator environment. This is useful for debugging purposes and simple smoke-testing to verify image booting, etc.
+Additionally it's possible to build and run Lede in the ARC nSIM simulator environment. This is useful for debugging purposes and simple smoke-testing to verify image booting, etc.
 
 This articles describes two types of images: 1) Images for ARC SDP Platform as well as 2) Images for the ARC nSIM simulator.
 
@@ -17,9 +26,9 @@ This articles describes two types of images: 1) Images for ARC SDP Platform as w
 
 ## Software
 
-OpenWRT can only be built on a Linux development host, so either a real Linux host or a virtual machine with Linux installed in the client should be used.
+Lede can only be built on a Linux development host, so either a real Linux host or a virtual machine with Linux installed in the client should be used.
 
-Before building OpenWRT it's important to make sure the build machine has all required packages installed.
+Before building Lede it's important to make sure the build machine has all required packages installed.
 Please refer to OpenWRT Wiki where examples for different host Linux distributions are provided: https://wiki.openwrt.org/doc/howto/buildroot.exigence#examples_of_package_installations
 
 For example for Fedora 22 it will be:
@@ -31,18 +40,18 @@ intltool sharutils bison wget openssl-devel
 ```
 
 ## Hardware
- * Upon initial start, OpenWRT on ARC SDP will have wireless disabled and wired interface won't accept connections from outside. Because of this, it is required to have ARC SDP board is connected to development host via "data-port". Serial port terminal should be available on that machine. Any terminal emulator program like Hyperterminal, minicom, cutecom, putty will work. Terminal must be set for baud-rate 115200 with 8 data bits, no parity, and 1 stop bit.
+ * Upon initial start, Lede on ARC SDP will have wireless disabled and wired interface won't accept connections from outside. Because of this, it is required to have ARC SDP board is connected to development host via "data-port". Serial port terminal should be available on that machine. Any terminal emulator program like Hyperterminal, minicom, cutecom, putty will work. Terminal must be set for baud-rate 115200 with 8 data bits, no parity, and 1 stop bit.
 
  * The ARC SDP must be connected to existing Ethernet network in order for it to operate as a router. The ARC SDP also requires access to a working DHCP server on the network in order to get its wired (ethernet) network settings.
 
 # Building
 
-OpenWRT has not had a formal new release since the introduction of ARC architecture support in the upstream OpenWRT project in February 2016 so users wishing to build OpenWRT for ARC will need to use either snapshot of sources from March 2016 forward or simply "git clone" the OpenWRT repository and build the sources from it (recommended approach).
+Lede has not had a formal new release since the introduction of ARC architecture support in the upstream Lede project in February 2016 so users wishing to build Lede for ARC will need to use either snapshot of sources from March 2016 forward or simply "git clone" the Lede repository and build the sources from it (recommended approach).
 
 The rest of this article uses method of building from a local git (clone) repo.
 
-* Clone OpenWRT git repository ```git clone https://git.openwrt.org/openwrt.git```
-* Go into folder with local repository: ```cd openwrt```
+* Clone Lede git repository ```git clone http://git.lede-project.org/source.git```
+* Go into folder with local repository: ```cd source```
 * As of the writing of this article there are two patches that are required and have not yet been applied to upstream master tree:
  * http://patchwork.ozlabs.org/patch/608143/
  * http://patchwork.ozlabs.org/patch/623831/
@@ -54,7 +63,7 @@ The rest of this article uses method of building from a local git (clone) repo.
   ```
 * Run configuration utility: ```make menuconfig```
 * Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system, save configuration and exit from configuration utility.  The AXS101 SDP is required for ARC770D and the AXS103 SDP is required for ARC HS38.
- * By default OpenWRT has no WebUI, so the only way to communicate with the board is through a serial console. It is possible to build and enable a LUA-based WebUI (so-called LuCI) for OpenWRT.  If this is desired, users should enable LuCI packages like this:
+ * By default Lede has no WebUI, so the only way to communicate with the board is through a serial console. It is possible to build and enable a LUA-based WebUI (so-called LuCI) for Lede.  If this is desired, users should enable LuCI packages like this:
 
    ```
    scripts/feeds update
@@ -66,23 +75,27 @@ The rest of this article uses method of building from a local git (clone) repo.
 Once build process is complete, final images will be located in "bin" folder.
 
 If "Synopsys DesignWare ARC 770D" target system was selected, the following files will be produced:
- * **arc770-uClibc/openwrt-arc770-generic-axs101-initramfs.elf** – this ELF file is for use with AXS101 SDP
- * **arc770-uClibc/openwrt-arc770-generic-nsim_700-initramfs.elf** – this ELF file is for use with ARC nSIM for ARC 700
+ * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-axs101-vmlinux-initramfs.elf** – this ELF file is for use with AXS101 SDP
+ * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-axs101-uImage-initramfs.bin** - this uImage binary for use with U-Boot bootloader on AXS101 SDP
+ * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim_700-vmlinux-initramfs.elf** – this ELF file is for use with ARC nSIM for ARC 700
+ * **bin/targets/arc770/generic-uClibc/lede-archs38-generic-nsim_hs_idu-uImage-initramfs.bin** - this uImage binary for use with U-Boot bootloader on ARC nSIM for ARC 700
 
 If "Synopsys DesignWare ARC HS38" target system was selected, the following files will be produced:
- * **archs38-uClibc/openwrt-archs38-generic-axs103_idu-initramfs.elf** – this ELF file is for use with AXS103 SDP
- * **archs38-uClibc/openwrt-archs38-generic-nsim_hs-initramfs.elf** – this ELF file is for use with ARC nSIM for ARC HS38
+ * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-axs103_idu-vmlinux-initramfs.elf** – this ELF file is for use with AXS103 SDP
+ * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-axs103_idu-uImage-initramfs.bin** - this uImage binary for use with U-Boot bootloader on AXS103 SDP
+ * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs_idu-vmlinux-initramfs.elf** – this ELF file is for use with ARC nSIM for ARC HS38
+ * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs_idu-uImage-initramfs.bin** - this uImage binary for use with U-Boot bootloader on ARC nSIM for ARC HS38
 
 # Running
 
 ### Running on ARC SDP systems (AXS10x)
 
-OpenWRT images built for ARC SDP are meant to be downloaded and executed on the appropriate board via JTAG.
+Lede images built for ARC SDP are meant to be downloaded and executed on the appropriate board via JTAG.
 Make sure a USB cable is connected to the AXS's "dataport" - this will be used for connection to both built-in JTAG and serial console.  Please refer to ARC SDP AXS User Documentation for more detailed information. 
 
 Example MetaWare Debugger command to load image on AXS101 board using Digilent JTAG probe:
 ```bash
-mdb -digilent bin/arc770-uClibc/openwrt-arc770-generic-axs101-initramfs.elf
+mdb -digilent bin/targets/arc770/generic-uClibc/lede-arc770-generic-axs101-vmlinux-initramfs.elf
 ```
 
 For more options please refer to this article on how to [run and debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger).
@@ -93,21 +106,21 @@ uci set wireless.radio0.disabled=0
 /etc/init.d/network restart
 ```
 
-At this point new (open, i.e. with no encryption) Wi-Fi network "OpenWrt" will appear and users will be able to connect to it.
+At this point new (open, i.e. with no encryption) Wi-Fi network "Lede" will appear and users will be able to connect to it.
 
-If LuCI WebUI was enabled before building OpenWRT, users may navigate to http://192.168.1.1 to access the OpenWRT administration interface from devices connected to OpenWRT Wi-Fi network.  Default user name is "root" and password is not set (i.e. leave "password" field empty).
+If LuCI WebUI was enabled before building Lede, users may navigate to http://192.168.1.1 to access the Lede administration interface from devices connected to LEde Wi-Fi network.  Default user name is "root" and password is not set (i.e. leave "password" field empty).
 
 ### Running in ARC nSIM
 
 First, the ARC nSIM simulator must be installed on your development machine.
-Use the following command-line to launch OpenWRT on ARC nSIM:
+Use the following command-line to launch Lede on ARC nSIM:
 ```
 nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 \
 -prop=icache=32768,32,2,0 -prop=dcache=32768,32,4,0 -prop=nsim_isa_dpfp=none \
 -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 \
 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 \
 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 \
--prop=nsim_mem-dev=uart0 bin/arc770-uClibc/openwrt-arc770-generic-nsim_700-initramfs.elf
+-prop=nsim_mem-dev=uart0 bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim_700-vmlinux-initramfs.elf
 ```
 
 Note: in this article the cache line length is set to 32 bytes. This value matches cache line length of AXS101 board and so base kernel binary (without built-in device tree blob) is built only once both both AXS101 and ARC nSIM.
@@ -120,7 +133,7 @@ Note: in this article the cache line length is set to 32 bytes. This value match
 
 # Known issues
 
-The ARC AXS101 is used for demonstration of OpenWRT port to ARC770D Processor however the following known issues have been observed when trying to run full access point functionality using the TP-Link TL-WN722N USB Wi-fi dongle. 
+The ARC AXS101 is used for demonstration of Lede port to ARC770D Processor however the following known issues have been observed when trying to run full access point functionality using the TP-Link TL-WN722N USB Wi-fi dongle. 
 
 * Unaligned access in br_multicast_add_group() (STAR 9000974739)
  * disable "multicast to unicast" option as described below to workaround this problem:
@@ -132,10 +145,10 @@ The ARC AXS101 is used for demonstration of OpenWRT port to ARC770D Processor ho
 * TL-WN722N USB Wi-Fi adapter silently dies on heavy load (STAR 9000979181)
  * There are no work-around for this issue yet.  Normal browsing works properly however higher throughput applications such Speedtest app on smartphone cause the wireless interface to eventually fail. As this is outside to core ARC port these issues have not been debugged further. 
 
-    If the wireless network OpenWRT silently disappears as described above,  disconnect and connect back USB Wi-Fi adapter and issue ```/etc/init.d/network restart``` command in serial terminal. This will recover OpenWRT wireless network.
+    If the wireless network Lede silently disappears as described above,  disconnect and connect back USB Wi-Fi adapter and issue ```/etc/init.d/network restart``` command in serial terminal. This will recover Lede wireless network.
 
 * By default WebUI is not available for connections via wired network (eth0).
- * This is not an issue but rather a feature. Because the ARC SDP is configured as a regular Wi-fi router, it treats its wired connection as external network (WAN), keeping all wireless clients behind NAT. If it is required to access OpenWRT's WebUI via wired connection it is necessary to allow the router to accept connections from WAN like this (run below commands in serial terminal):
+ * This is not an issue but rather a feature. Because the ARC SDP is configured as a regular Wi-fi router, it treats its wired connection as external network (WAN), keeping all wireless clients behind NAT. If it is required to access Lede's WebUI via wired connection it is necessary to allow the router to accept connections from WAN like this (run below commands in serial terminal):
 
    ```
    uci set firewall.@zone[1].input=accept
@@ -143,4 +156,4 @@ The ARC AXS101 is used for demonstration of OpenWRT port to ARC770D Processor ho
    /etc/init.d/firewall restart
    ```
 
-     Once done, navigate to SDP's IP-address. This address is not on the 192.168.1.0/24 subnet so users need to run the ```ifconfig``` command from the serial terminal and locate the "inet addr" of "eth0" interface to identify the IP address. Alternatively, from  a device that is connected to OpenWRT Wi-Fi network in OpenWRT WebUI check "Status -> Overview" page and refer to "Address" in "Network -> IPv4 WAN Status".
+     Once done, navigate to SDP's IP-address. This address is not on the 192.168.1.0/24 subnet so users need to run the ```ifconfig``` command from the serial terminal and locate the "inet addr" of "eth0" interface to identify the IP address. Alternatively, from  a device that is connected to Lede Wi-Fi network in Lede WebUI check "Status -> Overview" page and refer to "Address" in "Network -> IPv4 WAN Status".
