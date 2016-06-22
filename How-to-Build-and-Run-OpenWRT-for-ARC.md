@@ -52,14 +52,12 @@ The rest of this article uses method of building from a local git (clone) repo.
 
 * Clone Lede git repository ```git clone http://git.lede-project.org/source.git```
 * Go into folder with local repository: ```cd source```
-* As of the writing of this article there are two patches that are required and have not yet been applied to upstream master tree:
+* As of the writing of this article there is one patch that is required and have not yet been applied to upstream master tree:
  * http://patchwork.ozlabs.org/patch/608143/
- * http://patchwork.ozlabs.org/patch/623831/
 
   Apply this patch to your local source tree using the following commands:
   ```
   curl http://patchwork.ozlabs.org/patch/608143/mbox/ | git am
-  curl http://patchwork.ozlabs.org/patch/623831/mbox/ | git am
   ```
 * Run configuration utility: ```make menuconfig```
 * Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system, save configuration and exit from configuration utility.  The AXS101 SDP is required for ARC770D and the AXS103 SDP is required for ARC HS38.
