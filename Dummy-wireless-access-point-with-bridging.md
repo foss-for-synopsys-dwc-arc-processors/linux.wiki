@@ -52,7 +52,6 @@ hostapd -B /etc/hostapd.conf
 
 Below is what I see runinng those commands on Wandboard with TP-Link TL-WN722N Wi-Fi dongle:
 ```
-# /etc/eth0-wlan0-bridge.sh 
 IPv6: ADDRCONF(NETDEV_UP): wlan0: link is not ready
 Atheros 8031 ethernet 2188000.ethernet:01: attached PHY driver [Atheros 8031 ethernet] (mii_bus:phy_ad)
 IPv6: ADDRCONF(NETDEV_UP): eth0: link is not ready
