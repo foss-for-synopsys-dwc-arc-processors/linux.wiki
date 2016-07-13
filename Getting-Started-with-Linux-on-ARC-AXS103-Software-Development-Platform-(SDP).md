@@ -445,7 +445,7 @@ It's also possible to create scripts - sequences of commands to be executed one 
 And so we may tune that script for our purposes.
 
  * To load Linux image from SD-card: ```setenv bootcmd fatload mmc 0\; bootm```
- * To load Linux image from TFTP server: ```setenv dhcp\; bootm```
+ * To load Linux image from TFTP server: ```setenv bootcmd dhcp\; bootm```
 
 Note that for loading image from TFTP server it's required:
  1. To assign a valid MAC-address to AXS103 board with the following command: ```setenv ethaddr 66:55:44:33:22:11```
