@@ -70,7 +70,7 @@ To reduce inconvenience to existing ARC Linux users, patches to downgrade the AR
 
 ## 3.3. ABI v4
 
-ARCv2 ISA (HS cores) added support for 64-bit load/store instructions (LDD/STD) with requirement that register pair is even-odd aligned. This influenced the gcc function call ABI for ARCv2 to force 64-bit args to be even-odd aligned even if that meant punching register holes. e.g. void foo(int a, int int b) would assign @a to r0, and @b to r2,r3, leaving unused r0 "hole". The idea was to avoid any extraneous MOVs later on when saving this reg to memory. This gcc ABI is embedded in the syscall ABI with user-space being "caller" and kernel being "callee". uClibc has explicit support for 64-bit data register alignment.
+ARCv2 ISA (HS cores) added support for 64-bit load/store instructions (LDD/STD) with requirement that register pair is even-odd aligned. This influenced the gcc function call ABI for ARCv2 to force 64-bit args to be even-odd aligned even if that meant punching register holes. e.g. void foo(int a, int int b) would assign @a to r0, and @b to r2,r3, leaving unused r1 "hole". The idea was to avoid any extraneous MOVs later on when saving this reg to memory. This gcc ABI is embedded in the syscall ABI with user-space being "caller" and kernel being "callee". uClibc has explicit support for 64-bit data register alignment.
 
 However during upstreaming gcc port to ARCv2 cores, this aspect of gcc ABI was rejected and hence the genesis of ABI v4.
 
