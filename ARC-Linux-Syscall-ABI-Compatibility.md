@@ -1,4 +1,4 @@
-_**Please note that this is meant for historical users of ARC Linux: The current syscall ABI for 3.9+ kernels (first upstream revision) is v3 and will remain stable.**_
+_**Starting with gcc 6.x based tools, syscall ABI for ARC Linux will become v4 (and will be supported by even older kernels - this is unlike prev syscall ABIs which were pegged to specific kernel versions**_
 
 # 1. Introduction
 
@@ -68,6 +68,19 @@ As part of ARC kernel submission on the LKML, comments from reviewers required t
 Discussions and proposals to avert these changes (to avoid an ABI change) were unsuccessful, and as a result the first ARC-supported mainline kernel (3.9-rc1) is ABI v3.
 To reduce inconvenience to existing ARC Linux users, patches to downgrade the ARC kernel to ABI v2 are available for both 3.8 (as a ready-to-use branch on GitHub) and the mainline 3.9 kernel (as a single patch file).
 
+## 3.3. ABI v4
+
+ARCv2 ISA (HS cores) added support for 64-bit load/store instructions (LDD/STD) with requirement that register pair is even-odd aligned. This influenced the gcc function call ABI for ARCv2 to force 64-bit args to be even-odd aligned even if that meant punching register holes. e.g. void foo(int a, int int b) would assign @a to r0, and @b to r2,r3, leaving unused r0 "hole". The idea was to avoid any extraneous MOVs later on when saving this reg to memory. This gcc ABI is embedded in the syscall ABI with user-space being "caller" and kernel being "callee". uClibc has explicit support for 64-bit data register alignment.
+
+However during upstreaming gcc port to ARCv2 cores, this aspect of gcc ABI was rejected and hence the genesis of ABI v4.
+
+In terms of change management, any code built with upstream gcc (essentially 6.x onwards) is ABI v4. Starting with v4.8, Linux kernel supports ABI v3 user-space (when built with gcc 4.8 or older) or ABI v4 (gcc 6.x or later). Also unlike previous ABIs, the this dual support is provided even for older versions of kernel. The gcc version used for building the kernel - and that alone - mandates whether kernel supports v3 or v4 user-space code.
+
+ * uClibc support for ABI v4: http://lists.infradead.org/pipermail/linux-snps-arc/2016-August/001406.html
+ * kernel support for ABI v4: http://lists.infradead.org/pipermail/linux-snps-arc/2016-August/001407.html
+
+It needs to be noted that gcc port for ARCompact ISA (ARC700 cores) is not really impacted in terms of code generated. However to keep things uniform/consistent across ports, v4 ABI applies to ARCompact builds as well.
+
 # 4. ABI Compatibility Matrix
 
 Use the following table to match ARC GNU tools versions with syscall ABI and kernel versions.
@@ -77,7 +90,8 @@ Table 1: ABI Compatibility Matrix
 | ABI Version | Kernel Version | GNU Tools Version |
 | :---------: | :------------: | :---------------: |
 | v1          | <= 2.6.35 | <= GNU 2.4 |
-| v2          | 3.2 (stable-arc-3.2 branch) | GNU 4.4 |
-| v2          | 3.8 (arc-3.8-baseline branch) | GNU 4.4 |
-| v3          | 3.8 (arc-3.8-ABI-v3 branch) | >= GNU 4.8 |
+| v2          | 3.2 (stable-arc-3.2 branch @ github) | GNU 4.4 |
+| v2          | 3.8 (arc-3.8-baseline branch @ github) | GNU 4.4 |
+| v3          | 3.8 (arc-3.8-ABI-v3 branch @ github) | >= GNU 4.8 |
 | v3          | 3.9 (mainline kernel @ git.kernel.org) | >= GNU 4.8 |
+| v4          | 4.8 and older @ git.kernel.org | >= gcc 6.x|
