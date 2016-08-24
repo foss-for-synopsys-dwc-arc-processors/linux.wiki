@@ -52,13 +52,6 @@ The rest of this article uses method of building from a local git (clone) repo.
 
 * Clone Lede git repository ```git clone http://git.lede-project.org/source.git```
 * Go into folder with local repository: ```cd source```
-* As of the writing of this article following patches that are required and have not yet been applied to upstream master tree:
- * http://patchwork.ozlabs.org/patch/608143/
-
-  Apply these patches to your local source tree using the following commands:
-  ```
-  curl http://patchwork.ozlabs.org/patch/608143/mbox/ | git am
-  ```
 * Run configuration utility: ```make menuconfig```
 * Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system, save configuration and exit from configuration utility.  The AXS101 SDP is required for ARC770D and the AXS103 SDP is required for ARC HS38.
  * By default Lede has no WebUI, so the only way to communicate with the board is through a serial console. It is possible to build and enable a LUA-based WebUI (so-called LuCI) for Lede.  If this is desired, users should enable LuCI packages like this:
@@ -74,15 +67,12 @@ Once build process is complete, final images will be located in "bin" folder.
 
 If "Synopsys DesignWare ARC 770D" target system was selected, the following files will be produced:
  * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-axs101-vmlinux-initramfs.elf** – this ELF file is for use with AXS101 SDP
- * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-axs101-uImage-initramfs.bin** - this uImage binary for use with U-Boot bootloader on AXS101 SDP
- * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim_700-vmlinux-initramfs.elf** – this ELF file is for use with ARC nSIM for ARC 700
- * **bin/targets/arc770/generic-uClibc/lede-archs38-generic-nsim_hs_idu-uImage-initramfs.bin** - this uImage binary for use with U-Boot bootloader on ARC nSIM for ARC 700
+ * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-Default-sdcard-vfat-ext4.img.gz** - this uImage binary for use with U-Boot bootloader on AXS101 SDP
+ * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim-initramfs.elf** – this ELF file is for use with ARC nSIM for ARC 700
 
 If "Synopsys DesignWare ARC HS38" target system was selected, the following files will be produced:
- * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-axs103_idu-vmlinux-initramfs.elf** – this ELF file is for use with AXS103 SDP
- * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-axs103_idu-uImage-initramfs.bin** - this uImage binary for use with U-Boot bootloader on AXS103 SDP
- * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs_idu-vmlinux-initramfs.elf** – this ELF file is for use with ARC nSIM for ARC HS38
- * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs_idu-uImage-initramfs.bin** - this uImage binary for use with U-Boot bootloader on ARC nSIM for ARC HS38
+ * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-Default-sdcard-vfat-ext4.img.gz** - this uImage binary for use with U-Boot bootloader on AXS103 SDP
+ * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs-initramfs.elf** – this ELF file is for use with ARC nSIM for ARC HS38
 
 # Running
 
