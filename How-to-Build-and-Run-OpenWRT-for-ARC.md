@@ -320,7 +320,6 @@ Now in WebUI go to `Network -> Wireless` and press 'Enable', at this point new (
 
 On ARC AXS101 the following known issue have been observed when trying to run Lede with TP-Link TL-WN722N USB Wi-fi dongle. 
 
-   ```
 * TL-WN722N USB Wi-Fi adapter silently dies on heavy load (STAR 9000979181)
  * There are no work-around for this issue yet.  Normal browsing works properly however higher throughput applications such Speedtest app on smartphone cause the wireless interface to eventually fail. As this is outside to core ARC port these issues have not been debugged further. 
 
