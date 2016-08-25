@@ -99,6 +99,8 @@ mdb -multifiles=core0,core1 -cmpd=soc -run -cl
 
 ## Running on ARC SDP systems (AXS10x)
 
+### Preparing SD-card with system image
+
 On platforms which have access to storage medias and moreover have U-Boot bootloader installed (that's the case for ARC SDP) it's possible to load built image of Lede from either SD-card, TFTP server or USB mass-storage device and then run it in U-Boot.
 
 The most convenient approach here is SD-card usage because SD-card is tiny and barely extends size of the development board, could be easily replaced and sure everybody else out there use SD-cards for system images.
@@ -115,7 +117,9 @@ wget http://downloads.lede-project.org/snapshots/targets/archs38/generic/lede-ar
 gunzip --stdout lede-archs38-generic-Default-sdcard-vfat-ext4.img.gz | sudo dd of=/dev/mmcblk0 bs=1M
 ```
 
-On Windows you may use a special `Win32 Disk Imager` utility from here https://sourceforge.net/projects/win32diskimager/
+On Windows you may use a special `Win32 Disk Imager` utility from here https://sourceforge.net/projects/win32diskimager/, note you'll need to extract gzip archive first before passing image to `Win32 Disk Imager`. For example that might be done with 7zip archive manager or probably any other decompression utility for Windows.
+
+When ready insert this prepared SD-card in ARC SDP (we essentially assume that different images are required for AXS101 and AXS103 boards so please be careful when matching an image you're writing on SD-card with the board you're going to use it with).
 
 ### Enabling wireless interface
 
