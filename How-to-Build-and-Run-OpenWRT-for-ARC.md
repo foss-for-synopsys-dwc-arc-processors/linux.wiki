@@ -318,27 +318,10 @@ Now in WebUI go to `Network -> Wireless` and press 'Enable', at this point new (
 
 # Known issues
 
-The ARC AXS101 is used for demonstration of Lede port to ARC770D Processor however the following known issues have been observed when trying to run full access point functionality using the TP-Link TL-WN722N USB Wi-fi dongle. 
+On ARC AXS101 the following known issue have been observed when trying to run Lede with TP-Link TL-WN722N USB Wi-fi dongle. 
 
-* Unaligned access in br_multicast_add_group() (STAR 9000974739)
- * disable "multicast to unicast" option as described below to workaround this problem:
-   
-   ```
-   uci set network.lan.multicast_to_unicast=0
-   /etc/init.d/network restart
    ```
 * TL-WN722N USB Wi-Fi adapter silently dies on heavy load (STAR 9000979181)
  * There are no work-around for this issue yet.  Normal browsing works properly however higher throughput applications such Speedtest app on smartphone cause the wireless interface to eventually fail. As this is outside to core ARC port these issues have not been debugged further. 
 
     If the wireless network Lede silently disappears as described above,  disconnect and connect back USB Wi-Fi adapter and issue ```/etc/init.d/network restart``` command in serial terminal. This will recover Lede wireless network.
-
-* By default WebUI is not available for connections via wired network (eth0).
- * This is not an issue but rather a feature. Because the ARC SDP is configured as a regular Wi-fi router, it treats its wired connection as external network (WAN), keeping all wireless clients behind NAT. If it is required to access Lede's WebUI via wired connection it is necessary to allow the router to accept connections from WAN like this (run below commands in serial terminal):
-
-   ```
-   uci set firewall.@zone[1].input=accept
-   uci commit firewall
-   /etc/init.d/firewall restart
-   ```
-
-     Once done, navigate to SDP's IP-address. This address is not on the 192.168.1.0/24 subnet so users need to run the ```ifconfig``` command from the serial terminal and locate the "inet addr" of "eth0" interface to identify the IP address. Alternatively, from  a device that is connected to Lede Wi-Fi network in Lede WebUI check "Status -> Overview" page and refer to "Address" in "Network -> IPv4 WAN Status".
