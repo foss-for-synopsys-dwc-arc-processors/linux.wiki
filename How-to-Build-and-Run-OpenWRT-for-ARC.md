@@ -66,13 +66,12 @@ The rest of this article uses method of building from a local git (clone) repo.
 Once build process is complete, final images will be located in "bin" folder.
 
 If "Synopsys DesignWare ARC 770D" target system was selected, the following files will be produced:
- * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-axs101-vmlinux-initramfs.elf** – this ELF file is for use with AXS101 SDP
- * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-Default-sdcard-vfat-ext4.img.gz** - this uImage binary for use with U-Boot bootloader on AXS101 SDP
- * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim-initramfs.elf** – this ELF file is for use with ARC nSIM for ARC 700
+ * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-Default-sdcard-vfat-ext4.img.gz** - compressed SD-card image for use with U-Boot bootloader on AXS101
+ * **bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim-initramfs.elf** – ELF file is for use with nSIM for ARC 700
 
 If "Synopsys DesignWare ARC HS38" target system was selected, the following files will be produced:
- * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-Default-sdcard-vfat-ext4.img.gz** - this uImage binary for use with U-Boot bootloader on AXS103 SDP
- * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs-initramfs.elf** – this ELF file is for use with ARC nSIM for ARC HS38
+ * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-Default-sdcard-vfat-ext4.img.gz** - compressed SD-card image for use with U-Boot bootloader on AXS103
+ * **bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs-initramfs.elf** – ELF file is for use with nSIM for ARC HS38
 
 # Running
 
