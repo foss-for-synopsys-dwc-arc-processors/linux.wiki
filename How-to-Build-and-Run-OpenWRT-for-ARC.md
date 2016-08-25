@@ -99,26 +99,23 @@ mdb -multifiles=core0,core1 -cmpd=soc -run -cl
 
 ## Running on ARC SDP systems (AXS10x)
 
-### Via JTAG
-Lede .elf images built for ARC SDP are meant to be downloaded and executed on the appropriate board via JTAG.
-Make sure a USB cable is connected to the AXS's "dataport" - this will be used for connection to both built-in JTAG and serial console.  Please refer to ARC SDP AXS User Documentation for more detailed information. 
+On platforms which have access to storage medias and moreover have U-Boot bootloader installed (that's the case for ARC SDP) it's possible to load built image of Lede from either SD-card, TFTP server or USB mass-storage device and then run it in U-Boot.
 
-Example MetaWare Debugger command to load image on AXS101 board using Digilent JTAG probe:
-```bash
-mdb -digilent bin/targets/arc770/generic-uClibc/lede-arc770-generic-axs101-vmlinux-initramfs.elf
+The most convenient approach here is SD-card usage because SD-card is tiny and barely extends size of the development board, could be easily replaced and sure everybody else out there use SD-cards for system images.
+
+And that's what we generate for ARC SDP boards these days.
+You may either build your own image as described above or simply grab the latest snapshot image from Lede's autobuilder:
+ * Images for ARC770: https://downloads.lede-project.org/snapshots/targets/arc770/generic/
+ * Images for ARC HS38: https://downloads.lede-project.org/snapshots/targets/archs38/generic/
+
+Once image is available on the local machine you need to extract it on SD-card you'll be using to boot ARC SDP.
+On Linux host that's as simple as:
+```
+wget http://downloads.lede-project.org/snapshots/targets/archs38/generic/lede-archs38-generic-Default-sdcard-vfat-ext4.img.gz
+gunzip --stdout lede-archs38-generic-Default-sdcard-vfat-ext4.img.gz | sudo dd of=/dev/mmcblk0 bs=1M
 ```
 
-For more options please refer to this article on how to [run and debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger).
-
-### Via U-Boot
-
-On platforms which may have U-Boot bootloader installed (that's the case for ARC SDP) it's possible to load built image from either SD-card, TFTP server or USB mass-storage device and then run it in U-Boot. That approach doesn't require JTAG probe or any debugger like MDB to be used at all.
-
-Just rename .bin file to uImage and copy it on SD-card (formatted as FAT32), USB mass storage device (formatted as FAT32) or root of TFTP server, then load and run it with U-Boot as usual.
-
- * SD card: ```fatload mmc 0; bootm```
- * USB mass-storage device: ```fatload usb 0; bootm```
- * TFTP server: ```dhcp; bootm```
+On Windows you may use a special `Win32 Disk Imager` utility from here https://sourceforge.net/projects/win32diskimager/
 
 ### Enabling wireless interface
 
