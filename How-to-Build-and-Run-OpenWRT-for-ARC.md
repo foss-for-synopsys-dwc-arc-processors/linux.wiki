@@ -321,6 +321,7 @@ Now in WebUI go to `Network -> Wireless` and press 'Enable', at this point new (
 On ARC AXS101 the following known issue have been observed when trying to run Lede with TP-Link TL-WN722N USB Wi-fi dongle. 
 
 * TL-WN722N USB Wi-Fi adapter silently dies on heavy load (STAR 9000979181)
- * There is no work-around for this issue yet (except disabling EHCI support in Linux kernel for AXS101 because in USB 1.1 mode AKA OHCI all works fine but slower <= 5Mbit/sec compared to up-up 20 in USB 2.0 mode).  Normal browsing works properly however higher throughput applications such Speedtest app on smartphone cause the wireless interface to eventually fail. As this is outside to core ARC port these issues have not been debugged further. 
 
-    If the wireless network Lede silently disappears as described above,  disconnect and connect back USB Wi-Fi adapter and issue ```/etc/init.d/network restart``` command in serial terminal. This will recover Lede wireless network.
+    There is no work-around for this issue yet (except disabling EHCI support in Linux kernel for AXS101 because in USB 1.1 mode AKA OHCI all works fine but slower <= 5Mbit/sec compared to up-up 20 in USB 2.0 mode).  Normal browsing works properly however higher throughput applications such Speedtest app on smartphone cause the wireless interface to eventually fail. As this is outside to core ARC port these issues have not been debugged further. 
+
+    If the wireless network Lede silently disappears as described above just reboot the board.
