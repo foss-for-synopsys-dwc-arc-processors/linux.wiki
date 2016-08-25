@@ -222,9 +222,23 @@ eth0: ethernet@e0018000
 Hit any key to stop autoboot:  0
 ```
 
-If still no U-Boot prompt as above appear you may want to check SDP's manual on:
+If still no U-Boot prompt as above appear you check:
+ 1. If so-called "Tunnel LEDs" near the fan on the base-board are Green (`LED0`) and Red (`LED1`)
+ 2. `LED1505` displays `4` for AXS101 and `3` for AXS103, `LED1506` displays '0'
+
+If above conditions were not met please check SDP's manual on:
  1. How to make sure ARC core gets auto-started on power-on
  2. How to program U-Boot in SPI-flash
+
+Hopefully U-Boot's prompt is there so press any key to stop U-Boot from execution of default boot sequence (which is most probably loading of `uImage` from SD-card and subsequent execution of it). We'll need to override default boot command so U-Boot properly loads Lede's image from SD-card. For that we need:
+ * Specify device tree blob to be used
+  * For AXS101 we need `axs101.dtb`:```setenv dts axs101.dtb```
+  * For AXS103 we need `axs103_idu.dtb`:```setenv dts axs103_idu.dtb```
+
+ * Specify `bootcmd` that loads not only uImage but also passes device tree blob to the kernel, we do it that way (note that's exactly the same line for both board flavors): ```setenv bootcmd fatload mmc 0 \$(loadaddr) boot.scr\; source \$(loadaddr)```
+
+
+
 
 ### Enabling wireless interface
 
