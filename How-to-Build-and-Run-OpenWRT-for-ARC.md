@@ -248,13 +248,61 @@ setenv bootcmd fatload mmc 0 \$(loadaddr) boot.scr\; source \$(loadaddr)
 
 When all that setup is done save U-Boot's environment in non-volatile memory with ```saveenv``` so next time you reset or even power-toggle the board it remembers all the settings that were done and will contnue to boot automatically in Lede.
 
-And now really press reset button or say ```boot``` in U-Boot's command prompt. You should see how Lede gets started:
+And now really press reset button or say ```boot``` in U-Boot's command prompt. You should see how Lede gets started.
+
+### First boot setup of Lede
+
+If you are lucky enough and Lede distribution started fine (and Linux kernel boots to the user-space and all init scripts were executed successfully) you'll see an invitation like that in the serial console
+```
+Please press Enter to activate this console.
 ```
 
+And pressing `Enter` will bring you to:
+```
+BusyBox v1.24.2 () built-in shell (ash)
+
+     _________
+    /        /\      _    ___ ___  ___
+   /  LE    /  \    | |  | __|   \| __|
+  /    DE  /    \   | |__| _|| |) | _|
+ /________/  LE  \  |____|___|___/|___|                      lede-project.org
+ \        \   DE /
+  \    LE  \    /  -----------------------------------------------------------
+   \  DE    \  /    Reboot (HEAD, r1439)
+    \________\/    -----------------------------------------------------------
+
+root@lede:/# 
 ```
 
+Cool that means basic Lede system is up and running. But that basic system is indeed has only bare minimum of software packages installed and as well as wireless interface is not configured. That means we need to do some first-time settings but since we're running off of SD-card all our settings will be kept between reboots.
 
-### Enabling wireless interface
+#### Installing extra software packages
+
+Serial console is very powerful thing but not so nice and convenient for not very experienced user. Luckily Lede has really awesome Web-UI called LuCI (which stands for Lua-based Unified Configuration Interface). To install it just execute:
+```
+opkg update
+opkg install luci
+```
+
+The same way it's possible to install many other packages, but given Web-UI is up and runing by that time why bother with command-line if the same could be done from Web-UI (see System -> Software).
+
+Just in case to access Lede's Web-UI you need to know IP-address of the board. That might captured from `ifconfig` output:
+```
+# ifconfig 
+br-lan    Link encap:Ethernet  HWaddr A2:1E:DC:C6:03:AB  
+          inet addr:10.42.0.163  Bcast:10.42.0.255  Mask:255.255.255.0
+          inet6 addr: fe80::a01e:dcff:fec6:3ab/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:684 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:742 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:1101345 (1.0 MiB)  TX bytes:60638 (59.2 KiB)
+
+```
+
+In my case board's IP-address is `10.42.0.163`, so open web-browser of choice and direct it to `http://10.42.0.163`. Just press `Login` button (since there's no password set yet) and enjoy LuCI.
+
+#### Enabling wireless interface
 
 When a recommended USB Wi-Fi dongle is inserted into the AXS101's USB port it is required to enable wireless interface after boot up (it is disabled by default). This is done from the serial console (available via AXS's "dataport") as follows:
 ```bash
