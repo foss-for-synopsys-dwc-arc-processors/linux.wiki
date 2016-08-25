@@ -75,7 +75,7 @@ If "Synopsys DesignWare ARC HS38" target system was selected, the following file
 
 # Running
 
-### Running in simulation
+## Running in simulation
 
 The simplest way to see how and if at all Lede works on ARC is to run it in simulation environment. For that one may use one of existing simulator engines for ARC - nSIM. This indeed will only allow interested user to see boot console and interact with Lede via virtual serial console in terminal window because there's no other peripherals in nSIM other than serial. Still that helps to see that at least Lede's kernel is up and basic stuff works. Good application for that is a simple smoke testing of development snapshots etc.
 
