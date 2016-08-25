@@ -121,6 +121,111 @@ On Windows you may use a special `Win32 Disk Imager` utility from here https://s
 
 When ready insert this prepared SD-card in ARC SDP (we essentially assume that different images are required for AXS101 and AXS103 boards so please be careful when matching an image you're writing on SD-card with the board you're going to use it with).
 
+### Setting up U-Boot bootloader
+
+On ARC SDP boards U-Boot bootloader is usually programmed in SPI-flash on the base-board and could be auto-started on power-on. For that it're required to set some dip-switches on the base-board in the following positions:
+```
+SW2501:
+ 1 - OFF
+ 2 - ON
+ 3 - OFF
+ 4-6 - ON
+ 7 - OFF
+
+SW2503: all ON
+
+SW2502:
+ 1-4 - OFF
+ 5 - ON
+ 6 - OFF
+ 7 - ON
+```
+
+U-Boot (as well as later Linux kernel) use so-called `Data-port` (USB Type B female connector) for serial console. There's FTDI's USB-to-RS232 IC installed on the SDP's base-board so don't be surprised USB-cable is used instead of common RS-232 cable. But that requires FTDI drivers to be installed on the host. In most of modern Linux distributions FTDI drivers are usually already built into the kernel but to access `/dev/ttyUSB` user must be in `dialout` group. To add your user in the group execute as an administrator:
+```
+sudo usermod -a -G dialout $USERNAME
+```
+
+In case of Windows machine FTDI drivers must be installed separately (if not already installed), please find drivers and instructions how to choose and install one here: http://www.ftdichip.com/Drivers/VCP.htm
+
+When finally serial port is available (on Linux host it most probably will be `/dev/ttyUSB0`, on Windows `COMx`) use terminal application of your choice, point it to the newly created serial port and set it to 115200 8n1.
+
+Now power-up the SDP board and you should see some information printed in the serial console. In case of AXS101 pre-bootloader outputs data to another serial port and so only U-Boot header and prompt should appear like that:
+```
+U-Boot 2016.03-dirty (Apr 20 2016 - 21:03:39 +0300)
+
+I2C:   ready
+DRAM:  512 MiB
+NAND:  512 MiB
+MMC:   Synopsys Mobile storage: 0
+In:    serial0@e0022000
+Out:   serial0@e0022000
+Err:   serial0@e0022000
+Net:   
+Warning: ethernet@e0018000 (eth0) using random MAC address - f2:c8:23:e1:b6:67
+eth0: ethernet@e0018000
+Hit any key to stop autoboot:  0
+```
+
+In case of AXS103 pre-bootloader prints its information in the same serial port so a bit more data will appear:
+```
+** PREBOOT **
+Apr 18 2016
+17:07:42
+ARCHS38
+52
+CPU-FPGA-VERSION:
+2132016
+2330
+MB-FPGA-VERSION:
+2562015
+00
+MB-CPLD-VERSION:
+20102014
+935
+FLASH SPEED: 50MHz
+FLASH READ MODE: FAST
+FLASH ADDR MODE: 3byte
+READ INFO FROM FLASH:
+UPDATE FLASH
+IMAGE: SPIFLASH
+VALID IMAGE FOUND IN:
+00
+100000
+** HEADER **
+ARCID:
+52
+SIZE:
+4CA4C
+CRC:
+B8
+COPYTO:
+80FFFFFC
+LOAD
+VRF:
+ OK
+JUMP
+
+
+U-Boot 2016.03-00003-g9a6dd15 (Apr 25 2016 - 15:54:28 +0300)
+
+I2C:   ready
+DRAM:  512 MiB
+NAND:  512 MiB
+MMC:   Synopsys Mobile storage: 0
+In:    serial0@e0022000
+Out:   serial0@e0022000
+Err:   serial0@e0022000
+Net:   
+Warning: ethernet@e0018000 (eth0) using random MAC address - a2:1e:dc:c6:03:ab
+eth0: ethernet@e0018000
+Hit any key to stop autoboot:  0
+```
+
+If still no U-Boot prompt as above appear you may want to check SDP's manual on:
+ 1. How to make sure ARC core gets auto-started on power-on
+ 2. How to program U-Boot in SPI-flash
+
 ### Enabling wireless interface
 
 When a recommended USB Wi-Fi dongle is inserted into the AXS101's USB port it is required to enable wireless interface after boot up (it is disabled by default). This is done from the serial console (available via AXS's "dataport") as follows:
