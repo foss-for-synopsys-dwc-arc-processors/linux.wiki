@@ -75,6 +75,28 @@ If "Synopsys DesignWare ARC HS38" target system was selected, the following file
 
 # Running
 
+### Running in simulation
+
+The simplest way to see how and if at all Lede works on ARC is to run it in simulation environment. For that one may use one of existing simulator engines for ARC - nSIM. This indeed will only allow interested user to see boot console and interact with Lede via virtual serial console in terminal window because there's no other peripherals in nSIM other than serial. Still that helps to see that at least Lede's kernel is up and basic stuff works. Good application for that is a simple smoke testing of development snapshots etc.
+
+So first the ARC nSIM simulator must be installed on your development machine.
+Note even Free nSIM (https://www.synopsys.com/cgi-bin/dwarcnsim/req1.cgi) could be used to run vmlinux for ARC770.
+
+Then use the following command-line to launch Lede on ARC770 in [Free] nSIM:
+```
+nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 -prop=icache=32768,32,2,0 -prop=dcache=32768,32,4,0 -prop=nsim_isa_dpfp=none -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_mem-dev=uart0 bin/targets/arc770/generic-uClibc/bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim-initramfs.elf
+```
+
+Note: the cache line length for aRC770 in nSIM is set to 32 bytes. This value matches cache line length of AXS101 board and so base kernel binary (without built-in device tree blob) is built only once both both AXS101 and ARC nSIM.
+
+To run Lede's vmlinux on ARC HS38 in nSIM you'll need proprietary MetaWare tools installed because images for ARC HS38 are only built for multi-core (AKA SMP) configurations and `nsimdrv` cannot instantiate multi-core simulation as of today. Now if you have Metaware Debugger (AKA `mdb`) installed that's the command line which could be used to fire-up simulation:
+```
+export NSIM_MULTICORE=1
+mdb -pset=1 -psetname=core0 -prop=ident=0x00000050 -cmpd=soc -nsim -av2hs -core1 -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=0,use_connect=1 -profile -Xrtc -Xtimer0 -Xtimer1 -Xlib -Xll64 -Xatomic -Xunaligned -Xmacd -mmuv4 -prop=mmu_pagesize=8192 -prop=mmu_super_pagesize=32768 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 -icache=16384,64,2,o -dcache=16384,64,4,o -on=nsim_print-sys-arch -prop=nsim_isa_num_actionpoints=4 -prop=nsim_isa_aps_feature=1 -prop=nsim_connect=2 -prop=nsim_connect_idu=1 -prop=nsim_connect_gfrc=1 -prop=nsim_connect_ici=1 bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs-initramfs.elf
+mdb -pset=2 -psetname=core1 -prop=ident=0x00000150 -cmpd=soc -nsim -av2hs -core1 -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=0,use_connect=1 -profile -Xrtc -Xtimer0 -Xtimer1 -Xlib -Xll64 -Xatomic -Xunaligned -Xmacd -mmuv4 -prop=mmu_pagesize=8192 -prop=mmu_super_pagesize=32768 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 -icache=16384,64,2,o -dcache=16384,64,4,o -on=nsim_print-sys-arch -prop=nsim_isa_num_actionpoints=4 -prop=nsim_isa_aps_feature=1 -prop=nsim_connect=2 -prop=nsim_connect_idu=1 -prop=nsim_connect_gfrc=1 -prop=nsim_connect_ici=1 bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs-initramfs.elf
+mdb -multifiles=core0,core1 -cmpd=soc -run -cl
+```
+
 ## Running on ARC SDP systems (AXS10x)
 
 ### Via JTAG
@@ -111,26 +133,6 @@ At this point new (open, i.e. with no encryption) Wi-Fi network "Lede" will appe
 ### Administration WebUI
 
 If LuCI WebUI was enabled before building Lede, users may navigate to http://192.168.1.1 to access the Lede administration interface from devices connected to LEde Wi-Fi network.  Default user name is "root" and password is not set (i.e. leave "password" field empty).
-
-### Running in ARC nSIM
-
-First, the ARC nSIM simulator must be installed on your development machine.
-Note even Free nSIM (https://www.synopsys.com/cgi-bin/dwarcnsim/req1.cgi) could be used to run vmlinux for ARC770.
-
-Use the following command-line to launch Lede on ARC770 in [Free] nSIM:
-```
-nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 -prop=icache=32768,32,2,0 -prop=dcache=32768,32,4,0 -prop=nsim_isa_dpfp=none -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_mem-dev=uart0 bin/targets/arc770/generic-uClibc/bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim-initramfs.elf
-```
-
-To run Lede's vmlinux on ARC HS38 in nSIM you'll need proprietary MetaWare tools installed because images for ARC HS38 are only built for multi-core (AKA SMP) configurations and `nsimdrv` cannot instantiate multi-core simulation as of today. Now if you have Metaware Debugger (AKA `mdb`) installed that's the command line which could be used to fire-up simulation:
-```
-export NSIM_MULTICORE=1
-mdb -pset=1 -psetname=core0 -prop=ident=0x00000050 -cmpd=soc -nsim -av2hs -core1 -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=0,use_connect=1 -profile -Xrtc -Xtimer0 -Xtimer1 -Xlib -Xll64 -Xatomic -Xunaligned -Xmacd -mmuv4 -prop=mmu_pagesize=8192 -prop=mmu_super_pagesize=32768 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 -icache=16384,64,2,o -dcache=16384,64,4,o -on=nsim_print-sys-arch -prop=nsim_isa_num_actionpoints=4 -prop=nsim_isa_aps_feature=1 -prop=nsim_connect=2 -prop=nsim_connect_idu=1 -prop=nsim_connect_gfrc=1 -prop=nsim_connect_ici=1 bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs-initramfs.elf
-mdb -pset=2 -psetname=core1 -prop=ident=0x00000150 -cmpd=soc -nsim -av2hs -core1 -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=0,use_connect=1 -profile -Xrtc -Xtimer0 -Xtimer1 -Xlib -Xll64 -Xatomic -Xunaligned -Xmacd -mmuv4 -prop=mmu_pagesize=8192 -prop=mmu_super_pagesize=32768 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 -icache=16384,64,2,o -dcache=16384,64,4,o -on=nsim_print-sys-arch -prop=nsim_isa_num_actionpoints=4 -prop=nsim_isa_aps_feature=1 -prop=nsim_connect=2 -prop=nsim_connect_idu=1 -prop=nsim_connect_gfrc=1 -prop=nsim_connect_ici=1 bin/targets/archs38/generic-uClibc/lede-archs38-generic-nsim_hs-initramfs.elf
-mdb -multifiles=core0,core1 -cmpd=soc -run -cl
-```
-
-Note: the cache line length for aRC770 in nSIM is set to 32 bytes. This value matches cache line length of AXS101 board and so base kernel binary (without built-in device tree blob) is built only once both both AXS101 and ARC nSIM.
 
 # Useful links
 1. [Development FAQ (OpenWRT Wiki)](https://wiki.openwrt.org/doc/faq/development)
