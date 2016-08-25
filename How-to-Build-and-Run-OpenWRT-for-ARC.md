@@ -119,12 +119,7 @@ Note even Free nSIM (https://www.synopsys.com/cgi-bin/dwarcnsim/req1.cgi) could 
 
 Use the following command-line to launch Lede on ARC770 in [Free] nSIM:
 ```
-nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 \
--prop=icache=32768,32,2,0 -prop=dcache=32768,32,4,0 -prop=nsim_isa_dpfp=none \
--prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 \
--prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 \
--prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 \
--prop=nsim_mem-dev=uart0 bin/targets/arc770/generic-uClibc/bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim-initramfs.elf
+nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 -prop=icache=32768,32,2,0 -prop=dcache=32768,32,4,0 -prop=nsim_isa_dpfp=none -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_mem-dev=uart0 bin/targets/arc770/generic-uClibc/bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim-initramfs.elf
 ```
 
 To run Lede's vmlinux on ARC HS38 in nSIM you'll need proprietary MetaWare tools installed because images for ARC HS38 are only built for multi-core (AKA SMP) configurations and `nsimdrv` cannot instantiate multi-core simulation as of today. Now if you have Metaware Debugger (AKA `mdb`) installed that's the command line which could be used to fire-up simulation:
