@@ -304,17 +304,11 @@ In my case board's IP-address is `10.42.0.163`, so open web-browser of choice an
 
 #### Enabling wireless interface
 
-When a recommended USB Wi-Fi dongle is inserted into the AXS101's USB port it is required to enable wireless interface after boot up (it is disabled by default). This is done from the serial console (available via AXS's "dataport") as follows:
-```bash
-uci set wireless.radio0.disabled=0
-/etc/init.d/network restart
+By default on the first boot no wireless interface is configured in Lede that means if there's plan to attach USB Wi-Fi dongle with an AXS board we need to make sure Lede knows there's a wireless inetrface and we do want to enable and use it. That could be achieved with the following command once USB Wi-Fi dongle is inserted and recognized by the Linux kernel:
 ```
-
-At this point new (open, i.e. with no encryption) Wi-Fi network "Lede" will appear and users will be able to connect to it.
-
-### Administration WebUI
-
-If LuCI WebUI was enabled before building Lede, users may navigate to http://192.168.1.1 to access the Lede administration interface from devices connected to LEde Wi-Fi network.  Default user name is "root" and password is not set (i.e. leave "password" field empty).
+wifi detect > /etc/config/wireless
+```
+Now in WebUI go to `Network -> Wireless` and press 'Enable', at this point new (open, i.e. with no encryption) Wi-Fi network "LEDE" will appear and users will be able to connect to it.
 
 # Useful links
 1. [Development FAQ (OpenWRT Wiki)](https://wiki.openwrt.org/doc/faq/development)
