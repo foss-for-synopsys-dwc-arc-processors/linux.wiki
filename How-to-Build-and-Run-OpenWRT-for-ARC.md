@@ -246,7 +246,12 @@ setenv dts axs103_idu.dtb
 setenv bootcmd fatload mmc 0 \$(loadaddr) boot.scr\; source \$(loadaddr)
 ```
 
+When all that setup is done save U-Boot's environment in non-volatile memory with ```saveenv``` so next time you reset or even power-toggle the board it remembers all the settings that were done and will contnue to boot automatically in Lede.
 
+And now really press reset button or say ```boot``` in U-Boot's command prompt. You should see how Lede gets started:
+```
+
+```
 
 
 ### Enabling wireless interface
