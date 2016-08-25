@@ -232,10 +232,15 @@ If above conditions were not met please check SDP's manual on:
 
 Hopefully U-Boot's prompt is there so press any key to stop U-Boot from execution of default boot sequence (which is most probably loading of `uImage` from SD-card and subsequent execution of it). We'll need to override default boot command so U-Boot properly loads Lede's image from SD-card. For that we need:
  * Specify device tree blob to be used
-  * For AXS101 we need `axs101.dtb`:```setenv dts axs101.dtb```
-  * For AXS103 we need `axs103_idu.dtb`:```setenv dts axs103_idu.dtb```
+  * For AXS101 we need `axs101.dtb`:
+```setenv dts axs101.dtb```
+  * For AXS103 we need `axs103_idu.dtb`:
+```setenv dts axs103_idu.dtb```
 
- * Specify `bootcmd` that loads not only uImage but also passes device tree blob to the kernel, we do it that way (note that's exactly the same line for both board flavors): ```setenv bootcmd fatload mmc 0 \$(loadaddr) boot.scr\; source \$(loadaddr)```
+ * Specify `bootcmd` that loads not only uImage but also passes device tree blob to the kernel, we do it that way (note that's exactly the same line for both board flavors):
+```
+setenv bootcmd fatload mmc 0 \$(loadaddr) boot.scr\; source \$(loadaddr)
+```
 
 
 
