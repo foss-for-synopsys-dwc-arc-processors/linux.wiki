@@ -1,4 +1,4 @@
-_**Starting with gcc 6.x based tools, syscall ABI for ARC Linux will become v4 (and will be supported by even older kernels - this is unlike prev syscall ABIs which were pegged to specific kernel versions**_
+_**Starting with gcc 6.x based tools and Linux kernel v4.8 syscall ABI for ARC Linux will become v4 **_
 
 # 1. Introduction
 
@@ -74,7 +74,7 @@ ARCv2 ISA (HS cores) added support for 64-bit load/store instructions (LDD/STD) 
 
 However during upstreaming gcc port to ARCv2 cores, this aspect of gcc ABI was rejected and hence the genesis of ABI v4.
 
-In terms of change management, any code built with upstream gcc (essentially 6.x onwards) is ABI v4. Starting with v4.8, Linux kernel supports ABI v3 user-space (when built with gcc 4.8 or older) or ABI v4 (gcc 6.x or later). Also unlike previous ABIs, the this dual support is provided even for older versions of kernel. The gcc version used for building the kernel - and that alone - mandates whether kernel supports v3 or v4 user-space code.
+In terms of change management, any code built with upstream gcc (essentially 6.x onwards) is ABI v4. Starting with v4.8, Linux kernel supports ABI v3 user-space (when built with gcc 4.8 or older) or ABI v4 (gcc 6.x or later). The gcc version used for building the kernel - and that alone - mandates whether kernel supports v3 or v4 user-space code.
 
  * uClibc support for ABI v4: http://lists.infradead.org/pipermail/linux-snps-arc/2016-August/001406.html
  * kernel support for ABI v4: http://lists.infradead.org/pipermail/linux-snps-arc/2016-August/001407.html
