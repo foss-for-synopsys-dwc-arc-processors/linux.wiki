@@ -1,5 +1,14 @@
-Welcome to the ARC Linux wiki!<br>
-This site provides guides / how-tos for building, running ARC Linux, some kernel Internals and miscellaneous tips and tricks
+Welcome to the ARC Linux wiki - your source for all things related to running linux on DesignWare ARC Processors!<br>
+This site provides general instructions and how-to guides for building/running/debugging ARC Linux, some kernel internals information and miscellaneous tips and tricks related to ARC Linux (among other things). 
+
+Introduction
+------------
+This repository is strictly being use to maintain older kernel for specific Synopsys development platforms using ARC Processors.  
+
+ARC Licensees and users of ARC based ICs looking for ARC linux sources should download the desired kernel version from kernel.org.  Support for the ARC architecture is present and being maintained @kernel.org since release 3.18 for ARC700 Family of Processors and release 4.2 for ARC HS38 Family of Processors. 
+
+Asking questions and reporting issues with ARC linux
+----------------------------------------------------
 
 Building ARC Linux
 ------------------
