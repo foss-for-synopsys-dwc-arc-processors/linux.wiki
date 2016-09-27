@@ -3,9 +3,9 @@ This site provides general instructions and how-to guides for building/running/d
 
 Introduction
 ------------
-This repository is strictly being use to maintain older kernel for specific Synopsys development platforms using ARC Processors.  
+This repository is strictly being used to maintain older kernels supporting specific Synopsys Development Systems and Prototyping Kits using ARC Processors.  
 
-ARC Licensees and users of ARC based ICs looking for ARC linux sources should download the desired kernel version from kernel.org.  Support for the ARC architecture is present and being maintained @kernel.org since release 3.18 for ARC700 Family of Processors and release 4.2 for ARC HS38 Family of Processors. 
+ARC Licensees and users of ARC-based ICs looking for ARC linux sources should download the desired kernel version from kernel.org.  Support for the ARC architecture is present and being maintained @kernel.org since release 3.18 for ARC700 Family of Processors and release 4.2 for ARC HS38 Family of Processors. 
 
 Asking questions and reporting issues with ARC linux
 ----------------------------------------------------
