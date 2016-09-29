@@ -61,7 +61,17 @@ The rest of this article uses method of building from a local git (clone) repo.
    scripts/feeds install luci
    ```
  And then select LuCI in configuration. Run ```make menuconfig``` and enable **luci** in "LuCI -> Collections".
-* Run build procedure: ```make```
+* Run build procedure: 
+
+   ```
+   make
+   ``` 
+It is possible to build in a multithreaded way: 
+
+   ```
+   make -j X
+   ``` 
+(where X is number of jobs (commands) to run simultaneously)
 
 Once build process is complete, final images will be located in "bin" folder.
 
