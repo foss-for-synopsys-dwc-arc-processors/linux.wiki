@@ -11,7 +11,6 @@ Asking questions and reporting issues with ARC linux
 ----------------------------------------------------
  * [linux-snps-arc](http://lists.infradead.org/mailman/listinfo/linux-snps-arc) is the public mailing list for ARC Linux related discussions, questions, submitting patches
  * You could also open a [github issue](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/issues)
- * If you 
 
 Building ARC Linux
 ------------------
