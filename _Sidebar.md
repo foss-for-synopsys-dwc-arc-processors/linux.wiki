@@ -1,4 +1,4 @@
-# [Home] (ARC Linux Documentation)
+# ARC Linux Documentation
   * [Where to ask questions and report issues](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki#asking-questions-and-reporting-issues-with-arc-linux)
 
 # Building Linux
