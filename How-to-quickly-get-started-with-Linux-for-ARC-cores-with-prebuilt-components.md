@@ -73,6 +73,8 @@ Note that the initramfs extracted in step (B)2 and kernel source need to be at s
        OSCI VP for HS38  : `$ make ARCH=arc nsimosci_hs_defconfig`<br>
        OSCI VP for HS38x2: `$ make ARCH=arc nsimosci_hs_smp_defconfig`<br>
        OSCI VP for ARC770: `$ make ARCH=arc nsimosci_defconfig`<br>
+       ZeBu for HS38     : `$ make ARCH=arc zebu_hs_defconfig`<br>
+       ZeBu for HS38x2   : `$ make ARCH=arc zebu_hs_smp_defconfig`<br>
 
 (4). **Build** the kernel image
 
