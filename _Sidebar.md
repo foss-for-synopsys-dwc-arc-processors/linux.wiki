@@ -11,5 +11,5 @@
 * [[Flashing U‐Boot in ARC AXS10x Software Development Platforms (SDP)]]
 
 # Debugging Linux
-* [[How to debug Linux kernel with MetaWare Debugger]]
+* [[How to run ARC Linux kernel and debug (with MetaWare Debugger)]]
 * [[How to get all dynamic printk messages on boot]]
