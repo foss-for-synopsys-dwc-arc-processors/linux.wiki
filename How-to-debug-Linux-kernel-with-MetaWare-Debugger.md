@@ -1,32 +1,20 @@
-# Simulation
+# nSIM based Simulation
 
-Currently there're 2 widely use simulation engines for ARC.
-
- 1. ISS (Instruction Set Simulator)<br>
-This is a legacy simulator for ARC which is not supposed to be used especially for debugging ARC Linux. For example serial port won't work properly due to dropped support of ISS in recent versions of Linux. In upstream kernel it was dropped in [ARC: [arcfpga] RIP early uart platform device stuff](http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/arch/arc/plat-arcfpga/platform.c?id=1b9bff759b03f79173035236ea6f5ff44d9aa866), in arc-3.13 it was dropped [ARC: RIP @running_on_hw](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/commit/be929e9e4b5870a698729185b913d364aba92ab9)
-
- 2. nSIM<br>
-This is a new generation simulation engine for ARC intended to be used for widely and for ARC Linux debugging as well.
-
-Still in sake of compatibility we'll put command lines for both simulation engines below.
+nSIM can simulate ARC770 and HS38x cores (and in reality almost any/all ARC processor and variants). ARC Linux runs well on NSIM. Infact the only difference in running Linux in simulation vs. hardware is limited number of peripherals supported in simulation. It is quite possible to run a same kernel binary built for HS38x cores in both nSIM and hardware platforms, provided the relevant drivers are included and right Device Tree is passed to kernel at the time of booting.  
 
 ## Command lines
 
-### Instruction-set simulator (olde good MDB's built-in)
- *  ARC770 defaut configuration (matches "nsim_700_defconfig")
-```bash
-mdb -sim -a7 -mmu -Xmpy -toggle=deadbeef=1 -icache=16384,64,2,o -dcache=16384,64,4,o -simextp=SCDIR/bin/termsim,term_base=0xc0fc1000,term_port=1,term_int_vector=5,term_tcpport=+0 -memalloc=0x14000000 -on=enable_exceptions -core4 -mmuv3 -prop=icache_version=3 -prop=dcache_version=3 -prop=jtlb_ways=2 -prop=mmu_pagesize=8192 vmlinux
 ```
 
 ### Standalone nSIM (also free nSIM)
- *  ARC770 defaut configuration (matches "nsim_700_defconfig")
-```bash
-nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 -prop=icache=32768,64,2,0 -prop=dcache=32768,64,4,0 -prop=nsim_isa_dpfp=none -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_mem-dev=uart0 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 vmlinux
-```
 
- *  ARC HS38 defaut configuration (matches "nsim_hs_defconfig")
+ *  ARC HS38 defaut configuration (matches kernel "nsim_hs_defconfig")
 ```
 nsimdrv -prop=nsim_isa_family=av2hs -prop=nsim_isa_core=1 -prop=chipid=0xffff -prop=nsim_isa_atomic_option=1 -prop=nsim_isa_ll64_option=1 -prop=nsim_mmu=4 -prop=mmu_pagesize=8192 -prop=mmu_super_pagesize=2097152 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 -prop=icache=32768,64,4,0 -prop=dcache=16384,64,2,0 -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_div_rem_option=1 -prop=nsim_isa_mpy_option=9 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_isa_number_of_interrupts=32 -prop=nsim_isa_number_of_external_interrupts=32 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 -prop=nsim_isa_pct_interrupt=1 -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24 -prop=nsim_isa_aps_feature=1 -prop=nsim_isa_num_actionpoints=4 vmlinux
+```
+ *  ARC770 default configuration (matches kernel "nsim_700_defconfig")
+```bash
+nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 -prop=icache=32768,64,2,0 -prop=dcache=32768,64,4,0 -prop=nsim_isa_dpfp=none -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_mem-dev=uart0 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 vmlinux
 ```
 
 ### nSIM via MDB
