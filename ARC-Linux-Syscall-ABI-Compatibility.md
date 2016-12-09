@@ -92,6 +92,5 @@ Table 1: ABI Compatibility Matrix
 | v1          | <= 2.6.35 | <= GNU 2.4 |
 | v2          | 3.2 (stable-arc-3.2 branch @ github) | GNU 4.4 |
 | v2          | 3.8 (arc-3.8-baseline branch @ github) | GNU 4.4 |
-| v3          | 3.8 (arc-3.8-ABI-v3 branch @ github) | >= GNU 4.8 |
 | v3          | 3.9 upstream @ git.kernel.org | >= GNU 4.8 |
 | v4          | 4.8 upstream @ git.kernel.org | >= gcc 6.x (GNU 2016.09) |
