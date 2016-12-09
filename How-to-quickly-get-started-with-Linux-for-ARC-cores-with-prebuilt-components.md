@@ -54,7 +54,7 @@ ARC Linux is supported in upstream kernel repository maintained by Linus Torvald
 ```bash
 $ git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 $ cd linux
-$ # optionally get a specific upstream tag: git checkout -b arc-4.2 v4.2
+$ git checkout -b arc-4.2 v4.2
 ```
   * Alternately, a quicker way is to download the source tarball (which lacks any revision history)
 ```bash
@@ -68,6 +68,8 @@ Note that the initramfs extracted in step (B)2 and kernel source need to be at s
   *  ARC Software Development Platforms (SDP): AXS101 (ARC770D based), AXS103 (HS38x based)
 
   For each supported platform, ARC Linux contains a "defconfig" which configures the kernel appropriately: preselects the right ISA, Processor, Device Tree, relevant device drivers etc.<br>
+       nSIM (HS38)       : `$ make ARCH=arc nsim_hs_defconfig`<br>
+       nSIM (ARC770)     : `$ make ARCH=arc nsim_700_defconfig`<br>
        AXS103 SDP        : `$ make ARCH=arc axs103_smp_defconfig`<br>
        AXS101 SDP        : `$ make ARCH=arc axs101_defconfig`<br>
        OSCI VP for HS38  : `$ make ARCH=arc nsimosci_hs_defconfig`<br>
@@ -76,12 +78,20 @@ Note that the initramfs extracted in step (B)2 and kernel source need to be at s
        ZeBu for HS38     : `$ make ARCH=arc zebu_hs_defconfig`<br>
        ZeBu for HS38x2   : `$ make ARCH=arc zebu_hs_smp_defconfig`<br>
 
-(4). **Build** the kernel image
+(4). **Build** the kernel image for standalone nSIM (nsim_hs_defconfig)
 
 ```bash
 $ make ARCH=arc -j
 ```
 The kernel binary vmlinux is generated
+
+(5). **Run** Linux with nSIM
+
+```bash
+$ nsimdrv -prop=nsim_isa_family=av2hs -prop=nsim_isa_core=1 -prop=chipid=0xffff -prop=nsim_isa_atomic_option=1 -prop=nsim_isa_ll64_option=1 -prop=nsim_mmu=4 -prop=mmu_pagesize=8192 -prop=mmu_super_pagesize=2097152 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 -prop=icache=32768,64,4,0 -prop=dcache=16384,64,2,0 -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_div_rem_option=1 -prop=nsim_isa_mpy_option=9 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_isa_number_of_interrupts=32 -prop=nsim_isa_number_of_external_interrupts=32 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 -prop=nsim_isa_pct_interrupt=1 -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24 -prop=nsim_isa_aps_feature=1 -prop=nsim_isa_num_actionpoints=4 vmlinux
+```
+
+
 
 # (D) Troubleshooting
 
