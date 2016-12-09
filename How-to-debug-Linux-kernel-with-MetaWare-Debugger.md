@@ -4,8 +4,6 @@ nSIM can simulate ARC770 and HS38x cores (and in reality almost any/all ARC proc
 
 ## Command lines
 
-```
-
 ### Standalone nSIM (also free nSIM)
 
  *  ARC HS38 defaut configuration (matches kernel "nsim_hs_defconfig")
