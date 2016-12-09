@@ -1,4 +1,4 @@
-Buildroot is an open source project (essentially a set of smart Makefiles) that automates the process of (optionally) building a tool-chain, downloading and cross-compiling various packages (including the kernel) and combining those into a binary image which can be run on target.
+Buildroot is an open source project (essentially a set of smart Makefiles) that automates the process of (optionally) building a tool-chain, downloading and cross-compiling various packages (including bootloader and the Linux kernel) and generating binary images which can be run on target.
 
 This article will focus on helping ARC users generate images of filesystems and Linux kernel for ARC cores using Buildroot.
 
@@ -40,8 +40,7 @@ $ git clone git://git.busybox.net/buildroot
 
 # Configuring Buildroot
 
-Now it is required to configure Buildroot so it generates executables for desired hardware, select origin of Linux kernel sources, its version and defconfig name, software packages to be built as well.
-Buildroot comes with a number of existing defconfigs for various publicly available hardware platforms. List them using
+Buildroot comes with a number of existing defconfigs for various processor architectures and corresponding publicly available hardware platforms. List them using
 ```bash
 $ make list-defconfigs 
 ```
@@ -54,138 +53,51 @@ To configure Buildroot for generating images of filesystems and Linux kernel for
 .
 ```bash
 $ cd buildroot
-$ make snps_axs101_defconfig
+$ make snps_axs103_defconfig
 ```
 
 # Extra configuration
-For extra configuration use:
+
+Starting from a default configuration buildroot can be configured to choose packages (say openssh), specific version of say Linux kernel, tools etc. For extra configuration use:
 ```bash
 $ make menuconfig
 ```
+So e.g., if we want to build an image for standalone nSIM (and not axs101 board which was configured above), navigate the menu GUI which comes up and choose the defconfig
+```
+Kernel  --->
+  Kernel configuration ---> (Using an in-tree defconfig file)
+  (nsim_hs) Defconfig name
+```
+Additionally configure the kernel not use fixed initramfs path, but the initramfs built by Buildroot 
 
-There're lots of options to enable. You only need to select either one if you do need it.
-Buildroot has more than 1200 packages available that user may build with 1 mouse click.
-Go to "Target packages" and select packages you need.
-Some packages that you can build with Buildroot may require support of particular features of toolchain so if that requirement is not met you'll need to go to toolchain configuration to enable a missing feature.
-
-Depending on your use-case you may need different type of filesystem image.
-
-The most common use-cases are:
-
- 1. Initial RAM filesystem built linked into Linux kernel (`BR2_TARGET_ROOTFS_INITRAMFS`).<br>
-This builds filesystem in the same binary together with kernel itself and so user will need to load only one file on target and execute it. No additional storage is required in this case.
-
- 2. jffs2 root filesystem (`BR2_TARGET_ROOTFS_JFFS2`)<br>
-This is used for putting root filesystem on embedded flash media on the target
-
- 3. tar the root filesystem (`BR2_TARGET_ROOTFS_TAR`)<br>
-This will generate a tarball with full copy of root filesystem. Contents could be extracted for example on removable device (Sd/MMC-card, USB-flash drive or external HDD) and then attached to the target.
-
-
+```bash
+$ make linux-menuconfig
+```
+Clear out the initramfs source, which Buildroot over-rides !
+```
+General setup  --->
+  Initramfs source file(s)
+```
 # Building everything
 
-Once user is done with configuration it's time to execute a build process.
-This is done as simple as issuing `make` command in terminal.
-
-After build process is finished, results could be found in ```output/images/```.
-
-Note that buildroot also downloads tarballs with sources and this may take significantly longer compared to building itself especially if your internet connection is slow.
-
-To address mentioned problem user may use so-called offline build. First user downloads all sources with `make source` command and then building itself could be done without connection to internet at all.
-
-# Example
-
-Download and extract Buildroot
 ```bash
-$ git clone git://git.busybox.net/buildroot
-$ cd buildroot
-$ make 
+$ make
 ```
+After build process is finished (which could take 30+ minutes) results could be found in ```output/images/```.
+Among others a linux kernel binary ```vmlinux``` is generated.
 
-Configure Buildroot from axs101 configuration:
+Note that as part of build, buildroot downloads source tarballs and this may take significantly long especially if your internet connection is slow. To address this offline build can be done. First user downloads all sources with `make source` command and then building itself ```make``` could be done without connection to internet at all.
+
+# Running Linux
+
+And now we're ready to run created binary in simulator (we will use standalone nSIM)
 ```bash
-make snps_axs101_defconfig
-```
-
-Build everything:
-```
-make
-```
-
-And now we're ready to run created binary in simulator (we will use nSIM via MDB in command-line mode, i.e. without MDB GUI):
-```bash
-mdb -a7 -nsim -Xlib -prop=nsim_mmu=3 -Xtimer0 -icache=16384,64,2,o -dcache=32768,64,4,o -prop=nsim_mem-dev=uart0 -prop=nsim_isa_atomic_option=1 -run -cl output/images/vmlinux
+nsimdrv -prop=nsim_isa_family=av2hs -prop=nsim_isa_core=1 -prop=chipid=0xffff -prop=nsim_isa_atomic_option=1 -prop=nsim_isa_ll64_option=1 -prop=nsim_mmu=4 -prop=mmu_pagesize=8192 -prop=mmu_super_pagesize=2097152 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 -prop=icache=32768,64,4,0 -prop=dcache=16384,64,2,0 -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_div_rem_option=1 -prop=nsim_isa_mpy_option=9 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_isa_number_of_interrupts=32 -prop=nsim_isa_number_of_external_interrupts=32 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 -prop=nsim_isa_pct_interrupt=1 -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24 -prop=nsim_isa_aps_feature=1 -prop=nsim_isa_num_actionpoints=4 vmlinux
 ```
 
 You'll see following output in the same console window:
 ```
 Console now belongs to UART, hit CRTL-] to return to simulator.
-Linux version 3.18.6 (abrodkin@abrodkin-e7440l) (gcc version 4.8.3 (Buildroot 2015.02) ) #2 PREEMPT Thu Mar 19 16:00:49 MSK 2015
-Memory size set via devicetree 256M
-Machine model: snps,arc-angel4
-Early serial console at MMIO32 0xc0fc1000 (options '115200n8')
-bootconsole [uart0] enabled
-
-IDENTITY	: ARCVER [0x32] ARCNUM [0x0] CHIPID [ 0x0]
-processor [0]	: ARC 700 (ARCompact ISA) 
-CPU speed	: 80.00 Mhz
-Timers		: Timer0 Timer1 
-ISA Extn	: atomic 
-		: mpy norm barrel-shift swap minmax swape
-MMU [v3]	: 8k PAGE, JTLB 256 (128x2), uDTLB 8, uITLB 4 
-I-Cache		: 16K, 2way/set, 64B Line, VIPT
-D-Cache		: 32K, 4way/set, 64B Line, VIPT
-Vector Table	: 0x80000000
-Uncached Base	: 0xc0000000
-OS ABI [v3]	: no-legacy-syscalls
-Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 32624
-Kernel command line: earlycon=arc_uart,mmio32,0xc0fc1000,115200n8 console=ttyARC0,115200n8
-PID hash table entries: 1024 (order: -1, 4096 bytes)
-Dentry cache hash table entries: 32768 (order: 4, 131072 bytes)
-Inode-cache hash table entries: 16384 (order: 3, 65536 bytes)
-Memory: 256448K/262144K available (2250K kernel code, 122K rwdata, 688K rodata, 672K init, 230K bss, 5696K reserved)
-SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
-Preemptible hierarchical RCU implementation.
-NR_IRQS:128
-Console: colour dummy device 80x25
-Calibrating delay loop... 79.46 BogoMIPS (lpj=397312)
-pid_max: default: 32768 minimum: 301
-Mount-cache hash table entries: 2048 (order: 0, 8192 bytes)
-Mountpoint-cache hash table entries: 2048 (order: 0, 8192 bytes)
-devtmpfs: initialized
-NET: Registered protocol family 16
-Switched to clocksource ARC Timer1
-NET: Registered protocol family 2
-TCP established hash table entries: 2048 (order: 0, 8192 bytes)
-TCP bind hash table entries: 2048 (order: 0, 8192 bytes)
-TCP: Hash tables configured (established 2048 bind 2048)
-TCP: reno registered
-UDP hash table entries: 512 (order: 0, 8192 bytes)
-UDP-Lite hash table entries: 512 (order: 0, 8192 bytes)
-NET: Registered protocol family 1
-RPC: Registered named UNIX socket transport module.
-RPC: Registered udp transport module.
-RPC: Registered tcp transport module.
-RPC: Registered tcp NFSv4.1 backchannel transport module.
-futex hash table entries: 256 (order: -2, 3072 bytes)
-msgmni has been set to 500
-io scheduler noop registered (default)
-c0fc1000.serial: ttyARC0 at MMIO 0x0 (irq = 5, base_baud = 5000000) is a arc-uart
-console [ttyARC0] enabled
-console [ttyARC0] enabled
-bootconsole [uart0] disabled
-bootconsole [uart0] disabled
-emac_arc c0fc2000.ethernet: failed to retrieve host clock from device tree
-emac_arc: probe of c0fc2000.ethernet failed with error -22
-mousedev: PS/2 mouse device common for all mice
-TCP: cubic registered
-NET: Registered protocol family 17
-NET: Registered protocol family 15
-Freeing unused kernel memory: 672K (80002000 - 800aa000)
-Starting logging: OK
-Initializing random number generator... random: dd urandom read with 1 bits of entropy available
-done.
-Starting network...
 
 Welcome to Buildroot
 buildroot login:
