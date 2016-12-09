@@ -31,7 +31,7 @@ $ tar -jxvf arc_initramfs_12_2013_gnu_4_8_ABI_v3.tgz  # generates directory arc_
  (3). **ARC GNU toolchain**:
 As of this writing (May 2015) building Linux for HS38 vs. ARC700 core requires a differently configured/built GNU toolchain [footnote]. Since the gcc driver is named the same for both (arc-linux-uclibc-gcc), please ensure you use the right variant of toolchain.
 
-  * Prebuilt toolchains can be downloaded from [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases)
+  * Prebuilt toolchains can be downloaded from [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/tag/arc-2014.12)
   * For building your own toolchain refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md)
   * For Synopsys internal users, Farm Machines in US01 host these tools as modules
 ```bash
