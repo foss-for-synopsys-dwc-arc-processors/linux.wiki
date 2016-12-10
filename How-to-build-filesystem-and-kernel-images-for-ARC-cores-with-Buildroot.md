@@ -98,7 +98,21 @@ nsimdrv -prop=nsim_isa_family=av2hs -prop=nsim_isa_core=1 -prop=chipid=0xffff -p
 You'll see following output in the same console window:
 ```
 Console now belongs to UART, hit CRTL-] to return to simulator.
+Linux version 4.8.6 (vineetg@vineetg-Latitude-E7450) (gcc version 6.2.1 20160824 (Buildroot 2016.11-00001-g74e728cadf2e-dirty) ) #2 PREEMPT Fri Dec 9 15:49:18 PST 2016
+Memory @ 80000000 [512M] 
+Memory @ 100000000 [1024M] Not used
+OF: fdt:Machine model: snps,nsim_hs
+earlycon: arc_uart0 at MMIO32 0xc0fc1000 (options '115200n8')
+bootconsole [arc_uart0] enabled
+archs-intc	: 15 priority levels (default 14)
 
+IDENTITY	: ARCVER [0x53] ARCNUM [0x0] CHIPID [ 0x0]
+UNKNOWN ARC Processor
+Timers		: Timer0 Timer1 Local-64-bit-Ctr (not used) 
+ISA Extn	: atomic ll64 unalign (not used)
+		: mpy[opt 9] div_rem norm barrel-shift swap minmax swape
+...
+...
 Welcome to Buildroot
 buildroot login:
 ```
