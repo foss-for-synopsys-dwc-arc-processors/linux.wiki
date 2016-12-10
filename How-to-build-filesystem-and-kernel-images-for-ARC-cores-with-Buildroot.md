@@ -36,6 +36,7 @@ repository.
 
 ```bash
 $ git clone git://git.busybox.net/buildroot
+$ cd buildroot
 ```
 
 # Configuring Buildroot
@@ -52,22 +53,22 @@ To configure Buildroot for generating images of filesystems and Linux kernel for
 `snps_hs38_vdk_defconfig` (build for snps_hs38_vdk)
 .
 ```bash
-$ cd buildroot
 $ make snps_axs103_defconfig
 ```
 
 ### Extra configuration
 
-Starting from a default configuration buildroot can be configured to choose packages (say openssh), specific version of say Linux kernel, tools etc. For extra configuration use:
+Starting from a default configuration buildroot can be configured to choose packages (say openssh), specific version of gcc, binutils and Linux kernel etc. For extra configuration use:
 ```bash
 $ make menuconfig
 ```
-So e.g., if we want to build an image for standalone nSIM (and not axs103 board which was configured above), navigate the menu GUI which comes up and choose a different kernel defconfig
+e.g. To build an image for standalone nSIM (and not axs103 board which was configured above), navigate the menu GUI which comes up and enter the name of applicable kernel defconfig
 ```
 Kernel  --->
   Kernel configuration ---> (Using an in-tree defconfig file)
-  (nsim_hs) Defconfig name
+  (*nsim_hs*) Defconfig name
 ```
+Above selects *nsim_hs_defconfig*
 
 # Building everything
 
