@@ -56,28 +56,19 @@ $ cd buildroot
 $ make snps_axs103_defconfig
 ```
 
-# Extra configuration
+### Extra configuration
 
 Starting from a default configuration buildroot can be configured to choose packages (say openssh), specific version of say Linux kernel, tools etc. For extra configuration use:
 ```bash
 $ make menuconfig
 ```
-So e.g., if we want to build an image for standalone nSIM (and not axs101 board which was configured above), navigate the menu GUI which comes up and choose the defconfig
+So e.g., if we want to build an image for standalone nSIM (and not axs103 board which was configured above), navigate the menu GUI which comes up and choose a different kernel defconfig
 ```
 Kernel  --->
   Kernel configuration ---> (Using an in-tree defconfig file)
   (nsim_hs) Defconfig name
 ```
-Additionally configure the kernel not use fixed initramfs path, but the initramfs built by Buildroot 
 
-```bash
-$ make linux-menuconfig
-```
-Clear out the initramfs source, which Buildroot over-rides !
-```
-General setup  --->
-  Initramfs source file(s)
-```
 # Building everything
 
 ```bash
