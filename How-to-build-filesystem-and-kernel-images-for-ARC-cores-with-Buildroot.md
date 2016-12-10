@@ -66,9 +66,9 @@ e.g. To build an image for standalone nSIM (and not axs103 board which was confi
 ```
 Kernel  --->
   Kernel configuration ---> (Using an in-tree defconfig file)
-  (*nsim_hs*) Defconfig name
+    (nsim_hs) Defconfig name
 ```
-Above selects *nsim_hs_defconfig*
+Above selects **nsim_hs_defconfig** for kernel build.
 
 # Building everything
 
