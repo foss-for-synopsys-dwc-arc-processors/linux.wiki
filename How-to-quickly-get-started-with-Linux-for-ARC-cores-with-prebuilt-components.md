@@ -20,25 +20,27 @@ As the title suggests this document covers manual build using more of prebuilt c
 
 For Linux for ARC HS38:
 ```bash
-$ wget --no-check-certificate https://raw.githubusercontent.com/foss-for-synopsys-dwc-arc-processors/arc_initramfs_archives/master/arc_initramfs_HS_1410-stable4.8-sync-file-fix.tgz
-$ tar -jxvf arc_initramfs_HS_1410-stable4.8-sync-file-fix.tgz   # generates directory arc_initramfs_hs
+$ wget --no-check-certificate https://raw.githubusercontent.com/foss-for-synopsys-dwc-arc-processors/arc_initramfs_archives/master/arc_initramfs_hs_1612-gnu-2016.09.tgz
+$ tar -jxvf  arc_initramfs_hs_1612-gnu-2016.09.tgz  # generates directory arc_initramfs_hs
 ```
 For Linux for ARC 770D:
 ```bash
-$ wget --no-check-certificate https://raw.githubusercontent.com/foss-for-synopsys-dwc-arc-processors/arc_initramfs_archives/master/ARC700/arc_initramfs_12_2013_gnu_4_8_ABI_v3.tgz
-$ tar -jxvf arc_initramfs_12_2013_gnu_4_8_ABI_v3.tgz  # generates directory arc_initramfs
+$ wget --no-check-certificate https://raw.githubusercontent.com/foss-for-synopsys-dwc-arc-processors/arc_initramfs_archives/master/ARC700/arc_initramfs_arc700_1612-gnu-2016.09.tgz
+$ tar -jxvf arc_initramfs_arc700_1612-gnu-2016.09.tgz  # generates directory arc_initramfs
 ```
  (3). **ARC GNU toolchain**:
-As of this writing (May 2015) building Linux for HS38 vs. ARC700 core requires a differently configured/built GNU toolchain [footnote]. Since the gcc driver is named the same for both (arc-linux-uclibc-gcc), please ensure you use the right variant of toolchain.
+Building Linux for HS38 vs. ARC700 core requires a differently configured/built GNU toolchain [footnote]. Since the gcc driver is named the same for both (arc-linux-uclibc-gcc), please ensure you use the right variant of toolchain.
 
-  * Prebuilt toolchains can be downloaded from [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/tag/arc-2014.12)
-  * For building your own toolchain refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2014.12/README.md)
+  * Prebuilt toolchains can be downloaded from github<br>
+  ** For HS38  [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.09-release/arc_gnu_2016.09_prebuilt_uclibc_le_archs_linux_install.tar.gz](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.09-release/arc_gnu_2016.09_prebuilt_uclibc_le_archs_linux_install.tar.gz)<br>
+  ** For ARC770  [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.09-release/arc_gnu_2016.09_prebuilt_uclibc_le_arc700_linux_install.tar.gz](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2016.09-release/arc_gnu_2016.09_prebuilt_uclibc_le_arc700_linux_install.tar.gz)
+  * For building your own toolchain refer to [https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2016.09-release/README.md](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/blob/arc-2016.09-release/README.md)
   * For Synopsys internal users, Farm Machines in US01 host these tools as modules
 ```bash
 $ csh
 $ module avail arc_gnu
 --------------- /global/etc/modulefiles/freeware/opensource -------------------------
-arc_gnu/2014.12-elf32(default) arc_gnu/2014.12-linux-arc700   arc_gnu/2014.12-linux-archs
+arc_gnu/2016.09-linux-arc700   arc_gnu/2016.09-linux-archs
 ```
  (4). Prepend GNU toolchain's bin folder to **PATH**
 `$ export PATH=/abs-path-to-gnu-tools/bin:$PATH`
@@ -54,19 +56,16 @@ ARC Linux is supported in upstream kernel repository maintained by Linus Torvald
 ```bash
 $ git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 $ cd linux
-$ git checkout -b arc-4.2 v4.2
+$ git checkout -b arc-4.9 v4.9
 ```
-  * Alternately, a quicker way is to download the source tarball (which lacks any revision history)
+  * Alternately, a quicker way is to download the source tarball (which lacks any git revision history)
 ```bash
-$ wget https://kernel.org/pub/linux/kernel/v4.x/linux-4.2.2.tar.xz
-$ tar -Jxf linux-4.2.2.tar.xz ; mv linux-4.2.2 linux
+$ wget https://kernel.org/pub/linux/kernel/v4.x/linux-4.9.tar.xz
+$ tar -Jxf linux-4.9.tar.xz ; mv linux-4.9 linux; cd linux
 ```
 Note that the initramfs extracted in step (B)2 and kernel source need to be at same directory hierarchy.
 
  (3). **Configure Linux kernel** for one of the many supported ARC platforms / target systems.
-  *  nSIM OSCI Linux Virtual Platform (simulation based) for ARC 770D as well as HS38
-  *  ARC Software Development Platforms (SDP): AXS101 (ARC770D based), AXS103 (HS38x based)
-
   For each supported platform, ARC Linux contains a "defconfig" which configures the kernel appropriately: preselects the right ISA, Processor, Device Tree, relevant device drivers etc.<br>
        nSIM (HS38)       : `$ make ARCH=arc nsim_hs_defconfig`<br>
        nSIM (ARC770)     : `$ make ARCH=arc nsim_700_defconfig`<br>
@@ -75,8 +74,8 @@ Note that the initramfs extracted in step (B)2 and kernel source need to be at s
        OSCI VP for HS38  : `$ make ARCH=arc nsimosci_hs_defconfig`<br>
        OSCI VP for HS38x2: `$ make ARCH=arc nsimosci_hs_smp_defconfig`<br>
        OSCI VP for ARC770: `$ make ARCH=arc nsimosci_defconfig`<br>
-       ZeBu for HS38     : `$ make ARCH=arc zebu_hs_defconfig`<br>
-       ZeBu for HS38x2   : `$ make ARCH=arc zebu_hs_smp_defconfig`<br>
+       HAPS/ZeBu for HS38: `$ make ARCH=arc haps_hs_defconfig`<br>
+       HAPS/ZeBu for HS38x2: `$ make ARCH=arc haps_hs_smp_defconfig`<br>
 
 (4). **Build** the kernel image for standalone nSIM (nsim_hs_defconfig)
 
