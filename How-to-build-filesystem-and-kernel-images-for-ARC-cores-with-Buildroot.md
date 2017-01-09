@@ -52,23 +52,17 @@ To configure Buildroot for generating images of filesystems and Linux kernel for
 `snps_hs38_smp_vdk_defconfig` (build for snps_hs38_smp_vdk), 
 `snps_hs38_vdk_defconfig` (build for snps_hs38_vdk)
 .
+To build iamge for AXS103 board, configure it simply as
 ```bash
 $ make snps_axs103_defconfig
 ```
+However to build image for standalone nSIM, we need to update the kernel configuration (as that is what differs for various targets)
 
-### Extra configuration
-
-Starting from a default configuration buildroot can be configured to choose packages (say openssh), specific version of gcc, binutils and Linux kernel etc. For extra configuration use:
 ```bash
-$ make menuconfig
+$ gvim configs/snps_axs103_defconfig
+change BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs_defconfig"
+$ make snps_axs103_defconfig
 ```
-e.g. To build an image for standalone nSIM (and not axs103 board which was configured above), navigate the menu GUI which comes up and enter the name of applicable kernel defconfig
-```
-Kernel  --->
-  Kernel configuration ---> (Using an in-tree defconfig file)
-    (nsim_hs) Defconfig name
-```
-Above selects **nsim_hs_defconfig** for kernel build.
 
 # Building everything
 
