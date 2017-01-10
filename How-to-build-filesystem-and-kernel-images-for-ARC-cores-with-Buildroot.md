@@ -52,11 +52,11 @@ To configure Buildroot for generating images of filesystems and Linux kernel for
 `snps_hs38_smp_vdk_defconfig` (build for snps_hs38_smp_vdk), 
 `snps_hs38_vdk_defconfig` (build for snps_hs38_vdk)
 .
-To build iamge for AXS103 board, configure it simply as
+To build an image for the AXS103 board, configure it simply as
 ```bash
 $ make snps_axs103_defconfig
 ```
-However to build image for standalone nSIM, we need to update the kernel configuration (as that is what differs for various targets)
+However to build an image for standalone nSIM, we need to update the kernel configuration (as that is what differs for various targets)
 
 ```bash
 $ gvim configs/snps_axs103_defconfig
@@ -69,7 +69,7 @@ $ make snps_axs103_defconfig
 ```bash
 $ make
 ```
-After build process is finished (which could take 30+ minutes) results could be found in ```output/images/```.
+After build process is finished (which could take 30+ minutes) results can be found in ```output/images/```.
 Among others a linux kernel binary ```vmlinux``` is generated.
 
 Note that as part of build, buildroot downloads source tarballs and this may take significantly long especially if your internet connection is slow. To address this offline build can be done. First user downloads all sources with `make source` command and then building itself ```make``` could be done without connection to internet at all.
