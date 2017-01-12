@@ -74,8 +74,10 @@ Note that the initramfs extracted in step (B)2 and kernel source need to be at s
        OSCI VP for HS38  : `$ make ARCH=arc nsimosci_hs_defconfig`<br>
        OSCI VP for HS38x2: `$ make ARCH=arc nsimosci_hs_smp_defconfig`<br>
        OSCI VP for ARC770: `$ make ARCH=arc nsimosci_defconfig`<br>
-       HAPS/ZeBu for HS38: `$ make ARCH=arc haps_hs_defconfig`<br>
-       HAPS/ZeBu for HS38x2: `$ make ARCH=arc haps_hs_smp_defconfig`<br>
+       HAPS/ZeBu for HS38: `$ make ARCH=arc zebu_hs_defconfig`<br>
+       HAPS/ZeBu for HS38x2: `$ make ARCH=arc zebu_hs_smp_defconfig`<br>
+
+Note that starting 4.10 kernel onwards, the HAPS/Zebu defconfigs have been renamed to haps_hs_* instead of zebu_hs_*
 
 (4). **Build** the kernel image for standalone nSIM (nsim_hs_defconfig)
 
