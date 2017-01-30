@@ -64,6 +64,20 @@ change BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs_defconfig"
 $ make snps_axs103_defconfig
 ```
 
+# Changing configuration for big-endian target
+
+By default toolchain, Linux kernel and user-space apps are built for little-endian target.
+But it is very simple to change configuration and build for big-endian machine.
+
+Note this operation consists of 2 steps:
+ 1. Instruct Buildroot to build toolachain and user-space apps for big-endian.<br/>
+```$ make menuconfig```<br/>
+Target options -> Target architecture (ARC (big-enadian))
+
+ 2. Change Linux kernel configuration from default little-endian to big-endian.<br/>
+```$ make linux-menuconfig```<br/>
+ARC Architecture Configuration -> ARC CPU Configuration -> Enable Big Endian Mode
+
 # Building everything
 
 ```bash
