@@ -70,7 +70,7 @@ By default toolchain, Linux kernel and user-space apps are built for little-endi
 But it is very simple to change configuration and build for big-endian machine.
 
 Note this operation consists of 2 steps:
- 1. Instruct Buildroot to build toolachain and user-space apps for big-endian.<br/>
+ 1. Instruct Buildroot to build toolchain and user-space apps for big-endian.<br/>
 ```$ make menuconfig```<br/>
 Target options -> Target architecture (ARC (big-enadian))
 
