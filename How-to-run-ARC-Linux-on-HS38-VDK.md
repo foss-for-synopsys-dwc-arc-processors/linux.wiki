@@ -3,7 +3,7 @@
 1. Make sure 32-bit libSDL is installed. On RedHat/CentOS/Fedora run: ```sudo {yum|dnf} install SDL.i686 -y```
 2. Install latest VDK (as of writing latest is K-2015.06)
 3. Setup environment. For that go to VDK's root folder and ```source setup.sh```
-4. Run VDK: ```vpm```, note it is possible to execute "vpm" command from any location because sourced script adds "VDK/bin" folder in PATH variable.
+4. Run VDK: ```vpexplorer -vpm```, note it is possible to execute this command from any location because sourced script adds corresponding folder in PATH variable.
 
 # Run VDK with modified kernel and/or root filesystem
 
