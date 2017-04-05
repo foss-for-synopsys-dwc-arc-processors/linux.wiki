@@ -454,3 +454,15 @@ Note that for loading image from TFTP server it's required:
 When all preparations are done it's good to save modifications of U-Boot environment with ```saveenv``` command.
 
 And with ```boot``` command or with restart of U-Boot (whether with reset button if U-Boot is pre-programmed in SPI flash or with reload of U-Boot elf with MDB) you'll be able to load and start Linux kernel.
+
+# Video output via HDMI
+
+It is possible to attach a modern TV or computer monitor to ARC SDP board via HDMI cable.
+Even though on ARC SDP board there's only HDMI connector it's possible to use DVI monitor as well through DVI-HDVI converter.
+
+By default in Linux kernels starting from 4.10 device driver for ARC PGU is built as a kernel module and so is not loaded automatically on start. Moreover if initramfs is built outside of Buildroot there's a chance to not have corresponding modules there which makes it impossible to get video output working. But Buildroot takes care of copying kernel modules onto roofs so on target user may just say:
+```
+# modprobe arcpgu.ko
+# modprobe adv7511.ko
+```
+At this point debug console will appear on the screen.
