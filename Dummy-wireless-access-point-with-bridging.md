@@ -16,6 +16,12 @@ Given we're going to work with networking adapters we need to have device driver
 
 Note to have an ability to select ```CONFIG_ATH9K_HTC``` first one has to select ```CONFIG_MAC80211``` and ```CONFIG_CFG80211```.
 
+As a summary, select (right order if important otherwise some components might not be available for selection as they might have dependences):
+ * CONFIG_BRIDGE
+ * CONFIG_CFG80211
+ * CONFIG_MAC80211
+ * CONFIG_ATH9K_HTC
+
 ## User-space requirements
 Now when Linux kernel is properly configured it's time to get everything needed in user-space to run desired setup.
 
@@ -28,7 +34,8 @@ Following packages are required on target:
 
 To get all items above built in Buildroot just enable following options:
  * BR2_PACKAGE_BRIDGE_UTILS
- * IW
+ * BR2_PACKAGE_HOSTAPD
+ * BR2_PACKAGE_IW
  * Firmware for Atheros USB dongles: BR2_PACKAGE_LINUX_FIRMWARE_ATHEROS_9271
 
 If packages above are built the final preparatory step we'll need is setting hostapd on the target.
