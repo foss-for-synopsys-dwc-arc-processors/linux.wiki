@@ -392,7 +392,7 @@ Once U-Boot is loaded on the AXS103 board it could be used for loading Linux ker
 
 On execution of U-Boot you'll see this in serial console:
 ```
-U-Boot 2016.03 (Apr 12 2016 - 16:59:04 +0300)
+U-Boot 2017.01 (Apr 05 2017 - 15:52:58 +0300)
 
 I2C:   ready
 DRAM:  512 MiB
@@ -402,7 +402,7 @@ In:    serial0@e0022000
 Out:   serial0@e0022000
 Err:   serial0@e0022000
 Net:   
-Warning: ethernet@e0018000 (eth0) using random MAC address - de:b2:a1:6e:99:4c
+Warning: ethernet@e0018000 (eth0) using random MAC address - ba:24:55:7e:f8:4f
 eth0: ethernet@e0018000
 Hit any key to stop autoboot:  0
 AXS#
@@ -427,6 +427,7 @@ coninfo - print console devices and information
 cp      - memory copy
 crc32   - checksum calculation
 dhcp    - boot image via network using DHCP/TFTP protocol
+dm      - Driver model low level access
 echo    - echo args to console
 editenv - edit environment variable
 eeprom  - EEPROM sub-system
@@ -438,7 +439,6 @@ fatsize - determine a file's size
 fdt     - flattened device tree utility commands
 go      - start application at address 'addr'
 help    - print command description/usage
-i2c     - I2C sub-system
 iminfo  - print header information for application image
 imxtract- extract a part of a multi-image
 itest   - return true/false on integer compare
@@ -458,7 +458,6 @@ nfs     - boot image via network using NFS protocol
 nm      - memory modify (constant address)
 ping    - send ICMP ECHO_REQUEST to network host
 printenv- print environment variables
-rarpboot- boot image via network using RARP/TFTP protocol
 reset   - Perform RESET of the CPU
 run     - run commands in an environment variable
 saveenv - save environment variables to persistent storage
@@ -466,6 +465,8 @@ setenv  - set environment variables
 sleep   - delay execution for some time
 source  - run script from memory
 tftpboot- boot image via network using TFTP protocol
+usb     - USB sub-system
+usbboot - boot from USB device
 version - print monitor, compiler and linker version
 ```
 
