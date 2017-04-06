@@ -16,9 +16,15 @@ $ wget http://buildroot.uclibc.org/downloads/buildroot-2017.02.tar.gz
 $ tar -xvf buildroot-2017.02.tar.gz
 $ cd buildroot-2017.02
 ```
-Download patches for this version of Buildroot that are not yet accepted upstream.
-$ curl [patches/0001-toolchain-Disable-PIE-for-ARC.patch](patches/0001-toolchain-Disable-PIE-for-ARC.patch)
+Download the following patches for this version of Buildroot that are not yet accepted upstream.
+ * [0001-toolchain-Disable-PIE-for-ARC.patch](patches/0001-toolchain-Disable-PIE-for-ARC.patch)
+ * [0002-axs103-v1.1-Prepare-for-release.patch](patches/0002-axs103-v1.1-Prepare-for-release.patch)
 
+Apply those patches on top of extracted source tree of Buildroot:
+```bash
+$ patch -p1 < 0001-toolchain-Disable-PIE-for-ARC.patch
+$ patch -p1 < 0002-axs103-v1.1-Prepare-for-release.patch
+```
 Now configure Buildroot to use default configuration for AXS103 and execute building procedure:
 ```bash
 $ make snps_axs103_defconfig
