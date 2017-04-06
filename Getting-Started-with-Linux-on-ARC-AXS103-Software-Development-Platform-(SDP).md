@@ -78,91 +78,87 @@ As an alternative to MDB for downloading elf to AXS103 it's possible to use Open
 
 At this point the following log messages should appear in the console:
 ```
-Linux version 4.4.0 (ltrimas@ltrimas-z400) (gcc version 4.8.5 (Buildroot 2016.02-dirty) ) #10 SMP PREEMPT Fri Apr 8 18:37:36 MSK 2016
+Linux version 4.10.8 (abrodkin@ru20arcgnu1) (gcc version 6.2.1 20160824 (Buildroot 2017.02-00002-g1ad32dd67-dirty) ) #2 SMP PREEMPT Wed Apr 5 21:24:07 MSK 2017
 Memory @ 80000000 [512M] 
-Machine model: snps,axs103
-earlycon: Early serial console at MMIO32 0xe0022000 (options '115200n8')
-bootconsole [uart0] enabled
-Freq is 75MHz
-AXS: AXC003 CPU Card FPGA Date: 21-3-2016
-AXS: MainBoard v3 FPGA Date: 25-6-2015
+OF: fdt:Machine model: snps,axs103-smp
+earlycon: uart8250 at MMIO32 0xe0022000 (options '115200n8')
+bootconsole [uart8250] enabled
+Freq is 100MHz
+AXS: AXC003 CPU Card FPGA Date: 7-3-2017
+AXS: MainBoard v3 FPGA Date: 7-3-2017
+archs-intc      : 2 priority levels (default 1)
 
-IDENTITY	: ARCVER [0x52] ARCNUM [0x0] CHIPID [ 0x0]
-processor [0]	: ARC HS38 R2.1 (ARCv2 ISA) 
-CPU speed	: 75.00 Mhz
-Timers		: Timer0 Timer1 
-ISA Extn	: atomic ll64 unalign (not used)
-		: mpy[opt 9] div_rem norm barrel-shift swap minmax swape
-BPU		: full match, cache:512, Predict Table:8192
-MMU [v4]	: 8k PAGE, 2M Super Page(not used) , JTLB 512 (128x4), uDTLB 8, uITLB 4 
-I-Cache		: 64K, 4way/set, 64B Line, VIPT aliasing
-D-Cache		: 64K, 2way/set, 64B Line, PIPT
-SLC		: 512K, 64B Line
-IOC		:
-Vector Table	: 0x80000000
-Uncached Base	: 0xc0000000
-FPU		: SP DP 
-DEBUG		: ActionPoint smaRT RTT 
-OS ABI [v3]	: no-legacy-syscalls
-Extn [SMP]	: ARConnect (v2): 2 cores with IPI IDU DEBUG GRTC
+IDENTITY        : ARCVER [0x53] ARCNUM [0x0] CHIPID [ 0x0]
+processor [0]   : ARC HS38 R3.0 (ARCv2 ISA) 
+Timers          : Timer0 Timer1 GFRC [SMP 64-bit] 
+ISA Extn        : atomic ll64 unalign (not used)
+                : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
+BPU             : full match, cache:512, Predict Table:8192
+MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 512 (128x4), uDTLB 8, uITLB 4, PAE40 (not used) 
+I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
+D-Cache         : 64K, 2way/set, 64B Line, PIPT
+SLC             : 512K, 64B Line
+Peripherals     : 0xe0000000, IO-Coherency 
+Vector Table    : 0x80000000
+FPU             : SP DP 
+DEBUG           : ActionPoint smaRT RTT 
+OS ABI [v4]     : 64-bit data any register aligned
+Extn [SMP]      : ARConnect (v2): 2 cores with IPI IDU DEBUG GFRC
 CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
-On node 0 totalpages: 65536
-free_area_init_node: node 0, pgdat 80d1fb40, node_mem_map 9fdc0000
-  Normal zone: 288 pages used for memmap
-  Normal zone: 0 pages reserved
-  Normal zone: 65536 pages, LIFO batch:15
-PERCPU: Embedded 6 pages/cpu @9fd62000 s13184 r8192 d27776 u49152
-pcpu-alloc: s13184 r8192 d27776 u49152 alloc=6*8192
-pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+Reserved memory: created DMA memory pool at 0xbe000000, size 32 MiB
+OF: reserved mem: initialized node frame_buffer@be000000, compatible id shared-dma-pool
+percpu: Embedded 6 pages/cpu @9fd64000 s16384 r8192 d24576 u49152
 Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 65248
-Kernel command line: earlycon=uart8250,mmio32,0xe0022000,115200n8 console=tty0 console=ttyS3,115200n8 debug print-fatal-signals=1 consoleblank=0 video=1280x720@60
+Kernel command line: earlycon=uart8250,mmio32,0xe0022000,115200n8 console=tty0 console=ttyS3,115200n8 print-fatal-signals=1 consoleblank=0 video=1280x720@60
 PID hash table entries: 2048 (order: 0, 8192 bytes)
 Dentry cache hash table entries: 65536 (order: 5, 262144 bytes)
 Inode-cache hash table entries: 32768 (order: 4, 131072 bytes)
-Memory: 506784K/524288K available (4705K kernel code, 155K rwdata, 968K rodata, 7640K init, 272K bss, 17504K reserved, 0K cma-reserved)
+Memory: 504528K/524288K available (4558K kernel code, 150K rwdata, 888K rodata, 10112K init, 273K bss, 19760K reserved, 0K cma-reserved)
 Preemptible hierarchical RCU implementation.
-	Build-time adjustment of leaf fanout to 32.
+        Build-time adjustment of leaf fanout to 32.
 NR_IRQS:128
 MCIP: IDU referenced from Devicetree 2 irqs
-clocksource: ARConnect GRTC: mask: 0xffffffffffffffff max_cycles: 0x114c1bade8, max_idle_ns: 440795203839 ns
+clocksource: ARConnect GFRC: mask: 0xffffffffffffffff max_cycles: 0x171024e7e0, max_idle_ns: 440795205315 ns
 Console: colour dummy device 80x25
 console [tty0] enabled
-Calibrating delay loop... 73.72 BogoMIPS (lpj=368640)
+Calibrating delay loop... 99.22 BogoMIPS (lpj=496128)
 pid_max: default: 32768 minimum: 301
 Mount-cache hash table entries: 2048 (order: 0, 8192 bytes)
 Mountpoint-cache hash table entries: 2048 (order: 0, 8192 bytes)
-Idle Task [1] 9f046400
+smp: Bringing up secondary CPUs ...
+Idle Task [1] 9f053880
 Trying to bring up CPU1 ...
+archs-intc      : 2 priority levels (default 1)
 
-IDENTITY	: ARCVER [0x52] ARCNUM [0x1] CHIPID [ 0x0]
-processor [1]	: ARC HS38 R2.1 (ARCv2 ISA) 
-CPU speed	: 75.00 Mhz
-Timers		: Timer0 Timer1 
-ISA Extn	: atomic ll64 unalign (not used)
-		: mpy[opt 9] div_rem norm barrel-shift swap minmax swape
-BPU		: full match, cache:512, Predict Table:8192
-MMU [v4]	: 8k PAGE, 2M Super Page(not used) , JTLB 512 (128x4), uDTLB 8, uITLB 4 
-I-Cache		: 64K, 4way/set, 64B Line, VIPT aliasing
-D-Cache		: 64K, 2way/set, 64B Line, PIPT
-SLC		: 512K, 64B Line
-IOC		:
-Vector Table	: 0x80000000
-Uncached Base	: 0xc0000000
-FPU		: SP DP 
-DEBUG		: ActionPoint smaRT RTT 
-OS ABI [v3]	: no-legacy-syscalls
-Extn [SMP]	: ARConnect (v2): 2 cores with IPI IDU DEBUG GRTC
+IDENTITY        : ARCVER [0x53] ARCNUM [0x1] CHIPID [ 0x0]
+processor [1]   : ARC HS38 R3.0 (ARCv2 ISA) 
+Timers          : Timer0 Timer1 
+ISA Extn        : atomic ll64 unalign (not used)
+                : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
+BPU             : full match, cache:512, Predict Table:8192
+MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 512 (128x4), uDTLB 8, uITLB 4, PAE40 (not used) 
+I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
+D-Cache         : 64K, 2way/set, 64B Line, PIPT
+SLC             : 512K, 64B Line
+Peripherals     : 0xe0000000, IO-Coherency 
+Vector Table    : 0x80000000
+FPU             : SP DP 
+DEBUG           : ActionPoint smaRT RTT 
+OS ABI [v4]     : 64-bit data any register aligned
+Extn [SMP]      : ARConnect (v2): 2 cores with IPI IDU DEBUG GFRC
 CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
 ## CPU1 LIVE ##: Executing Code...
-Idle Task [2] 9f046000
+Idle Task [2] 9f0533c0
 Trying to bring up CPU2 ...
 Timeout: CPU2 FAILED to comeup !!!
-Idle Task [3] 9f05fc00
+Idle Task [3] 9f052f00
 Trying to bring up CPU3 ...
+random: fast init done
 Timeout: CPU3 FAILED to comeup !!!
-Brought up 2 CPUs
+smp: Brought up 1 node, 2 CPUs
 devtmpfs: initialized
 clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+futex hash table entries: 1024 (order: 3, 65536 bytes)
 NET: Registered protocol family 16
 irq: no irq domain found for /cpu_card/dw-apb-gpio@0x2000/gpio-controller@0 !
 SCSI subsystem initialized
@@ -173,7 +169,7 @@ i2c_designware e001e000.i2c: Unknown Synopsys component type: 0x00000030
 pps_core: LinuxPPS API ver. 1 registered
 pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
 PTP clock support registered
-clocksource: Switched to clocksource ARConnect GRTC
+clocksource: Switched to clocksource ARConnect GFRC
 NET: Registered protocol family 2
 TCP established hash table entries: 4096 (order: 1, 16384 bytes)
 TCP bind hash table entries: 4096 (order: 2, 32768 bytes)
@@ -185,43 +181,40 @@ RPC: Registered named UNIX socket transport module.
 RPC: Registered udp transport module.
 RPC: Registered tcp transport module.
 RPC: Registered tcp NFSv4.1 backchannel transport module.
-ARC perf	: 8 counters (48 bits), 113 conditions, [overflow IRQ support]
-futex hash table entries: 1024 (order: 3, 65536 bytes)
+ARC perf        : 8 counters (48 bits), 121 conditions, [overflow IRQ support]
+workingset: timestamp_bits=30 max_order=16 bucket_order=0
 ntfs: driver 2.1.32 [Flags: R/O].
-jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
-Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
+Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
 io scheduler noop registered
 io scheduler deadline registered
 io scheduler cfq registered (default)
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
-f0005000.dw-apb-uart: ttyS0 at MMIO 0xf0005000 (irq = 45, base_baud = 2083312) is a 16550A
-e0020000.uart: ttyS1 at MMIO 0xe0020000 (irq = 36, base_baud = 2083333) is a 16550A
-e0021000.uart: ttyS2 at MMIO 0xe0021000 (irq = 37, base_baud = 2083333) is a 16550A
-console [ttyS3] disabled
-e0022000.uart: ttyS3 at MMIO 0xe0022000 (irq = 38, base_baud = 2083333) is a 16550A
+f0005000.dw-apb-uart: ttyS0 at MMIO 0xf0005000 (irq = 6, base_baud = 2083312) is a 16550A
+e0020000.uart: ttyS1 at MMIO 0xe0020000 (irq = 17, base_baud = 2083333) is a 16550A
+e0021000.uart: ttyS2 at MMIO 0xe0021000 (irq = 18, base_baud = 2083333) is a 16550A
+e0022000.uart: ttyS3 at MMIO 0xe0022000 (irq = 22, base_baud = 2083333) is a 16550A
 console [ttyS3] enabled
 console [ttyS3] enabled
-bootconsole [uart0] disabled
-bootconsole [uart0] disabled
-[drm] Initialized drm 1.1.0 20060810
-arcpgu e0017000.pgu: arc_pgu ID: 0xabbabaab
-Console: switching to colour frame buffer device 160x45
-arcpgu e0017000.pgu: fb0:  frame buffer device
+bootconsole [uart8250] disabled
+bootconsole [uart8250] disabled
+loop: module loaded
+libphy: Fixed MDIO Bus: probed
 stmmaceth e0018000.ethernet: no reset control found
 stmmac - user ID: 0x10, Synopsys ID: 0x37
- Ring mode enabled
- DMA HW capability register supported
- Normal descriptors
- RX Checksum Offload Engine supported (type 2)
- TX Checksum insertion supported
- Enable RX Mitigation via HW Watchdog Timer
+stmmaceth e0018000.ethernet: Ring mode enabled
+stmmaceth e0018000.ethernet: DMA HW capability register supported
+stmmaceth e0018000.ethernet: Normal descriptors
+stmmaceth e0018000.ethernet: RX Checksum Offload Engine supported
+stmmaceth e0018000.ethernet: COE Type 2
+stmmaceth e0018000.ethernet: TX Checksum insertion supported
+stmmaceth e0018000.ethernet: Enable RX Mitigation via HW Watchdog Timer
 libphy: stmmac: probed
-eth0: PHY ID 20005c7a at 1 IRQ POLL (stmmac-0:01) active
+stmmaceth e0018000.ethernet (unnamed net_device) (uninitialized): PHY ID 20005c7a at 1 IRQ POLL (stmmac-0:01) active
 ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
 ehci-platform: EHCI generic platform driver
 ehci-platform e0040000.ehci: EHCI Host Controller
 ehci-platform e0040000.ehci: new USB bus registered, assigned bus number 1
-ehci-platform e0040000.ehci: irq 34, io mem 0xe0040000
+ehci-platform e0040000.ehci: irq 8, io mem 0xe0040000
 ehci-platform e0040000.ehci: USB 2.0 started, EHCI 1.00
 hub 1-0:1.0: USB hub found
 hub 1-0:1.0: 1 port detected
@@ -229,7 +222,7 @@ ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
 ohci-platform: OHCI generic platform driver
 ohci-platform e0060000.ohci: Generic Platform OHCI controller
 ohci-platform e0060000.ohci: new USB bus registered, assigned bus number 2
-ohci-platform e0060000.ohci: irq 34, io mem 0xe0060000
+ohci-platform e0060000.ohci: irq 8, io mem 0xe0060000
 hub 2-0:1.0: USB hub found
 hub 2-0:1.0: 1 port detected
 usbcore: registered new interface driver usb-storage
@@ -241,10 +234,9 @@ sdhci: Copyright(c) Pierre Ossman
 Synopsys Designware Multimedia Card Interface Driver
 dw_mmc e0015000.mmc: IDMAC supports 32-bit address mode.
 dw_mmc e0015000.mmc: Using internal DMA controller.
-dw_mmc e0015000.mmc: Version ID is 270a
-dw_mmc e0015000.mmc: DW MMC controller at irq 35,32 bit host data width,16 deep fifo
-dw_mmc e0015000.mmc: No vmmc regulator found
-dw_mmc e0015000.mmc: No vqmmc regulator found
+dw_mmc e0015000.mmc: Version ID is 290a
+dw_mmc e0015000.mmc: DW MMC controller at irq 7,32 bit host data width,16 deep fifo
+mmc_host mmc0: Bus speed (slot 0) = 50000000Hz (slot req 400000Hz, actual 396825HZ div = 63)
 dw_mmc e0015000.mmc: 1 slots initialized
 sdhci-pltfm: SDHCI platform and OF driver helper
 usbcore: registered new interface driver usbhid
@@ -252,26 +244,29 @@ usbhid: USB HID core driver
 NET: Registered protocol family 17
 NET: Registered protocol family 15
 ttyS3 - failed to request DMA
-Freeing unused kernel memory: 7640K (80002000 - 80778000)
+Freeing unused kernel memory: 10112K
+This architecture does not have kernel memory protection.
+usb 1-1: new high-speed USB device number 2 using ehci-platform
 Starting logging: OK
-Initializing random number generator... random: dd urandom read with 31 bits of entropy available
-done.
-Starting network...
-eth0: device MAC address fa:3d:7c:78:02:44
-udhcpc (v1.24.1) started
-Sending discover...
-stmmaceth e0018000.ethernet eth0: Link is Up - 100Mbps/Full - flow control rx/tx
-Sending discover...
-Sending discover...
-Sending select for 10.42.0.161...
-Lease of 10.42.0.161 obtained, lease time 3600
+Initializing random number generator... done.
+Starting network: stmmaceth e0018000.ethernet eth0: device MAC address ba:24:55:7e:f8:4f
+stmmaceth e0018000.ethernet eth0: fail to init PTP.
+udhcpc: started, v1.26.2
+udhcpc: sending discover
+stmmaceth e0018000.ethernet eth0: Link is Up - 100Mbps/Full - flow control off
+udhcpc: sending discover
+udhcpc: sending select for 10.42.0.225
+udhcpc: lease of 10.42.0.225 obtained, lease time 3600
 deleting routers
 adding dns 10.42.0.1
-Starting dropbear sshd: OK
+OK
+ssh-keygen: generating new host keys: RSA DSA 
+ECDSA ED25519 
+Starting sshd: OK
+random: crng init done
 
 Welcome to the ARC Software Development Platform
 axs103 login: root
-# 
 ```
 
 Enter login `root` and press Enter.
