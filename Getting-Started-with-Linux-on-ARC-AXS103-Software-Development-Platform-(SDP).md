@@ -496,3 +496,13 @@ By default in Linux kernels starting from 4.10 device driver for ARC PGU is buil
 # modprobe adv7511.ko
 ```
 At this point debug console will appear on the screen.
+
+# Play video with mplayer on HDMI monitor
+
+Copy Big Buck Bunny video on USB flash-drive or on SD card from here http://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4
+
+Insert you storage media into ARC SDP, mount your storage and start playback with:
+```
+mplayer -vo fbdev2 BigBuckBunny_320x180.mp4
+```
+Note playback will be really-really slow on axs103 due to absent hardware acceleration of mp4 decoding and CPU frequency of only 100 MHz.
