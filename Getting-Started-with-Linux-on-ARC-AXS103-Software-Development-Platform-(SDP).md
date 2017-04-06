@@ -294,31 +294,43 @@ Now you may run whatever programs were built from your Buildroot selections.  Fo
 
 ```bash 
 # ls /dev
-bus                 tty10               tty33               tty56
-console             tty11               tty34               tty57
-cpu_dma_latency     tty12               tty35               tty58
-full                tty13               tty36               tty59
-i2c-0               tty14               tty37               tty6
-i2c-1               tty15               tty38               tty60
-input               tty16               tty39               tty61
-kmsg                tty17               tty4                tty62
-log                 tty18               tty40               tty63
-mem                 tty19               tty41               tty7
-memory_bandwidth    tty2                tty42               tty8
-mmcblk0             tty20               tty43               tty9
-mmcblk0p1           tty21               tty44               ttyS0
-mmcblk0p2           tty22               tty45               ttyS1
-network_latency     tty23               tty46               ttyS2
-network_throughput  tty24               tty47               ttyS3
-null                tty25               tty48               urandom
-psaux               tty26               tty49               vcs
-ptmx                tty27               tty5                vcs1
-pts                 tty28               tty50               vcsa
-random              tty29               tty51               vcsa1
-shm                 tty3                tty52               zero
-tty                 tty30               tty53
-tty0                tty31               tty54
-tty1                tty32               tty55
+bus                 tty1                tty43
+console             tty10               tty44
+cpu_dma_latency     tty11               tty45
+full                tty12               tty46
+gpiochip0           tty13               tty47
+gpiochip1           tty14               tty48
+gpiochip2           tty15               tty49
+gpiochip3           tty16               tty5
+gpiochip4           tty17               tty50
+gpiochip5           tty18               tty51
+gpiochip6           tty19               tty52
+i2c-0               tty2                tty53
+i2c-1               tty20               tty54
+input               tty21               tty55
+kmsg                tty22               tty56
+log                 tty23               tty57
+loop-control        tty24               tty58
+loop0               tty25               tty59
+loop1               tty26               tty6
+loop2               tty27               tty60
+loop3               tty28               tty61
+loop4               tty29               tty62
+loop5               tty3                tty63
+loop6               tty30               tty7
+loop7               tty31               tty8
+mem                 tty32               tty9
+memory_bandwidth    tty33               ttyS0
+network_latency     tty34               ttyS1
+network_throughput  tty35               ttyS2
+null                tty36               ttyS3
+psaux               tty37               urandom
+ptmx                tty38               vcs
+pts                 tty39               vcs1
+random              tty4                vcsa
+shm                 tty40               vcsa1
+tty                 tty41               zero
+tty0                tty42
 ```
 
 # Execution of Linux image on the target board with U-Boot
