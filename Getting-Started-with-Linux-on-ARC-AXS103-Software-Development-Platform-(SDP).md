@@ -348,9 +348,23 @@ Fortunately Buildroot may handle it easily. Just start Buildroot's configuration
 
 Anyway U-Boot for AXS103 board could be built from upstream sources starting from v2015.10 (as of the writing this is the most recent release of U-Boot) that way:
 ```bash
-wget ftp://ftp.denx.de/pub/u-boot/u-boot-2016.03.tar.bz2
-tar -xf u-boot-2016.03.tar.bz2
-cd u-boot-2016.03/
+wget ftp://ftp.denx.de/pub/u-boot/u-boot-2017.01.tar.bz2
+tar -xf u-boot-2017.01.tar.bz2
+cd u-boot-2017.01/
+```
+Download the following patches that are missing from the current U-Boot release:
+```
+curl http://git.denx.de/?p=u-boot.git;a=patch;h=0b0db98be7e22f5b862b62f63db7ff6ab02a3a7f > 0001-axs103-Clean-up-smp_kick_all_cpus.patch
+curl http://git.denx.de/?p=u-boot.git;a=patch;h=2a5062ca9ecc22b88af2babf812b05dd97ecde46 > 0002-axs103-Support-slave-core-kick-start-on-axs103-v1.1-.patch
+```
+Apply those patches on top of unpacked U-Boot source tree:
+```
+patch -p1 < 0001-axs103-Clean-up-smp_kick_all_cpus.patch
+patch -p1 < 0002-axs103-Support-slave-core-kick-start-on-axs103-v1.1-.patch
+```
+
+Configure U-Boot before building:
+```
 make axs103_defconfig
 ```
 
