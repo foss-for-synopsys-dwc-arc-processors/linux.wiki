@@ -12,10 +12,12 @@ This process involves using Buildroot.  Users not already familiar with Buildroo
 
 Download Buildroot from upstream Buildroot project repository:
 ```bash
-$ wget http://buildroot.uclibc.org/downloads/buildroot-2016.02.tar.gz
-$ tar -xvf buildroot-2016.02.tar.gz
-$ cd buildroot-2016.02
+$ wget http://buildroot.uclibc.org/downloads/buildroot-2017.02.tar.gz
+$ tar -xvf buildroot-2017.02.tar.gz
+$ cd buildroot-2017.02
 ```
+Download patches for this version of Buildroot that are not yet accepted upstream.
+$ curl [patches/0001-toolchain-Disable-PIE-for-ARC.patch](patches/0001-toolchain-Disable-PIE-for-ARC.patch)
 
 Now configure Buildroot to use default configuration for AXS103 and execute building procedure:
 ```bash
