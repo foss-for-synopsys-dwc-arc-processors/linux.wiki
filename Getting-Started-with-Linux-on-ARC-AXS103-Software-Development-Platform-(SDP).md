@@ -6,7 +6,7 @@ The AXS103 development system consists of an ARC SDP mainboard and a new AXC003 
 
 Please refer to AXC003_UserGuide.pdf document contained in your AXS103 Product Documentation for detailed information on proper settings of various DIP-switches and jumpers on the AXS103 board.
 
-# Creation of software image including Linux kernel and filesystem
+# Creation of software image including Linux kernel and filesystem with Buildroot
 
 This process involves using Buildroot.  Users not already familiar with Buildroot should first read this article which covers Buildroot usage in more details: [How to build filesystem and kernel images for ARC cores with Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
 
