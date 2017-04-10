@@ -31,8 +31,8 @@ $ make snps_axs103_defconfig
 $ make
 ```
 
-Building takes about 15 minutes on modern dual-core machine.
-Note that build will produce following files:
+Building takes some time but usually less than an hour on modern machines.
+Note that build will produce following files in `output/images/` folder:
 
 * rootfs.cpio, rootfs.tar - these 2 files contain minimalistic rootfs, for example "rootfs.cpio" could be re-used when manually building Linux kernel for ARC boards.
 * u-boot.bin - this is a binary image of U-Boot bootloader, it is meant to be programmed in AXS' SPI flash and then autostart on power-on.
