@@ -60,7 +60,7 @@ However to build an image for standalone nSIM, we need to update the kernel conf
 
 ```bash
 $ gvim configs/snps_axs103_defconfig
-change BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs_defconfig"
+change BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs"
 $ make snps_axs103_defconfig
 ```
 
