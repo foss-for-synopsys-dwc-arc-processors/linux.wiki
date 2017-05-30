@@ -56,7 +56,7 @@ Linux kernel being just an ordinary .elf (if built as vmlinux) could be debugged
 mdb -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -nooptions -OK -memxfersize=0x8000 vmlinux
 
 ### Digilent
-mdb -digilent -prop=dig_speed=10000000 vmlinux
+mdb -digilent vmlinux
 ```
 
 * Dual-core SMP (first 2 cores of multi-core HW)
@@ -67,7 +67,7 @@ mdb -pset=2 -psetname=core1 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jta
 mdb -multifiles=core0,core1 -OK
 
 ### Digilent
-mdb -pset=1 -psetname=core0 -digilent -prop=dig_speed=10000000 vmlinux
+mdb -pset=1 -psetname=core0 -digilent vmlinux
 mdb -pset=2 -psetname=core1 -digilent -prop=download=2 vmlinux
 mdb -multifiles=core0,core1 -OK
 ```
@@ -82,7 +82,7 @@ mdb -pset=4 -psetname=core3 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jta
 mdb -multifiles=core0,core1,core2,core3 -OK
 
 ### Digilent
-mdb -pset=1 -psetname=core0 -digilent -prop=dig_speed=10000000 vmlinux
+mdb -pset=1 -psetname=core0 -digilent vmlinux
 mdb -pset=2 -psetname=core1 -digilent -prop=download=2 vmlinux
 mdb -pset=3 -psetname=core2 -digilent -prop=download=2 vmlinux
 mdb -pset=4 -psetname=core3 -digilent -prop=download=2 vmlinux
