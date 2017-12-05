@@ -42,3 +42,31 @@ wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf
 udhcpc -i wlan0
 ```
 At this point you should be connected to the wireless network and have IP-address assigned.
+
+```
+udhcpc: started, v1.27.2
+udhcpc: sending discover
+udhcpc: sending select for 10.42.1.137
+udhcpc: lease of 10.42.1.137 obtained, lease time 3600
+deleting routers
+adding dns 10.42.1.1
+
+# ifconfig 
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
+
+wlan0     Link encap:Ethernet  HWaddr 00:23:A7:65:9B:94  
+          inet addr:10.42.1.137  Bcast:10.42.1.255  Mask:255.255.255.0
+          inet6 addr: fe80::223:a7ff:fe65:9b94/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:5 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:11 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:1028 (1.0 KiB)  TX bytes:1738 (1.6 KiB)
+```
