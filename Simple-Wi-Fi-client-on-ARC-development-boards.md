@@ -1,4 +1,4 @@
-#  Software configuration
+#  Software configuration on build host
 ## Linux kernel configuration
 For Wi-Fi to work it is essentially required to enable drivers for a Wi-Fi device available on the board or attached via USB. But before that it is required to enable 802.11:
  * `CONFIG_CFG80211` - Wireless configuration API
@@ -21,3 +21,23 @@ In Buildroot we need to select:
   * For AXS10x select `BR2_PACKAGE_LINUX_FIRMWARE_ATHEROS_9271`
   * For HSDK select `BR2_PACKAGE_LINUX_FIRMWARE_REDPINE_RS9113`
  * `BR2_PACKAGE_WPA_SUPPLICANT` - WPA supplicant for secure wireless networks. It will help to connect to secure Wi-Fi network.
+
+# Software configuration on target
+
+Buildroot automatically installs default configuration file for WPA supplicant (`hostapd.conf`) but it won't work as it is. Comment with `#` the following line in `/etc/hostapd.conf`
+```
+eap_server=0
+```
+so it will be:
+```
+# eap_server=0
+```
+
+Otherwise hostapd refuces to start saying 
+```
+Configuration file: /etc/hostapd.conf
+Line 759: unknown configuration item 'eap_server'
+1 errors found in configuration file '/etc/hostapd.conf'
+Failed to set up interface with /etc/hostapd.conf
+Failed to initialize interface
+```
