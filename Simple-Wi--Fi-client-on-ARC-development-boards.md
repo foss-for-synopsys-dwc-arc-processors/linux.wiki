@@ -24,20 +24,21 @@ In Buildroot we need to select:
 
 # Software configuration on target
 
-Buildroot automatically installs default configuration file for WPA supplicant (`hostapd.conf`) but it won't work as it is. Comment with `#` the following line in `/etc/hostapd.conf`
+Modify `/etc/wpa_supplicant.conf` file such that "ssid" value matches a name of your access-point and "psk" value matches your AP's pass-phrase like that:
 ```
-eap_server=0
-```
-so it will be:
-```
-# eap_server=0
+ctrl_interface=/var/run/wpa_supplicant
+ap_scan=1
+
+network={
+  ssid="MyAccessPointName"
+  psk="xxxx"
+}
 ```
 
-Otherwise hostapd refuces to start saying 
+Execute the following commands on AXS board:
 ```
-Configuration file: /etc/hostapd.conf
-Line 759: unknown configuration item 'eap_server'
-1 errors found in configuration file '/etc/hostapd.conf'
-Failed to set up interface with /etc/hostapd.conf
-Failed to initialize interface
+ifconfig wlan0 up
+wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant.conf
+udhcpc -i wlan0
 ```
+At this point you should be connected to the wireless network and have IP-address assigned.
