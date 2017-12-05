@@ -12,3 +12,12 @@ On HSDK board we have RedPine RS-9113 module connected via SDIO bus, select it w
  * `CONFIG_RSI_SDIO`
 
 Note it's perfectly possible to have USB Wi-Fi dongle attached to HSDK as well so then just follow instructions for AXS10x board.
+
+## User-space configuration
+Here we'll describe how to setup Buildroot but the same things could be done in any other build-system or even done manually.
+
+In Buildroot we need to select:
+ * Firmware for Wi-Fi chips
+  * For AXS10x select `BR2_PACKAGE_LINUX_FIRMWARE_ATHEROS_9271`
+  * For HSDK select `BR2_PACKAGE_LINUX_FIRMWARE_REDPINE_RS9113`
+ * `BR2_PACKAGE_WPA_SUPPLICANT` - WPA supplicant for secure wireless networks. It will help to connect to secure Wi-Fi network.
