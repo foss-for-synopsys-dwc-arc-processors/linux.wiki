@@ -1,8 +1,6 @@
 ### chocolate doom
 ```
-fbset > /etc/fb.modes
-export SDL_NOMOUSE=1
-chocolate-doom
+fbset > /etc/fb.modes && SDL_NOMOUSE=1 chocolate-doom
 ```
 
 ### kmscube
