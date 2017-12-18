@@ -20,5 +20,9 @@ mkdir /tmp/weston
 export XDG_RUNTIME_DIR=/tmp/weston
 MESA_LOADER_DRIVER_OVERRIDE=imx-drm
 weston --tty=1
+```
+
+In graphical terminal window execute:
+```
 glmark2-es2-wayland
 ```
