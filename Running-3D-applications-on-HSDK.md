@@ -13,3 +13,12 @@ MESA_LOADER_DRIVER_OVERRIDE=imx-drm kmscube --device /dev/dri/card1
 X&
 DISPLAY=:0 glxgears
 ```
+
+### Wayland on Weston
+```
+mkdir /tmp/weston
+export XDG_RUNTIME_DIR=/tmp/weston
+MESA_LOADER_DRIVER_OVERRIDE=imx-drm
+weston --tty=1
+glmark2-es2-wayland
+```
