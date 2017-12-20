@@ -26,3 +26,19 @@ In graphical terminal window execute:
 ```
 glmark2-es2-wayland
 ```
+
+### Xserver
+
+## Simple DRM device (no 3D acceleration)
+
+```
+cat /etc/Xorg/xorg.conf
+Section "Device"
+        Identifier      "Driver0"
+        Screen          0
+        Driver          "modesetting"
+        Option          "kmsdev" "/dev/dri/card1"
+EndSection
+```
+Note `kmsdev` must point to the bitstreamer device!
+For example on HSDK board `/dev/dri/card0` refers to Vivante GPU, so we have to specify `/dev/dri/card1` instaead.
