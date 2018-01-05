@@ -47,10 +47,11 @@ $ make list-defconfigs
 ```
  
 To configure Buildroot for generating images of filesystems and Linux kernel for ARC cores you may need one of the following minimal defconfigs:
- * `snps_axs101_defconfig` (build for AXS101 board), 
- * `snps_axs103_defconfig` (build for AXS103 board), 
- * `snps_archs38_zebu_defconfig` (build for ZeBU or HAPS boards)
- * `snps_hs38_smp_vdk_defconfig` (build for VDK with quad-core ARC HS38), 
+ * `snps_arc700_axs101_defconfig` (build for AXS101 board), 
+ * `snps_archs38_axs103_defconfig` (build for AXS103 board), 
+ * `snps_archs38_haps_defconfig` (build for ZeBU or HAPS boards),
+ * `snps_hs38_vdk_defconfig` (build for VDK with quad-core ARC HS38), 
+ * `snps_hsdk_defconfig` (build for HSDK board)
 
 For example to build an image for the AXS103 board, configure it as simple as:
 ```bash
