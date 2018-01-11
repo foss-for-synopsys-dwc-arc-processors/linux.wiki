@@ -1,4 +1,9 @@
-## U-Boot clock tree manipulations
+U-Boot bootloader already being powerful and flexible tool for loading executables from different medias and running them on the target platform was specifically extended for HSDK platform with additional functionality that allows users to better utilize configurabilty of the HSDK board. 
+
+## Clock tree manipulations
+
+The HSDK board internally uses a number of PLLs that clock the main components of the ARC core as well as all data buses and peripherals. The most obvious task is to display clock values currently set in the hardware. Also depending on use-case different combinations of clock values could be set to those PLLs right from U-boot. All this could be done with the following command.
+
 ### `hsdk_clock`
 
 Manage clocks on HSDK.
