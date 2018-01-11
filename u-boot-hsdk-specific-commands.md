@@ -1,5 +1,3 @@
-# u-boot HSDK-specific commands
-
 ## u-boot update
 `update_uboot` is script command to update u-boot on hsdk.
 
