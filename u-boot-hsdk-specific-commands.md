@@ -1,0 +1,105 @@
+# u-boot HSDK-specific commands
+
+## u-boot update
+`update_uboot` is script command to update u-boot on hsdk.
+
+**How-to use:**
+
+```
+run update_uboot
+```
+New u-boot image will be stored to SPI flash.
+Normal output of `update_uboot` script command is something like that:
+```
+hsdk# run update_uboot
+reading u-boot.head
+355204 bytes read in 25 ms (13.5 MiB/s)
+SF: Detected sst26wf016 with page size 256 Bytes, erase size 4 KiB, total 2 MiB
+SF: 393216 bytes @ 0x0 Erased: OK
+device 0 offset 0x0, size 0x60000
+SF: 393216 bytes @ 0x0 Written: OK
+u-boot update: OK
+```
+
+## u-boot clock tree manipulations
+`hsdk_clock` is command to manage clocks on hsdk.
+It has several subcommands:
+* `hsdk_clock set` - set clocks frequencies to values specified in environment variables
+or in command line arguments.
+
+**How-to use:**
+
+Set clock from `axi_freq`, `cpu_freq` and `tun_freq` environment variables:
+(All values are in MHz)
+```
+hsdk_clock set
+```
+Set clock from `axi_freq`, `cpu_freq` and `tun_freq` command line arguments:
+(All values are in MHz)
+```
+hsdk_clock set tun_freq 125 axi_freq 600 cpu_freq 400
+```
+
+* `hsdk_clock get` - save clock frequencies to `axi_freq`, `cpu_freq` and `tun_freq` environment variables
+
+**How-to use:**
+
+```
+hsdk_clock get
+```
+
+* `hsdk_clock print` - show CPU, AXI, DDR and TUNNEL current clock frequencies.
+
+**How-to use:**
+
+```
+hsdk_clock print
+```
+Normal output of `hsdk_clock print` command is something like that:
+```
+hsdk# hsdk_clock print
+HSDK: clock 'cpu-clk' rate 500 MHz
+HSDK: clock 'tun-clk' rate 50 MHz
+HSDK: clock 'axi-clk' rate 400 MHz
+HSDK: clock 'ddr-clk' rate 334 MHz
+```
+
+* `hsdk_clock print_all` - show all current used clock frequencies.
+
+**How-to use:**
+
+```
+hsdk_clock print_all
+```
+Normal output of `hsdk_clock print_all` command is something like that:
+```
+hsdk# hsdk_clock print_all
+HSDK: clock 'cpu-pll' rate 500 MHz
+HSDK: clock 'cpu-clk' rate 500 MHz
+
+HSDK: clock 'sys-pll' rate 400 MHz
+HSDK: clock 'apb-clk' rate 200 MHz
+HSDK: clock 'axi-clk' rate 400 MHz
+HSDK: clock 'eth-clk' rate 400 MHz
+HSDK: clock 'usb-clk' rate 400 MHz
+HSDK: clock 'sdio-clk' rate 400 MHz
+HSDK: clock 'gfx-core-clk' rate 400 MHz
+HSDK: clock 'gfx-dma-clk' rate 400 MHz
+HSDK: clock 'gfx-cfg-clk' rate 200 MHz
+HSDK: clock 'dmac-core-clk' rate 400 MHz
+HSDK: clock 'dmac-cfg-clk' rate 200 MHz
+HSDK: clock 'sdio-ref-clk' rate 100 MHz
+HSDK: clock 'spi-clk' rate 34 MHz
+HSDK: clock 'i2c-clk' rate 200 MHz
+HSDK: clock 'uart-clk' rate 34 MHz
+
+HSDK: clock 'ddr-clk' rate 334 MHz
+
+HSDK: clock 'tun-pll' rate 150 MHz
+HSDK: clock 'tun-clk' rate 50 MHz
+HSDK: clock 'rom-clk' rate 150 MHz
+HSDK: clock 'pwm-clk' rate 75 MHz
+```
+
+## Known hsdk u-boot limitations:
+1. Apps should invalidate all caches at the beginning of the execution.
