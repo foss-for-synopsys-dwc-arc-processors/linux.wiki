@@ -85,11 +85,11 @@ and launch linux only on chosen CPUs. If external linux device tree blob is prov
 to `bootm` it also patches status property of each CPU node according to value of `core_mask` environment variable.
 
 There is an example of launching linux on three cores. Linux image (uImage) and 
-linux device tree blob (hsdk.dtb) are readed from first FAT partition of SD card. `core_mask` is implicitly set to 0x7 by `hsdk_hs38x3` script command.
+linux device tree blob (hsdk.dtb) are readed from first FAT partition of SD card. `core_mask` is implicitly set to 0xF by `hsdk_hs38x4` script command.
 ```
 fatload mmc 0:1 0x82000000 uImage
 fatload mmc 0:1 0x81000000 hsdk.dtb
-run hsdk_hs38x3;
+run hsdk_hs38x4;
 bootm 0x82000000 - 0x81000000
 ```
 
