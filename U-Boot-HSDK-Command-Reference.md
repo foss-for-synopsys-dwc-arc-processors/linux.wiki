@@ -1,8 +1,12 @@
-U-Boot bootloader already being powerful and flexible tool for loading executables from different medias and running them on the target platform was specifically extended for HSDK platform with additional functionality that allows users to better utilize configurabilty of the HSDK board. 
+The U-Boot bootloader is a powerful and flexible tool for an loading executable from different sources and running it on the target platform. 
+
+The U-Boot implementation for the ARC HSDK was further extended with additional functionality that allows users to better manage the broad configurability of the ARC HSDK. 
+
+This command reference provides description and basic usage information for newly introduced function in U-Boot for ARC HSDK.  
 
 ## Clock tree manipulations
 
-The HSDK board internally uses a number of PLLs that clock the main components of the ARC core as well as all data buses and peripherals. The most obvious task is to display clock values currently set in the hardware. Also depending on use-case different combinations of clock values could be set to those PLLs right from U-boot. All this could be done with the following command.
+The HSDK board internally uses a number of PLLs that clock the main components of the ARC core as well as all data buses and peripherals. The following commands are introduced to set and display various clock values.
 
 ### `hsdk_clock`
 
@@ -33,7 +37,7 @@ Show CPU, AXI, DDR and TUNNEL current clock frequencies.
 ```
 hsdk_clock print
 ```
-Normal output of `hsdk_clock print` command is something like that:
+Sample output of `hsdk_clock print` command:
 ```
 hsdk# hsdk_clock print
 HSDK: clock 'cpu-clk' rate 500 MHz
@@ -43,12 +47,12 @@ HSDK: clock 'ddr-clk' rate 334 MHz
 ```
 
 #### `hsdk_clock print_all`
-Show all current used clock frequencies.
+Show all currently used clock frequencies.
 
 ```
 hsdk_clock print_all
 ```
-Normal output of `hsdk_clock print_all` command is something like that:
+Typical output of `hsdk_clock print_all` command:
 ```
 hsdk# hsdk_clock print_all
 HSDK: clock 'cpu-pll' rate 500 MHz
@@ -79,13 +83,11 @@ HSDK: clock 'pwm-clk' rate 75 MHz
 ```
 
 ## Booting linux from uImage
-HSDK U-Boot has special implementation of `bootm` command.
-HSDK `bootm` command takes into account value of `core_mask` environment variable
-and launch linux only on chosen CPUs. If external linux device tree blob is proveded
-to `bootm` it also patches status property of each CPU node according to value of `core_mask` environment variable.
+HSDK U-Boot contains a special implementation of the `bootm` command.
+HSDK `bootm` command launches linux only selected CPUs, based on the value of the `core_mask` environment variable. 
+When an external linux device tree blob is provided, `bootm` will also patches the status property of each CPU node according to the value of the `core_mask` environment variable.
 
-There is an example of launching linux on three cores. Linux image (uImage) and 
-linux device tree blob (hsdk.dtb) are readed from first FAT partition of SD card. `core_mask` is implicitly set to 0xF by `hsdk_hs38x4` script command.
+Below is an example launching linux on three cores. Linux image (uImage) and linux device tree blob (hsdk.dtb) are read from first FAT partition of SD card. `core_mask` is implicitly set to 0xF by the `hsdk_hs38x4` script command.
 ```
 fatload mmc 0:1 0x82000000 uImage
 fatload mmc 0:1 0x81000000 hsdk.dtb
@@ -94,12 +96,11 @@ bootm 0x82000000 - 0x81000000
 ```
 
 ## U-Boot image update in on-board SPI-flash
-It's possible to update U-Boot image that is automatically started by boot-ROM with newer image.
-It could be done by proveded in defaul U-Boot environment `update_uboot` script like that:
+It is possible to update the U-Boot image that is automatically started by boot-ROM with a newer image using the "update_uboot" command provided in the default U-Boot environment:
 ```
 run update_uboot
 ```
-Normal output of `update_uboot` script command is something like that:
+`update_uboot` command output:
 ```
 hsdk# run update_uboot
 reading u-boot.head
