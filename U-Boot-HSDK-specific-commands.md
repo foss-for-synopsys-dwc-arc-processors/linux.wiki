@@ -16,8 +16,7 @@ Set clock from `axi_freq`, `cpu_freq` and `tun_freq` environment variables (all 
 ```
 hsdk_clock set
 ```
-Set clock from `axi_freq`, `cpu_freq` and `tun_freq` command line arguments:
-(All values are in MHz)
+Set clock from `axi_freq`, `cpu_freq` and `tun_freq` command line arguments (All values are in MHz):
 ```
 hsdk_clock set tun_freq 125 axi_freq 600 cpu_freq 400
 ```
@@ -77,6 +76,21 @@ HSDK: clock 'tun-pll' rate 150 MHz
 HSDK: clock 'tun-clk' rate 50 MHz
 HSDK: clock 'rom-clk' rate 150 MHz
 HSDK: clock 'pwm-clk' rate 75 MHz
+```
+
+## Booting linux from uImage
+HSDK U-Boot has special implementation of `bootm` command.
+HSDK `bootm` command takes into account value of `core_mask` environment variable
+and launch linux only on chosen CPUs. If external linux device tree blob is proveded
+to `bootm` it also patches status property of each CPU node according to value of `core_mask` environment variable.
+
+There is an example of launching linux on three cores. Linux image (uImage) and 
+linux device tree blob (hsdk.dtb) are readed from first FAT partition of SD card. `core_mask` is implicitly set to 0x7 by `hsdk_hs38x3` script command.
+```
+fatload mmc 0:1 0x82000000 uImage
+fatload mmc 0:1 0x81000000 hsdk.dtb
+run hsdk_hs38x3;
+bootm 0x82000000 - 0x81000000
 ```
 
 ## U-Boot image update in on-board SPI-flash
