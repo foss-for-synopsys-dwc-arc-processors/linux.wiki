@@ -84,10 +84,10 @@ HSDK: clock 'pwm-clk' rate 75 MHz
 
 ## Booting linux from uImage
 HSDK U-Boot contains a special implementation of the `bootm` command.
-HSDK `bootm` command launches linux only selected CPUs, based on the value of the `core_mask` environment variable. 
-When an external linux device tree blob is provided, `bootm` will also patches the status property of each CPU node according to the value of the `core_mask` environment variable.
+HSDK `bootm` command launches Linux kernel only on selected CPUs, based on the value of the `core_mask` environment variable. 
+When an external Linux device tree blob (for example `hsdk.dtb`) is provided, `bootm` will also patch the status property of each CPU node according to the value of the `core_mask` environment variable.
 
-Below is an example launching linux on three cores. Linux image (uImage) and linux device tree blob (hsdk.dtb) are read from first FAT partition of SD card. `core_mask` is implicitly set to 0xF by the `hsdk_hs38x4` script command.
+Below is an example launching Linux on 3 out of 4 cores. Linux image (uImage) and Linux device tree blob (`hsdk.dtb`) are read from the first FAT partition of SD card. `core_mask` is implicitly set to 0xF by the `hsdk_hs38x4` script command.
 ```
 fatload mmc 0:1 0x82000000 uImage
 fatload mmc 0:1 0x81000000 hsdk.dtb
