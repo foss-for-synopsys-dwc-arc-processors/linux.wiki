@@ -96,7 +96,7 @@ bootm 0x82000000 - 0x81000000
 ```
 
 ## U-Boot image update in on-board SPI-flash
-It is possible to update the U-Boot image that is automatically started by boot-ROM with a newer image using the "update_uboot" command provided in the default U-Boot environment:
+It is possible to update the U-Boot image that is automatically started by boot-ROM with a newer image using the `update_uboot` command provided in the default U-Boot environment:
 ```
 run update_uboot
 ```
