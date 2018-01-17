@@ -87,11 +87,11 @@ HSDK U-Boot contains a special implementation of the `bootm` command.
 HSDK `bootm` command launches Linux kernel only on selected CPUs, based on the value of the `core_mask` environment variable. 
 When an external Linux device tree blob (for example `hsdk.dtb`) is provided, `bootm` will also patch the status property of each CPU node according to the value of the `core_mask` environment variable.
 
-Below is an example launching Linux on 3 out of 4 cores. Linux image (uImage) and Linux device tree blob (`hsdk.dtb`) are read from the first FAT partition of SD card. `core_mask` is implicitly set to 0xF by the `hsdk_hs38x4` script command.
+Below is an example launching Linux on 3 out of 4 cores. Linux image (uImage) and Linux device tree blob (`hsdk.dtb`) are read from the first FAT partition of SD card. `core_mask` is implicitly set to 0x7 by the `hsdk_hs38x4` script command.
 ```
 fatload mmc 0:1 0x82000000 uImage
 fatload mmc 0:1 0x81000000 hsdk.dtb
-run hsdk_hs38x4;
+run hsdk_hs38x3;
 bootm 0x82000000 - 0x81000000
 ```
 
