@@ -112,5 +112,21 @@ SF: 393216 bytes @ 0x0 Written: OK
 u-boot update: OK
 ```
 
+## U-Boot image recovery in on-board SPI-flash
+If U-boot image in on-board SPI-flash is damaged it is possible to recover it with next steps:
+
+* Deploy sdcard.img image to microSD-card:
+
+Please consult [ARC HSDK Buildroot release](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/tag/arc-2017.11-hsdk-rc1) page for instructions. 
+
+* Reset the HSDK board and load u-boot using MDB:
+```
+rff-reset --only-one && mdb -digilent -OK -cl -run u-boot
+```
+* Save u-boot image to on-board SPI-flash using the `update_uboot` command provided in the default U-Boot environment:
+```
+run update_uboot
+```
+
 ## Known hsdk u-boot limitations:
 1. Apps should invalidate all caches at the beginning of the execution.
