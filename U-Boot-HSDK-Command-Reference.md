@@ -119,6 +119,8 @@ If U-boot image in on-board SPI-flash is damaged it is possible to recover it wi
 
 Please consult [ARC HSDK Buildroot release](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/tag/arc-2017.11-hsdk-rc1) page for instructions. 
 
+* Set DIP-switch `BIM` in `1:on, 2:on` state while both `BMC` and `BCS` should be in `1: on, 2:on` state.
+
 * Reset the HSDK board and load u-boot using MDB:
 ```
 rff-reset --only-one && mdb -digilent -OK -cl -run u-boot
