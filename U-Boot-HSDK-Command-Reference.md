@@ -99,7 +99,7 @@ bootm 0x82000000 - 0x81000000
 
 HSDK U-Boot contains several configuration patterns which can be used to
 setup HSDK hardware in. Each configuration pattern contains information about instruction and data caches
-state (enabled/disabled), iccm and dccm mappings, non_volatile_limit value and CPU mask value.
+state (enabled/disabled), iccm and dccm mappings, non_volatile_limit value and CPU mask (`core_mask` variable) value.
 
 As of today HSDK U-Boot contains next configuration patterns:
 ```
@@ -129,7 +129,7 @@ CPU start mask is 0x3
 ```
 
 To launch a baremetal application on HSDK you need to setup entry points for all
-used cpus, load application to DDR, configure HW with `hsdk_init` command (optional)
+used cpus, load application binary to DDR, configure HW with `hsdk_init` command
 and run application with `hsdk_go` command:
 ```
 fatload mmc 0:1 0x90000000 app.bin
@@ -141,6 +141,13 @@ setenv core_entry_3 0x90000000;
 hsdk_init
 hsdk_go
 ```
+
+`hsdk_go` is command to jump each CPU chosen by CPU mask (`core_mask` variable) to its entry point (`core_entry_X` variable). All CPUs which aren't chosen by CPU mask will be halted.
+`hsdk_go` can be used with `halt` option to halt all CPUs before jump to entry points:
+```
+hsdk_go halt
+```
+CPUs can be start manually with debugger.
 
 ## U-Boot image update in on-board SPI-flash
 It is possible to update the U-Boot image that is automatically started by boot-ROM with a newer image using the `update_uboot` command provided in the default U-Boot environment:
