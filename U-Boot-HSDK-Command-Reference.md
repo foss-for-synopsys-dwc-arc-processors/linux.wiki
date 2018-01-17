@@ -95,6 +95,53 @@ run hsdk_hs38x3;
 bootm 0x82000000 - 0x81000000
 ```
 
+## Launching baremetal application on HSDK
+
+HSDK U-Boot contains several configuration patterns which can be used to
+setup HSDK hardware in. Each configuration pattern contains information about instruction and data caches
+state (enabled/disabled), iccm and dccm mappings, non_volatile_limit value and CPU mask value.
+
+As of today HSDK U-Boot contains next configuration patterns:
+```
+hsdk_hs34
+hsdk_hs36
+hsdk_hs36_ccm
+hsdk_hs38
+hsdk_hs38_ccm
+hsdk_hs38x2
+hsdk_hs38x3
+hsdk_hs38x4
+```
+
+To choose a configuration use `run` command with configuration pattern name:
+```
+run hsdk_hs38x2
+```
+
+To setup the HSDK hardware use `hsdk_init` command:
+```
+hsdk_init
+```
+`hsdk_init` command output:
+```
+hsdk# hsdk_init 
+CPU start mask is 0x3
+```
+
+To launch a baremetal application on HSDK you need to setup entry points for all
+used cpus, load application to DDR, configure HW with `hsdk_init` command (optional)
+and run application with `hsdk_go` command:
+```
+fatload mmc 0:1 0x90000000 app.bin
+run hsdk_hs38x4;
+setenv core_entry_0 0x90000000;
+setenv core_entry_1 0x90000000;
+setenv core_entry_2 0x90000000;
+setenv core_entry_3 0x90000000;
+hsdk_init
+hsdk_go
+```
+
 ## U-Boot image update in on-board SPI-flash
 It is possible to update the U-Boot image that is automatically started by boot-ROM with a newer image using the `update_uboot` command provided in the default U-Boot environment:
 ```
