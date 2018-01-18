@@ -167,19 +167,18 @@ u-boot update: OK
 ```
 
 ## U-Boot image recovery in on-board SPI-flash
-If U-boot image in on-board SPI-flash is damaged it is possible to recover it with next steps:
+If U-boot image in on-board SPI-flash is damaged it is possible to recover it by sideloading new U-Boot executable in DDR of HSDK via JTAG with subsequent writing of binary image into SPI-flash.
 
-* Deploy sdcard.img image to microSD-card:
+But before sideloading U-Boot executable to HSDK's DDR please deploy the most recent `sdcard.img` to your micro SD-card that will be used with HSDK. Check [ARC HSDK Buildroot release page](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/tag/arc-2017.11-hsdk-rc2) page for instructions on how to deploy `sdcard.img` to micro SD-card.
 
-Please consult [ARC HSDK Buildroot release](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/tag/arc-2017.11-hsdk-rc1) page for instructions. 
+Once micro SD-card is prepared and inserted into HSDK make sure DIP-switches in the corner of the board are in their default positions: `BIM` in `1:on, 2:on` state while both `BMC` and `BCS` should be in `1: on, 2:on` state.
 
-* Set DIP-switch `BIM` in `1:on, 2:on` state while both `BMC` and `BCS` should be in `1: on, 2:on` state.
-
-* Reset the HSDK board and load u-boot using MDB:
+Now reset the HSDK board by pressing "Reset" button and load U-Boot Elf (download `u-boot` file from [ARC HSDK Buildroot release page](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/tag/arc-2017.11-hsdk-rc2)) using MDB:
 ```
-rff-reset --only-one && mdb -digilent -OK -cl -run u-boot
+mdb -digilent -cl -run u-boot
 ```
-* Save u-boot image to on-board SPI-flash using the `update_uboot` command provided in the default U-Boot environment:
+
+Once U-Boot on HSDK boots into command prompt just issue the following command::
 ```
 run update_uboot
 ```
