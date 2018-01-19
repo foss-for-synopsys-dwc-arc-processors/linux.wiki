@@ -183,5 +183,5 @@ Once U-Boot on HSDK boots into command prompt just issue the following command::
 run update_uboot
 ```
 
-## Known hsdk u-boot limitations:
-1. Apps should invalidate all caches at the beginning of the execution.
+## Known limitations:
+1. Every application being loaded and executed by U-Boot must invalidate all caches (including L1 instruction and data caches as well as SLC) as the first thing on start. This is required to make sure no stale entries were left from the previously executed U-Boot. Even though U-Boot flushes and invalidates all caches before passing control to another application there's still a possibility a couple of cache lines might contain instructions and data used right after cache flush and invalidation.
