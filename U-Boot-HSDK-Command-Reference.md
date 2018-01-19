@@ -133,11 +133,9 @@ used cpus, load application binary to DDR, configure HW with `hsdk_init` command
 and run application with `hsdk_go` command:
 ```
 fatload mmc 0:1 0x90000000 app.bin
-run hsdk_hs38x4;
+run hsdk_hs38x2;
 setenv core_entry_0 0x90000000;
 setenv core_entry_1 0x90000000;
-setenv core_entry_2 0x90000000;
-setenv core_entry_3 0x90000000;
 hsdk_init
 hsdk_go
 ```
@@ -148,6 +146,43 @@ hsdk_go
 hsdk_go halt
 ```
 CPUs can be start manually with debugger.
+
+### hsdk_init and hsdk_go test
+You can test `hsdk_init` and `hsdk_go` commands with simple demo app.
+
+Demo app has next functionality:
+```
+write 0x12345678 to (0xD0000000 + CPU_ID * 128)
+write ARC_IDENTITY to (0xD000004 + CPU_ID * 128)
+flush d$
+halt cpu
+```
+
+There is an example of launching demo application on hsdk_hs38x4 (quard core) configuration:
+```
+fatload mmc 0:1 0x90000000 app.bin
+run hsdk_hs38x4;
+setenv core_entry_0 0x90000000;
+setenv core_entry_1 0x90000000;
+setenv core_entry_2 0x90000000;
+setenv core_entry_3 0x90000000;
+hsdk_init
+hsdk_go
+```
+
+To check demo app execution result simply read 0xD0000XXX addresses
+with MDB or restart u-boot (by pressing "Reset" button) and read memory with next u-boot command:
+```
+md 0xd0000000 128
+```
+
+Check 0xd0000000, 0xd0000080, 0xd0000100 and 0xd0000180 addresses in MDB "Memory" palette or in `md` u-boot command output. You will see next pattern:
+```
+d0000000: 12345678 00000052 XXXXXXXX XXXXXXXX
+d0000080: 12345678 00000152 XXXXXXXX XXXXXXXX
+d0000100: 12345678 00000252 XXXXXXXX XXXXXXXX
+d0000180: 12345678 00000352 XXXXXXXX XXXXXXXX
+```
 
 ## U-Boot image update in on-board SPI-flash
 It is possible to update the U-Boot image that is automatically started by boot-ROM with a newer image using the `update_uboot` command provided in the default U-Boot environment:
@@ -178,7 +213,7 @@ Now reset the HSDK board by pressing "Reset" button and load U-Boot Elf (downloa
 mdb -digilent -cl -run u-boot
 ```
 
-Once U-Boot on HSDK boots into command prompt just issue the following command::
+Once U-Boot on HSDK boots into command prompt just issue the following command:
 ```
 run update_uboot
 ```
