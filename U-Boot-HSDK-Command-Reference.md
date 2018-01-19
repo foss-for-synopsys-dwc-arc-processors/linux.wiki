@@ -161,6 +161,7 @@ write ARC_IDENTITY to (0xD000004 + CPU_ID * 128)
 flush d$
 halt cpu
 ```
+Before test launching please deploy the most recent sdcard.img to your micro SD-card that will be used with HSDK and copy demo application binary to first SD-card partition. Check ARC HSDK Buildroot release page page for instructions on how to deploy sdcard.img to micro SD-card.
 
 There is an example of launching demo application on hsdk_hs38x4 (quard core) configuration:
 ```
@@ -177,7 +178,7 @@ hsdk_go
 To check demo app execution result simply read 0xD0000XXX addresses
 with MDB or restart u-boot (by pressing "Reset" button) and read memory with next u-boot command:
 ```
-md 0xd0000000 128
+md 0xd0000000 64
 ```
 
 Check 0xd0000000, 0xd0000080, 0xd0000100 and 0xd0000180 addresses in MDB "Memory" palette or in `md` u-boot command output. You will see next pattern:
