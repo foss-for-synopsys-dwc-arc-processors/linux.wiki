@@ -150,6 +150,10 @@ CPUs can be start manually with debugger.
 ### hsdk_init and hsdk_go test
 You can test `hsdk_init` and `hsdk_go` commands with simple demo app.
 
+[Demo application source code](files/hsdk-uboot/demo-app.S)
+
+[Demo application prebuild binary](files/hsdk-uboot/app.bin)
+
 Demo app has next functionality:
 ```
 write 0x12345678 to (0xD0000000 + CPU_ID * 128)
