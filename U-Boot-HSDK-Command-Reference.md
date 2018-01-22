@@ -152,7 +152,11 @@ You can test `hsdk_init` and `hsdk_go` commands with simple demo app.
 
 [Demo application source code](files/hsdk-uboot/demo-app.S)
 
-[Demo application prebuild binary](files/hsdk-uboot/app.bin)
+You can use [pebuild demo application binary](files/hsdk-uboot/app.bin) or build it yourself with next commands:
+```
+arc-linux-gcc -mcpu=hs38 -nostdlib -e _start -Wl,-Ttext=0x90000000 -o app.elf demo-app.S
+arc-linux-objcopy -O binary app.elf app.bin
+```
 
 Demo app has next functionality:
 ```
