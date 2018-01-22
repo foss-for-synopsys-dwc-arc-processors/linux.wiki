@@ -153,10 +153,17 @@ You can test `hsdk_init` and `hsdk_go` commands with simple demo app.
 [Demo application source code](files/hsdk-uboot/demo-app.S)
 
 You can use [pebuild demo application binary](files/hsdk-uboot/app.bin) or build it yourself with next commands:
+* for GNU toolchain:
 ```
 arc-linux-gcc -mcpu=hs38 -nostdlib -e _start -Wl,-Ttext=0x90000000 -o app.elf demo-app.S
 arc-linux-objcopy -O binary app.elf app.bin
 ```
+* for MetaWare toolchain:
+```
+ccac -arcv2hs -Bbase=0x90000000 -g -Hnoivt -Hnolib -Hnocrt demo-app.S -o app.elf
+elf2bin app.elf app.bin
+```
+
 
 Demo app has next functionality:
 ```
