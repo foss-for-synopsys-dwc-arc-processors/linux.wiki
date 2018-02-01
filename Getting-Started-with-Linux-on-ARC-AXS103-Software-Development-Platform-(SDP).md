@@ -490,7 +490,9 @@ And with ```boot``` command or with restart of U-Boot (whether with reset button
 It is possible to attach a modern TV or computer monitor to ARC SDP board via HDMI cable.
 Even though on ARC SDP board there's only HDMI connector it's possible to use DVI monitor as well through DVI-HDVI converter.
 
-By default in Linux kernels starting from 4.10 device driver for ARC PGU is built as a kernel module and so is not loaded automatically on start. Moreover if initramfs is built outside of Buildroot there's a chance to not have corresponding modules there which makes it impossible to get video output working. But Buildroot takes care of copying kernel modules onto roofs so on target user may just say:
+By default in Linux kernels starting from 4.10 device driver for ARC PGU is built as a kernel module and so is not loaded automatically on start. Moreover if initramfs and/or Linux kernel is built outside of Buildroot there's a chance to not have corresponding modules there which makes it impossible to get video output working. 
+
+The simplest solution here is just to use Buildroot's defconfig for AXS103, i.e. configure Buildroot with `make snps_archs38_axs103_defconfig`. Buildroot takes care of copying kernel modules onto roofs so on target user may just say:
 ```
 # modprobe arcpgu.ko
 # modprobe adv7511.ko
@@ -499,7 +501,9 @@ At this point debug console will appear on the screen.
 
 # Play video with mplayer on HDMI monitor
 
-Copy Big Buck Bunny video on USB flash-drive or on SD card from here http://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4
+Note that mplayer application is not built by Buildroot by default for AXS103 so it is required to select corresponding package (`BR2_PACKAGE_MPLAYER`) in Buildroot configuration utility and rebuild everything with `make` command. Make sure that rebuilt file-system ends up on your target, i.e. use updated `vmlinux` or `uImage`  file if rootfs is built-in Linux kernel image or deploy file-system image on your storage (like SD-card or USB flash-drive).
+
+Copy Big Buck Bunny video on USB flash-drive or on SD-card from here http://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4
 
 Insert you storage media into ARC SDP, mount your storage and start playback with:
 ```
