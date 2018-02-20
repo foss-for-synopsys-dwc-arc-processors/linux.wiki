@@ -76,7 +76,7 @@ If "Synopsys DesignWare ARC 770D" target system was selected, the following file
  * **bin/targets/arc770/generic-uClibc/openwrt-arc770-generic-nsim-initramfs.elf** – ELF file is for use with nSIM for ARC 700
 
 If "Synopsys DesignWare ARC HS38" target system was selected, the following files will be produced:
- * **bin/targets/archs38/generic-uClibc/openwrt-archs38-generic-Default-sdcard-vfat-ext4.img.gz** - compressed SD-card image for use with U-Boot bootloader on AXS103
+ * **bin/targets/archs38/generic-uClibc/openwrt-archs38-generic-Default-sdcard-vfat-ext4.img.gz** - compressed SD-card image for use with U-Boot bootloader on AXS103 and HSDK
  * **bin/targets/archs38/generic-uClibc/openwrt-archs38-generic-nsim_hs-initramfs.elf** – ELF file is for use with nSIM for ARC HS38
 
 # Running
@@ -256,6 +256,9 @@ When all that setup is done save U-Boot's environment in non-volatile memory wit
 
 And now really press reset button or say ```boot``` in U-Boot's command prompt. You should see how OpenWrt gets started.
 
+
+On HSDK board there is no need to do anything with u-boot. Just plug SD-card in board, power it up and wait until system loads. Note DIP-switch BIM should be in 1:off, 2:on state while both BMC and BCS should be in 1: on, 2:on state.
+
 ### First boot setup of OpenWrt
 
 If you are lucky enough and OpenWrt distribution started fine (and Linux kernel boots to the user-space and all init scripts were executed successfully) you'll see an invitation like that in the serial console
@@ -265,19 +268,22 @@ Please press Enter to activate this console.
 
 And pressing `Enter` will bring you to:
 ```
-BusyBox v1.24.2 () built-in shell (ash)
+BusyBox v1.27.2 () built-in shell (ash)
 
-     _________
-    /        /\      _    ___ ___  ___
-   /  LE    /  \    | |  | __|   \| __|
-  /    DE  /    \   | |__| _|| |) | _|
- /________/  LE  \  |____|___|___/|___|                      lede-project.org
- \        \   DE /
-  \    LE  \    /  -----------------------------------------------------------
-   \  DE    \  /    Reboot (HEAD, r1439)
-    \________\/    -----------------------------------------------------------
-
-root@lede:/# 
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ OpenWrt SNAPSHOT, unknown
+ -----------------------------------------------------
+=== WARNING! =====================================
+There is no root password defined on this device!
+Use the "passwd" command to set up a new password
+in order to prevent unauthorized SSH logins.
+--------------------------------------------------
+root@OpenWrt:/# 
 ```
 
 Cool that means basic OpenWrt system is up and running. But that basic system is indeed has only bare minimum of software packages installed and as well as wireless interface is not configured. That means we need to do some first-time settings but since we're running off of SD-card all our settings will be kept between reboots.
@@ -312,13 +318,21 @@ In my case board's IP-address is `10.42.0.163`, so open web-browser of choice an
 
 By default on the first boot no wireless interface is configured in OpenWrt that means if there's plan to attach USB Wi-Fi dongle with an AXS board we need to make sure OpenWrt knows there's a wireless inetrface and we do want to enable and use it. That could be achieved with the following command once USB Wi-Fi dongle is inserted and recognized by the Linux kernel:
 ```
-wifi detect > /etc/config/wireless
+wifi config
 ```
 Now in WebUI go to `Network -> Wireless` and press 'Enable', at this point new (open, i.e. with no encryption) Wi-Fi network "OpenWrt" will appear and users will be able to connect to it.
 
+Other method is using serial console. Just open `/etc/config/wireless` file and remove line:
+```
+option disabled '1'
+```
+Then run:
+```
+wifi restart
+```
 # Useful links
-1. [Development FAQ (OpenWRT Wiki)](https://wiki.openwrt.org/doc/faq/development)
-2. [OpenWrt build system – Installation (OpenWRT Wiki)](https://wiki.openwrt.org/doc/howto/buildroot.exigence)
+1. [Development FAQ (OpenWRT Wiki)](https://openwrt.org/inbox/faq-development)
+2. [OpenWrt build system – Installation (OpenWRT Wiki)](https://openwrt.org/docs/guide-developer/build-system/install-buildsystem)
 3. [Compiling OpenWrt from source (ljdelight.com)](http://ljdelight.com/compiling-openwrt-from-source/)
 4. [How to debug Linux kernel with MetaWare Debugger](How-to-debug-Linux-kernel-with-MetaWare-Debugger)
 
