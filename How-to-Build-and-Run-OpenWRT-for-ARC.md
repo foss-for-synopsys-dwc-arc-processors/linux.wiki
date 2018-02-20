@@ -7,9 +7,9 @@ The ARC SDP has no built-in wireless interfaces however it's possible to attach 
 
 Unfortunately not all USB Wi-Fi dongles may work in access point mode (most are supposed to be used only as wireless clients) and not all wireless chipsets are supported in recent versions of Linux kernel.  Best options are USB Wi-Fi dongles based on Atheros so-called ath9k_htc chips: AR7010 (list of known devices with that chipset - https://wikidevi.com/wiki/Atheros_AR7010) or AR9271 (list of known devices with that chipset - https://wikidevi.com/wiki/Atheros_AR9271).
 
-One widely available dongle is the TP-Link TL-WN722N (https://wikidevi.com/wiki/TP-LINK_TL-WN722N) and we use it as a reference device for Lede on ARC SDP.
+One widely available dongle is the TP-Link TL-WN722N (https://wikidevi.com/wiki/TP-LINK_TL-WN722N) and we use it as a reference device for OpenWrt on ARC SDP.
 
-Additionally it's possible to build and run Lede in the ARC nSIM simulator environment. This is useful for debugging purposes and simple smoke-testing to verify image booting, etc.
+Additionally it's possible to build and run OpenWrt in the ARC nSIM simulator environment. This is useful for debugging purposes and simple smoke-testing to verify image booting, etc.
 
 This articles describes two types of images: 1) Images for ARC SDP Platform as well as 2) Images for the ARC nSIM simulator.
 
@@ -46,11 +46,11 @@ HSDK board was introduced much later and SD-card images for it are only availabl
 
 The rest of this article uses method of building from a local git (clone) repo.
 
-* Clone Lede git repository ```git clone https://git.openwrt.org/openwrt/openwrt.git```
+* Clone OpenWrt git repository ```git clone https://git.openwrt.org/openwrt/openwrt.git```
 * Go into folder with local repository: ```cd openwrt```
 * Run configuration utility: ```make menuconfig```
 * Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system, save configuration and exit from configuration utility. Note built images will be universal. SD-card image built with "Synopsys DesignWare ARC 770D" configuration will work on AXS101 while SD-card image built with "Synopsys DesignWare ARC HS38" works equally well on both AXS103 and HSDK.
- * By default OpenWrt has no WebUI, so the only way to communicate with the board is through a serial console. It is possible to build and enable a LUA-based WebUI (so-called LuCI) for Lede.  If this is desired, users should enable LuCI packages like this:
+ * By default OpenWrt has no WebUI, so the only way to communicate with the board is through a serial console. It is possible to build and enable a LUA-based WebUI (so-called LuCI) for OpenWrt.  If this is desired, users should enable LuCI packages like this:
 
    ```
    scripts/feeds update
@@ -83,12 +83,12 @@ If "Synopsys DesignWare ARC HS38" target system was selected, the following file
 
 ## Running in simulation
 
-The simplest way to see how and if at all OpenWrt works on ARC is to run it in simulation environment. For that one may use one of existing simulator engines for ARC - nSIM. This indeed will only allow interested user to see boot console and interact with Lede via virtual serial console in terminal window because there's no other peripherals in nSIM other than serial. Still that helps to see that at least Lede's kernel is up and basic stuff works. Good application for that is a simple smoke testing of development snapshots etc.
+The simplest way to see how and if at all OpenWrt works on ARC is to run it in simulation environment. For that one may use one of existing simulator engines for ARC - nSIM. This indeed will only allow interested user to see boot console and interact with OpenWrt via virtual serial console in terminal window because there's no other peripherals in nSIM other than serial. Still that helps to see that at least OpenWrt's kernel is up and basic stuff works. Good application for that is a simple smoke testing of development snapshots etc.
 
 So first the ARC nSIM simulator must be installed on your development machine.
 Note even Free nSIM (https://www.synopsys.com/cgi-bin/dwarcnsim/req1.cgi) could be used to run vmlinux for ARC770.
 
-Then use the following command-line to launch Lede on ARC770 in [Free] nSIM:
+Then use the following command-line to launch OpenWrt on ARC770 in [Free] nSIM:
 ```
 nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 -prop=icache=32768,32,2,0 -prop=dcache=32768,32,4,0 -prop=nsim_isa_dpfp=none -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_mem-dev=uart0 bin/targets/arc770/generic-uClibc/bin/targets/arc770/generic-uClibc/lede-arc770-generic-nsim-initramfs.elf
 ```
@@ -107,16 +107,16 @@ mdb -multifiles=core0,core1 -cmpd=soc -run -cl
 
 ### Preparing SD-card with system image
 
-On platforms which have access to storage medias and moreover have U-Boot bootloader installed (that's the case for ARC SDP) it's possible to load built image of Lede from either SD-card, TFTP server or USB mass-storage device and then run it in U-Boot.
+On platforms which have access to storage medias and moreover have U-Boot bootloader installed (that's the case for ARC SDP) it's possible to load built image of OpenWrt from either SD-card, TFTP server or USB mass-storage device and then run it in U-Boot.
 
 The most convenient approach here is SD-card usage because SD-card is tiny and barely extends size of the development board, could be easily replaced and sure everybody else out there use SD-cards for system images.
 
 And that's what we generate for ARC SDP boards these days.
-You may either build your own image as described above or simply grab the latest snapshot image from Lede's autobuilder:
- * Images for ARC770: https://downloads.lede-project.org/snapshots/targets/arc770/generic/
- * Images for ARC HS38: https://downloads.lede-project.org/snapshots/targets/archs38/generic/
+You may either build your own image as described above or simply grab the latest snapshot image from OpenWrt's autobuilder:
+ * Images for ARC770: https://downloads.openwrt.org/snapshots/targets/arc700/generic/
+ * Images for ARC HS38: https://downloads.openwrt.org/snapshots/targets/archs38/generic/
 
-Once image is available on the local machine you need to extract it on SD-card you'll be using to boot ARC SDP.
+Once image is available on the local machine you need to extract it on SD-card you'll be using to boot ARC SDP or HSDK.
 On Linux host that's as simple as:
 ```
 wget https://downloads.openwrt.org/snapshots/targets/archs38/generic/openwrt-archs38-generic-Default-sdcard-vfat-ext4.img.gz
@@ -236,7 +236,7 @@ If above conditions were not met please check SDP's manual on:
  1. How to make sure ARC core gets auto-started on power-on
  2. How to program U-Boot in SPI-flash
 
-Hopefully U-Boot's prompt is there so press any key to stop U-Boot from execution of default boot sequence (which is most probably loading of `uImage` from SD-card and subsequent execution of it). We'll need to override default boot command so U-Boot properly loads Lede's image from SD-card. For that we need:
+Hopefully U-Boot's prompt is there so press any key to stop U-Boot from execution of default boot sequence (which is most probably loading of `uImage` from SD-card and subsequent execution of it). We'll need to override default boot command so U-Boot properly loads OpenWrt's image from SD-card. For that we need:
  * Specify device tree blob to be used
   * For AXS101 we need `axs101.dtb`:
 ```
@@ -252,13 +252,13 @@ setenv dts axs103_idu.dtb
 setenv bootcmd fatload mmc 0 \$(loadaddr) boot.scr\; source \$(loadaddr)
 ```
 
-When all that setup is done save U-Boot's environment in non-volatile memory with ```saveenv``` so next time you reset or even power-toggle the board it remembers all the settings that were done and will contnue to boot automatically in Lede.
+When all that setup is done save U-Boot's environment in non-volatile memory with ```saveenv``` so next time you reset or even power-toggle the board it remembers all the settings that were done and will contnue to boot automatically in OpenWrt.
 
-And now really press reset button or say ```boot``` in U-Boot's command prompt. You should see how Lede gets started.
+And now really press reset button or say ```boot``` in U-Boot's command prompt. You should see how OpenWrt gets started.
 
 ### First boot setup of OpenWrt
 
-If you are lucky enough and Lede distribution started fine (and Linux kernel boots to the user-space and all init scripts were executed successfully) you'll see an invitation like that in the serial console
+If you are lucky enough and OpenWrt distribution started fine (and Linux kernel boots to the user-space and all init scripts were executed successfully) you'll see an invitation like that in the serial console
 ```
 Please press Enter to activate this console.
 ```
@@ -280,11 +280,11 @@ BusyBox v1.24.2 () built-in shell (ash)
 root@lede:/# 
 ```
 
-Cool that means basic Lede system is up and running. But that basic system is indeed has only bare minimum of software packages installed and as well as wireless interface is not configured. That means we need to do some first-time settings but since we're running off of SD-card all our settings will be kept between reboots.
+Cool that means basic OpenWrt system is up and running. But that basic system is indeed has only bare minimum of software packages installed and as well as wireless interface is not configured. That means we need to do some first-time settings but since we're running off of SD-card all our settings will be kept between reboots.
 
 #### Installing extra software packages
 
-Serial console is very powerful thing but not so nice and convenient for not very experienced user. Luckily Lede has really awesome Web-UI called LuCI (which stands for Lua-based Unified Configuration Interface). To install it just execute:
+Serial console is very powerful thing but not so nice and convenient for not very experienced user. Luckily OpenWrt has really awesome Web-UI called LuCI (which stands for Lua-based Unified Configuration Interface). To install it just execute:
 ```
 opkg update
 opkg install luci
@@ -292,7 +292,7 @@ opkg install luci
 
 The same way it's possible to install many other packages, but given Web-UI is up and runing by that time why bother with command-line if the same could be done from Web-UI (see System -> Software).
 
-Just in case to access Lede's Web-UI you need to know IP-address of the board. That might captured from `ifconfig` output:
+Just in case to access OpenWrt's Web-UI you need to know IP-address of the board. That might captured from `ifconfig` output:
 ```
 # ifconfig 
 br-lan    Link encap:Ethernet  HWaddr A2:1E:DC:C6:03:AB  
@@ -310,11 +310,11 @@ In my case board's IP-address is `10.42.0.163`, so open web-browser of choice an
 
 #### Enabling wireless interface
 
-By default on the first boot no wireless interface is configured in Lede that means if there's plan to attach USB Wi-Fi dongle with an AXS board we need to make sure Lede knows there's a wireless inetrface and we do want to enable and use it. That could be achieved with the following command once USB Wi-Fi dongle is inserted and recognized by the Linux kernel:
+By default on the first boot no wireless interface is configured in OpenWrt that means if there's plan to attach USB Wi-Fi dongle with an AXS board we need to make sure OpenWrt knows there's a wireless inetrface and we do want to enable and use it. That could be achieved with the following command once USB Wi-Fi dongle is inserted and recognized by the Linux kernel:
 ```
 wifi detect > /etc/config/wireless
 ```
-Now in WebUI go to `Network -> Wireless` and press 'Enable', at this point new (open, i.e. with no encryption) Wi-Fi network "LEDE" will appear and users will be able to connect to it.
+Now in WebUI go to `Network -> Wireless` and press 'Enable', at this point new (open, i.e. with no encryption) Wi-Fi network "OpenWrt" will appear and users will be able to connect to it.
 
 # Useful links
 1. [Development FAQ (OpenWRT Wiki)](https://wiki.openwrt.org/doc/faq/development)
@@ -324,10 +324,10 @@ Now in WebUI go to `Network -> Wireless` and press 'Enable', at this point new (
 
 # Known issues
 
-On ARC AXS101 the following known issue have been observed when trying to run Lede with TP-Link TL-WN722N USB Wi-fi dongle. 
+On ARC AXS101 the following known issue have been observed when trying to run OpenWrt with TP-Link TL-WN722N USB Wi-fi dongle. 
 
 * TL-WN722N USB Wi-Fi adapter silently dies on heavy load (STAR 9000979181)
 
     There is no work-around for this issue yet (except disabling EHCI support in Linux kernel for AXS101 because in USB 1.1 mode AKA OHCI all works fine but slower <= 5Mbit/sec compared to up-up 20 in USB 2.0 mode).  Normal browsing works properly however higher throughput applications such Speedtest app on smartphone cause the wireless interface to eventually fail. As this is outside to core ARC port these issues have not been debugged further. 
 
-    If the wireless network Lede silently disappears as described above just reboot the board.
+    If the wireless network OpenWrt silently disappears as described above just reboot the board.
