@@ -1,18 +1,9 @@
-# Lede is a new OpenWRT
-
-Lede is a reboot of OpenWRT project that started in May 2016.
-See their announce in OpenWRT mailing list: https://lists.openwrt.org/pipermail/openwrt-devel/2016-May/041224.html
-
-More information about Lede is available on project's web-site: https://www.lede-project.org
-
-As of today Lede project shows much more development activities compared to old and still existing OpenWRT. Because of that we'll be using Lede for now. If Lede and OpenWRT projects get merged together at some point we'll reconsider switching again. But for now we'll be referring to Lede as the name of embedded Linux distribution for wireless routers.
-
 # Introduction
 
-Lede is an embedded Linux distribution that is typically meant to be used on wireless routers.
-This article describes how to build Lede for execution on the ARC AXS10x Software Development Platforms.
+OpenWrt is an embedded Linux distribution that is typically meant to be used on wireless routers.
+This article describes how to build and run OpenWrt for execution on ARC AXS10x and HSDK Development Platforms.
 
-The ARC SDP has no built-in wireless interfaces however it's possible to attach an external USB Wi-Fi dongle and use the ARC SDP as a wireless access point.
+The ARC SDP has no built-in wireless interfaces however it's possible to attach an external USB Wi-Fi dongle and use the ARC SDP as a wireless access point. Compared to AXS platfrom HSDK has on-board Wi-Fi module but as of today it couldn't be used together with micro-SD card and so for time being we'll revert to the same setup as with AXS - we'll use external USB Wi-Fi module.
 
 Unfortunately not all USB Wi-Fi dongles may work in access point mode (most are supposed to be used only as wireless clients) and not all wireless chipsets are supported in recent versions of Linux kernel.  Best options are USB Wi-Fi dongles based on Atheros so-called ath9k_htc chips: AR7010 (list of known devices with that chipset - https://wikidevi.com/wiki/Atheros_AR7010) or AR9271 (list of known devices with that chipset - https://wikidevi.com/wiki/Atheros_AR9271).
 
@@ -26,9 +17,9 @@ This articles describes two types of images: 1) Images for ARC SDP Platform as w
 
 ## Software
 
-Lede can only be built on a Linux development host, so either a real Linux host or a virtual machine with Linux installed in the client should be used.
+OpenWrt can only be built on a Linux development host, so either a real Linux host or a virtual machine with Linux installed in the client should be used.
 
-Before building Lede it's important to make sure the build machine has all required packages installed.
+Before building OpenWrt it's important to make sure the build machine has all required packages installed.
 Please refer to OpenWRT Wiki where examples for different host Linux distributions are provided: https://wiki.openwrt.org/doc/howto/buildroot.exigence#examples_of_package_installations
 
 For example for Fedora 22 it will be:
@@ -40,21 +31,26 @@ intltool sharutils bison wget openssl-devel
 ```
 
 ## Hardware
- * Upon initial start, Lede on ARC SDP will have wireless disabled and wired interface won't accept connections from outside. Because of this, it is required to have ARC SDP board is connected to development host via "data-port". Serial port terminal should be available on that machine. Any terminal emulator program like Hyperterminal, minicom, cutecom, putty will work. Terminal must be set for baud-rate 115200 with 8 data bits, no parity, and 1 stop bit.
+ * Upon initial start, OpenWrt on ARC boards will have wireless disabled and wired interface won't accept connections from outside. Because of this, it is required to have ARC board connected to development host via "data-port". Serial port terminal should be available on that machine. Any terminal emulator program like Hyperterminal, minicom, cutecom, putty will work. Terminal must be set for baud-rate 115200 with 8 data bits, no parity, and 1 stop bit.
 
- * The ARC SDP must be connected to existing Ethernet network in order for it to operate as a router. The ARC SDP also requires access to a working DHCP server on the network in order to get its wired (ethernet) network settings.
+ * The ARC board must be connected to existing Ethernet network in order for it to operate as a router. The ARC board also requires access to a working DHCP server on the network in order to get its wired (Ethernet) network settings.
 
 # Building
 
-Lede has not had a formal new release since the introduction of ARC architecture support in the upstream Lede project in February 2016 so users wishing to build Lede for ARC will need to use either snapshot of sources from March 2016 forward or simply "git clone" the Lede repository and build the sources from it (recommended approach).
+ARC AXS101 and AXS103 boards are supported in the most recent release of Lede (former OpenWrt fork).
+SD-card images for those boards are available by the links below:
+ * For AXS101: https://downloads.openwrt.org/releases/17.01.4/targets/arc770/generic/lede-17.01.4-arc770-generic-Default-sdcard-vfat-ext4.img.gz
+ * For AXS103: https://downloads.openwrt.org/releases/17.01.4/targets/archs38/generic/lede-17.01.4-archs38-generic-Default-sdcard-vfat-ext4.img.gz
+
+HSDK board was introduced much later and SD-card images for it are only available from snapshots here: https://downloads.openwrt.org/snapshots/targets/archs38/generic/openwrt-archs38-generic-Default-sdcard-vfat-ext4.img.gz
 
 The rest of this article uses method of building from a local git (clone) repo.
 
-* Clone Lede git repository ```git clone http://git.lede-project.org/source.git```
-* Go into folder with local repository: ```cd source```
+* Clone Lede git repository ```git clone https://git.openwrt.org/openwrt/openwrt.git```
+* Go into folder with local repository: ```cd openwrt```
 * Run configuration utility: ```make menuconfig```
-* Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system, save configuration and exit from configuration utility.  The AXS101 SDP is required for ARC770D and the AXS103 SDP is required for ARC HS38.
- * By default Lede has no WebUI, so the only way to communicate with the board is through a serial console. It is possible to build and enable a LUA-based WebUI (so-called LuCI) for Lede.  If this is desired, users should enable LuCI packages like this:
+* Select "Synopsys DesignWare ARC 770D" or "Synopsys DesignWare ARC HS38" as a target system, save configuration and exit from configuration utility. Note built images will be universal. SD-card image built with "Synopsys DesignWare ARC 770D" configuration will work on AXS101 while SD-card image built with "Synopsys DesignWare ARC HS38" works equally well on both AXS103 and HSDK.
+ * By default OpenWrt has no WebUI, so the only way to communicate with the board is through a serial console. It is possible to build and enable a LUA-based WebUI (so-called LuCI) for Lede.  If this is desired, users should enable LuCI packages like this:
 
    ```
    scripts/feeds update
@@ -87,7 +83,7 @@ If "Synopsys DesignWare ARC HS38" target system was selected, the following file
 
 ## Running in simulation
 
-The simplest way to see how and if at all Lede works on ARC is to run it in simulation environment. For that one may use one of existing simulator engines for ARC - nSIM. This indeed will only allow interested user to see boot console and interact with Lede via virtual serial console in terminal window because there's no other peripherals in nSIM other than serial. Still that helps to see that at least Lede's kernel is up and basic stuff works. Good application for that is a simple smoke testing of development snapshots etc.
+The simplest way to see how and if at all OpenWrt works on ARC is to run it in simulation environment. For that one may use one of existing simulator engines for ARC - nSIM. This indeed will only allow interested user to see boot console and interact with Lede via virtual serial console in terminal window because there's no other peripherals in nSIM other than serial. Still that helps to see that at least Lede's kernel is up and basic stuff works. Good application for that is a simple smoke testing of development snapshots etc.
 
 So first the ARC nSIM simulator must be installed on your development machine.
 Note even Free nSIM (https://www.synopsys.com/cgi-bin/dwarcnsim/req1.cgi) could be used to run vmlinux for ARC770.
@@ -107,7 +103,7 @@ mdb -pset=2 -psetname=core1 -prop=ident=0x00000150 -cmpd=soc -nsim -av2hs -core1
 mdb -multifiles=core0,core1 -cmpd=soc -run -cl
 ```
 
-## Running on ARC SDP systems (AXS10x)
+## Running on ARC SDP systems (AXS10x) and HSDK
 
 ### Preparing SD-card with system image
 
@@ -123,13 +119,13 @@ You may either build your own image as described above or simply grab the latest
 Once image is available on the local machine you need to extract it on SD-card you'll be using to boot ARC SDP.
 On Linux host that's as simple as:
 ```
-wget http://downloads.lede-project.org/snapshots/targets/archs38/generic/lede-archs38-generic-Default-sdcard-vfat-ext4.img.gz
-gunzip --stdout lede-archs38-generic-Default-sdcard-vfat-ext4.img.gz | sudo dd of=/dev/mmcblk0 bs=1M
+wget https://downloads.openwrt.org/snapshots/targets/archs38/generic/openwrt-archs38-generic-Default-sdcard-vfat-ext4.img.gz
+gunzip --stdout openwrt-archs38-generic-Default-sdcard-vfat-ext4.img.gz | sudo dd of=/dev/mmcblk0 bs=1M
 ```
 
 On Windows you may use a special `Win32 Disk Imager` utility from here https://sourceforge.net/projects/win32diskimager/, note you'll need to extract gzip archive first before passing image to `Win32 Disk Imager`. For example that might be done with 7zip archive manager or probably any other decompression utility for Windows.
 
-When ready insert this prepared SD-card in ARC SDP (we essentially assume that different images are required for AXS101 and AXS103 boards so please be careful when matching an image you're writing on SD-card with the board you're going to use it with).
+When ready insert this prepared SD-card in ARC SDP or HSDK (we essentially assume that different images are required for AXS101 and AXS103/HSDK boards so please be careful when matching an image you're writing on SD-card with the board you're going to use it with).
 
 ### Setting up U-Boot bootloader
 
@@ -260,7 +256,7 @@ When all that setup is done save U-Boot's environment in non-volatile memory wit
 
 And now really press reset button or say ```boot``` in U-Boot's command prompt. You should see how Lede gets started.
 
-### First boot setup of Lede
+### First boot setup of OpenWrt
 
 If you are lucky enough and Lede distribution started fine (and Linux kernel boots to the user-space and all init scripts were executed successfully) you'll see an invitation like that in the serial console
 ```
