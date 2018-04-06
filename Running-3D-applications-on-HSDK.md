@@ -14,14 +14,24 @@ X&
 DISPLAY=:0 glxgears
 ```
 
-### Weston with X11-backend
+### Weston
+#### Generic preparation:
 ```
 mkdir -m 0700 /tmp/weston
 export XDG_RUNTIME_DIR=/tmp/weston
 export MESA_LOADER_DRIVER_OVERRIDE=imx-drm
+```
+
+#### With X11 back-end:
+```
 export DISPLAY=:0
 X&
 weston&
+```
+
+#### With DRM back-end:
+```
+weston --backend=drm-backend.so --tty=63&
 ```
 
 In graphical terminal window execute:
