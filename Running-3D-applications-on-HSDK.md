@@ -20,6 +20,7 @@ mkdir -m 0700 /tmp/weston
 export XDG_RUNTIME_DIR=/tmp/weston
 export MESA_LOADER_DRIVER_OVERRIDE=imx-drm
 export DISPLAY=:0
+X&
 weston
 ```
 
