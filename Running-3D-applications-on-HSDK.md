@@ -14,12 +14,13 @@ X&
 DISPLAY=:0 glxgears
 ```
 
-### Wayland on Weston
+### Weston with X11-backend
 ```
 mkdir /tmp/weston
 export XDG_RUNTIME_DIR=/tmp/weston
 export MESA_LOADER_DRIVER_OVERRIDE=imx-drm
-weston --tty=1
+export DISPLAY=:0
+weston
 ```
 
 In graphical terminal window execute:
