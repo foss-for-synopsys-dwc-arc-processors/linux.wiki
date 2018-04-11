@@ -38,6 +38,10 @@ weston --backend=drm-backend.so --tty=63&
 ```
 export MESA_LOADER_DRIVER_OVERRIDE=kms_swrast
 weston --backend=drm-backend.so --tty=63
+
+or use Pixman SW renderer:
+
+weston --backend=drm-backend.so --tty=63 --use-pixman
 ```
 
 In graphical terminal window execute:
