@@ -49,6 +49,10 @@ In graphical terminal window execute:
 glmark2-es2-wayland
 ```
 
+#### Screen capture in Wayland
+
+See https://github.com/wayland-project/weston/tree/master/wcap for more details.
+
 To start screen capturing press `Windows-R` keys on the keyboard attached to the target:
 ```
 [00:00:30.617] starting recorder for output screen0, file capture.wcap
