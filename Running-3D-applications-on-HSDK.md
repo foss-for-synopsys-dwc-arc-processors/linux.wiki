@@ -49,6 +49,18 @@ In graphical terminal window execute:
 glmark2-es2-wayland
 ```
 
+To start screen capturing press `Windows-R` keys on the keyboard attached to the target:
+```
+[00:00:30.617] starting recorder for output screen0, file capture.wcap
+```
+To stop press `Windows-R` again. This will produce capture.wcap:
+```
+[00:00:38.640] stopping recorder, total file size 1M, 113 frames
+```
+
+This will produce file `capture.wcap` in folder where Wayland was started.
+Now to decode real frames from this blob say `wcap-decode --all capture.wcap` and then check `wcap-frame-X.png`.
+
 ### Xserver
 
 ## Simple DRM device (no 3D acceleration)
