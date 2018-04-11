@@ -36,7 +36,6 @@ weston --backend=drm-backend.so --tty=63&
 
 #### With DRM back-end via software renderer:
 ```
-ln -s /usr/lib/dri/etnaviv_dri.so /usr/lib/dri/kms_swrast_dri.so
 export MESA_LOADER_DRIVER_OVERRIDE=kms_swrast
 weston --backend=drm-backend.so --tty=63
 ```
