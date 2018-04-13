@@ -80,3 +80,23 @@ EndSection
 ```
 Note `kmsdev` must point to the bitstreamer device!
 For example on HSDK board `/dev/dri/card0` refers to Vivante GPU, so we have to specify `/dev/dri/card1` instaead.
+
+
+# DisplayLink USB2.0-to-HDMI/DVI adapter (UDL) in Qemu
+It's possible to pass-through host's USB device to Qemu guest.
+
+Note `vendorid` and `productid` values match `lsusb` output for DisplayLink adapter:
+```
+# lsusb | grep DisplayLink
+Bus 001 Device 010: ID 17e9:411c DisplayLink
+```
+
+Below is an example with x86 client:
+```
+qemu-system-i386 -M pc -kernel output/images/bzImage -drive file=output/images/rootfs.ext2,if=virtio,format=raw -append "root=/dev/vda" -net nic,model=virtio -net user -serial mon:stdio -device usb-ehci,id=usb,bus=pci.0,addr=0x4 --device usb-host,vendorid=0x17e9,productid=0x411c -display none
+```
+
+Linux kernel and rootfs could be build with stock Buildroot this way:
+```
+make qemu_x86_defconfig
+```
