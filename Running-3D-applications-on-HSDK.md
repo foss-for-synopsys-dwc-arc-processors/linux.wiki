@@ -65,6 +65,19 @@ To stop press `Windows-R` again. This will produce capture.wcap:
 This will produce file `capture.wcap` in folder where Wayland was started.
 Now to decode real frames from this blob say `wcap-decode --all capture.wcap` and then check `wcap-frame-X.png`.
 
+#### Weston event tracer
+
+To start recording event trace press `MODIFIER-Shift-Space-T` keys (by default `MODIFIER` is `Win` key, but that's customizable via `weston.ini` and `[shell] binding-modifier` option) on the keyboard attached to the target:
+```
+[00:00:25.559] Opened timeline file 'weston-timeline-1970-01-01_00-00-25.log'
+```
+To stop press `MODIFIER-Shift-Space-T` again:
+```
+[00:00:53.395] Timeline log file closed.
+```
+
+This trace could be visualized with `Wesgr`, see https://github.com/ppaalanen/wesgr.
+
 ### Xserver
 
 ## Simple DRM device (no 3D acceleration)
