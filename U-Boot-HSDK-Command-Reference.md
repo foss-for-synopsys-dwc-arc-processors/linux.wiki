@@ -234,5 +234,18 @@ Once U-Boot on HSDK boots into command prompt just issue the following command:
 run update_uboot
 ```
 
+## Show help informations about generic U-Boot commands
+The help command (short: h or ?) prints online help. Without any arguments, it prints a list of all U-Boot commands that are available in your configuration of U-Boot. You can get detailed information for a specific command by typing its name as argument to the help command:
+```
+hsdk# help sleep
+sleep - delay execution for some time
+
+Usage:
+sleep N
+    - delay execution for N seconds (N is _decimal_ and can be
+      fractional)
+```
+
+
 ## Known limitations:
 1. Every application being loaded and executed by U-Boot must invalidate all caches (including L1 instruction and data caches as well as SLC) as the first thing on start. This is required to make sure no stale entries were left from the previously executed U-Boot. Even though U-Boot flushes and invalidates all caches before passing control to another application there's still a possibility a couple of cache lines might contain instructions and data used right after cache flush and invalidation.
