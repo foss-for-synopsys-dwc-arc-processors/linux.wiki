@@ -29,6 +29,11 @@ X&
 weston&
 ```
 
+#### With FBDEV back-end:
+```
+weston --backend=fbdev-backend.so --tty=63&
+```
+
 #### With DRM back-end via GPU:
 ```
 weston --backend=drm-backend.so --tty=63&
