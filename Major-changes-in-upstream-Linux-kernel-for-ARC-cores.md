@@ -40,7 +40,7 @@
    * Re-enable IO-Coherency by default
    * Save user-space r30 on kernel entry
    * GFRC, RTC fixes and improvements
- * Platforms:
+ * Platforms
    * AXS10X: Enable ARC PGU as kernel module by default
    * NPS400: Support hardware scheduling
    * Rename ZEBU platform to HAPS
@@ -52,16 +52,16 @@
  * Syscall for kernel-aasisted atomic operations
  * Dwarf2 unwinder refactoring (switch from .debug_frame to .eh_frame)
  * Enable generic "cache-references" and "cache-misses" events in perf for ARC
- * ARCv2:
+ * ARCv2
    * IOC: Disable by default
    * Support 64-bit atomic ops
- * Platforms:
+ * Platforms
    * NPS400: Minor improvements
    * NSIM: Support perf events with interrupts
    * ZEBU: Add support of emulation platform
 
 ### 4.8
- * ARCv2:
+ * ARCv2
    * Support ABIv4
  * Platforms
    * VDK, NSIMOSCI: Enable ARC PGU
@@ -69,7 +69,7 @@
 ### 4.7
  * ARC Timers refactoring
  * Support for reserved memory defined by device tree
- * Platforms:
+ * Platforms
    * AXS10x: Add support of ARC PGU
    * NPS400: Add new platform
 
@@ -77,7 +77,7 @@
  * Enable LOCKDEP 
  * DMA: Support DMA to/from memory beyond 4Gb
  * PCI: Add support in ARC architecture
- * Platforms:
+ * Platforms
    * NSIMOSCI: Use NPS_ENET driver for Ethernet controller
 
 ### 4.5
