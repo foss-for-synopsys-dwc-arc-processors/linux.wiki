@@ -18,27 +18,32 @@
    * Prepare AXS103 for use of PAE40
 
 ### 4.12
- * ARCv2: chache: Implement regional operations
+ * ARCv2
+   * Implement regional operations for L1 data- and instruction caches
 
 ### 4.11
- * ARCv2: Save accumulator regs (r58, r59) if present
- * ARCv2: IDU INTC: Fixes and improvements
+ * ARCv2
+   * Save accumulator regs (r58, r59) if present
+   * IDU INTC: Fixes and improvements
  * Read CPU clock value from CLK driver
  * VDK: Add support of MMC and UIO
 
 ### 4.10
- * ARCompact: Fix unaligned access handler
- * ARCv2: MCIP (ARConnect): Clean-up
- * ARCv2: IOC: Re-enable by default
- * ARCv2: IOC: Fixes and improvements
- * ARCv2: Save user-space r30 on kernel entry
- * IRQ: Minor improvements
- * ARCompact: Accommodate 4-color aliased data cache
- * AXS10x: Enable ARC PGU as kernel module by default
- * ZEBU -> HAPS: Rename platform
- * NPS400: Support hardware scheduling
  * ARC: Move ARC Timers to clocksource
- * ARC: GFRC, RTC fixes and improvements
+ * IRQ: Minor improvements
+ * ARCompact
+   * Fix unaligned access handler
+   * Accommodate 4-color aliased data cache
+ * ARCv2
+   * Clean-up of MCIP (ARConnect) code
+   * Fixes and improvements for IO-Coherency
+   * Re-enable IO-Coherency by default
+   * Save user-space r30 on kernel entry
+   * GFRC, RTC fixes and improvements
+ * Platforms:
+   * AXS10X: Enable ARC PGU as kernel module by default
+   * NPS400: Support hardware scheduling
+   * Rename ZEBU platform to HAPS
 
 ### 4.9
  * IOC: Disable by default
