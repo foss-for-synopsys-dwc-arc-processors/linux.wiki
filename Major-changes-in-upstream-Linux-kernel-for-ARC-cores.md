@@ -2,18 +2,20 @@
  * MCIP (ARConnect): Minor improvements
 
 ### 4.15
- * Support ARC HS48 (MMUv5)
- * Perf clean-up and micro-optimizations
+ * Added support for ARC HS48 cores (MMUv5)
+ * Perf: Clean-up and micro-optimizations
  * HSDK: Switch DisplayLink driver from FBDEV to DRM version
 
 ### 4.14
- * HSDK: Added initial support
- * AXS10x: Switch to CLK driver
- * NPS400: Fixes and improvements
+ * Platforms
+   * HSDK: Added initial support
+   * AXS10x: Switch to CLK driver
+   * NPS400: Fixes and improvements
 
 ### 4.13
- * PAE40: Fixes
- * AXS10x: Prepare for PAE40
+ * PAE40
+   * Fixes
+   * Prepare AXS103 for use of PAE40
 
 ### 4.12
  * ARCv2: chache: Implement regional operations
