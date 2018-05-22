@@ -67,31 +67,37 @@
    * VDK, NSIMOSCI: Enable ARC PGU
 
 ### 4.7
- * NPS400: Add new platform
  * ARC Timers refactoring
- * AXS10x: Add support of ARC PGU
- * Add support for reserved memory defined by device tree
+ * Support for reserved memory defined by device tree
+ * Platforms:
+   * AXS10x: Add support of ARC PGU
+   * NPS400: Add new platform
 
 ### 4.6
  * Enable LOCKDEP 
  * DMA: Support DMA to/from memory beyond 4Gb
- * NSIMOSCI: Use NPS_ENET driver for Ethernet controller
- * PCI: Add support
+ * PCI: Add support in ARC architecture
+ * Platforms:
+   * NSIMOSCI: Use NPS_ENET driver for Ethernet controller
 
 ### 4.5
- * ARCv2: MCIP (ARConnect): IPI Cross-core interrupts fixes and improvements
- * ARCv2: Introduce MMU Super Page Size support (2 and 16MB)
  * DMA: Convert ARC to dma_map_ops
+ * ARCv2
+   * MCIP (ARConnect): IPI Cross-core interrupts fixes and improvements
+   * Introduce MMU Super Page Size support (2 and 16MB)
 
 ### 4.4
  * UNWINDER: Dwarf2 fixes and improvements
- * ARCv2: Add PAE40 support
- * ARCv2: Add HIGHMEM support
- * ARCv2: Add Transparent Huge Pages support
+ * ARCv2
+   * Add PAE40 support
+   * Add HIGHMEM support
+   * Add Transparent Huge Pages support
 
 ### 4.3
- * ARCv2: Improvements for perf (support of SMP, overflow IRQs, user-/kernel-mode selection)
- * ARCv2: Initial support of IO-Coherency
+ * ARCv2
+   * Improvements for perf (support of SMP, overflow IRQs, user-/kernel-mode selection)
+   * Initial support of IO-Coherency
 
 ### 4.2
- * Introduced initial port for ARCv2 ISA
+ * ARCv2
+   * Introduced initial port for ARCv2 ISA
