@@ -46,21 +46,25 @@
    * Rename ZEBU platform to HAPS
 
 ### 4.9
- * IOC: Disable by default
- * ARC: IRQ: Minor improvements
- * NPS400: Minor improvements
+ * IRQ: Minor improvements
  * DMA: Implement arch-specific dma_map_ops.mmap
- * NSIM: Support perf events with interrupts
- * ARC: Bootlog improvements
- * ARC: syscall for kernel-aasisted atomic operations
- * ARC: Dwarf2 unwinder refactoring (switch from .debug_frame to .eh_frame)
- * PERF: Enable generic "cache-references" and "cache-misses" events
- * ZEBU: Add support of emulation platform
- * ARCv2: Support 64-bit atomic ops
+ * Bootlog improvements
+ * Syscall for kernel-aasisted atomic operations
+ * Dwarf2 unwinder refactoring (switch from .debug_frame to .eh_frame)
+ * Enable generic "cache-references" and "cache-misses" events in perf for ARC
+ * ARCv2:
+   * IOC: Disable by default
+   * Support 64-bit atomic ops
+ * Platforms:
+   * NPS400: Minor improvements
+   * NSIM: Support perf events with interrupts
+   * ZEBU: Add support of emulation platform
 
 ### 4.8
- * ARC: Support ABIv4
- * VDK, NSIMOSCI: Enable ARC PGU
+ * ARCv2:
+   * Support ABIv4
+ * Platforms
+   * VDK, NSIMOSCI: Enable ARC PGU
 
 ### 4.7
  * NPS400: Add new platform
