@@ -6,7 +6,7 @@
  * Perf: Clean-up and micro-optimizations
  * HSDK: Switch DisplayLink driver from FBDEV to DRM version
 
-### 4.14
+### 4.14, LTS - projected EOL Jan, 2020
  * Platforms
    * HSDK: Added initial support
    * AXS10x: Switch to CLK driver
@@ -45,7 +45,7 @@
    * NPS400: Support hardware scheduling
    * Rename ZEBU platform to HAPS
 
-### 4.9
+### 4.9, LTS - projected EOL Jan, 2019
  * IRQ: Minor improvements
  * DMA: Implement arch-specific dma_map_ops.mmap
  * Bootlog improvements
@@ -86,7 +86,7 @@
    * MCIP (ARConnect): IPI Cross-core interrupts fixes and improvements
    * Introduce MMU Super Page Size support (2 and 16MB)
 
-### 4.4
+### 4.4, LTS - projected EOL Feb, 2022
  * UNWINDER: Dwarf2 fixes and improvements
  * ARCv2
    * Add PAE40 support
