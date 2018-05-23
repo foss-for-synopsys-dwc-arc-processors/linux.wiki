@@ -4,106 +4,107 @@ It is important to note that ARC-port of the Linux kernel is an essential part o
 
 Lengthy changelogs for entire source tree (not only ARC-related) could be found here: https://kernelnewbies.org/LinuxVersions. Given above note about ARC port we strongly recommend to take generic changes into account as serious as ARC-only changes.  
 
-### 4.16
- * MCIP (ARConnect): Minor improvements
+### Linux 4.16 ([changes](https://kernelnewbies.org/Linux_4.16))
+ * ARC: MCIP (ARConnect): Minor improvements
 
-### 4.15
- * Added support for ARC HS48 cores (MMUv5)
- * Perf: Clean-up and micro-optimizations
- * HSDK: Switch DisplayLink driver from FBDEV to DRM version
+### Linux 4.15 ([changes](https://kernelnewbies.org/Linux_4.15))
+ * ARC: Support for ARC HS48 cores (MMUv5)
+ * ARC: Perf: Clean-up and micro-optimizations
+ * ARC: Platforms
+   * HSDK: Switch DisplayLink driver from FBDEV to DRM version
 
-### 4.14, LTS - projected EOL Jan, 2020
- * Platforms
+### 4.14 ([changes](https://kernelnewbies.org/Linux_4.14)), LTS - projected EOL Jan, 2020, 
+ * ARC: Platforms
    * HSDK: Added initial support
    * AXS10x: Switch to CLK driver
    * NPS400: Fixes and improvements
 
-### 4.13
- * PAE40
+### Linux 4.13 ([changes](https://kernelnewbies.org/Linux_4.13))
+ * ARC: PAE40
    * Fixes
    * Prepare AXS103 for use of PAE40
 
-### 4.12
- * ARCv2
-   * Implement regional operations for L1 data- and instruction caches
+### Linux 4.12 ([changes](https://kernelnewbies.org/Linux_4.12))
+ * ARC: ARCv2: Implement regional operations for L1 data- and instruction caches
 
-### 4.11
- * ARCv2
+### Linux 4.11 ([changes](https://kernelnewbies.org/Linux_4.11))
+ * ARC: Read CPU clock value from CLK driver
+ * ARC: ARCv2
    * Save accumulator regs (r58, r59) if present
    * IDU INTC: Fixes and improvements
- * Read CPU clock value from CLK driver
- * VDK: Add support of MMC and UIO
+ * ARC: Platforms
+   * VDK: Add support of MMC and UIO
 
-### 4.10
+### Linux 4.10 ([changes](https://kernelnewbies.org/Linux_4.10))
  * ARC: Move ARC Timers to clocksource
- * IRQ: Minor improvements
- * ARCompact
+ * ARC: Minor improvements for IRQs
+ * ARC: ARCompact
    * Fix unaligned access handler
    * Accommodate 4-color aliased data cache
- * ARCv2
+ * ARC: ARCv2
    * Clean-up of MCIP (ARConnect) code
    * Fixes and improvements for IO-Coherency
    * Re-enable IO-Coherency by default
    * Save user-space r30 on kernel entry
    * GFRC, RTC fixes and improvements
- * Platforms
+ * ARC: Platforms
    * AXS10X: Enable ARC PGU as kernel module by default
    * NPS400: Support hardware scheduling
    * Rename ZEBU platform to HAPS
 
-### 4.9, LTS - projected EOL Jan, 2019
- * IRQ: Minor improvements
- * DMA: Implement arch-specific dma_map_ops.mmap
- * Bootlog improvements
- * Syscall for kernel-aasisted atomic operations
- * Dwarf2 unwinder refactoring (switch from .debug_frame to .eh_frame)
- * Enable generic "cache-references" and "cache-misses" events in perf for ARC
- * ARCv2
+### Linux 4.9 ([changes](https://kernelnewbies.org/Linux_4.9)), LTS - projected EOL Jan, 2019
+ * ARC: Minor improvements for IRQs
+ * ARC: Implement arch-specific dma_map_ops.mmap
+ * ARC: Bootlog improvements
+ * ARC: Syscall for kernel-aasisted atomic operations
+ * ARC: Dwarf2 unwinder refactoring (switch from .debug_frame to .eh_frame)
+ * ARC: Enable generic "cache-references" and "cache-misses" events in perf for ARC
+ * ARC: ARCv2
    * IOC: Disable by default
    * Support 64-bit atomic ops
- * Platforms
+ * ARC: Platforms
    * NPS400: Minor improvements
    * NSIM: Support perf events with interrupts
    * ZEBU: Add support of emulation platform
 
-### 4.8
- * ARCv2
-   * Support ABIv4
- * Platforms
+### Linux 4.8 ([changes](https://kernelnewbies.org/Linux_4.8))
+ * ARC: ARCv2
+   * Support ABIv4, look at [ARC Linux Syscall ABI Compatibility](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/ARC-Linux-Syscall-ABI-Compatibility) article for more details!
+ * ARC: Platforms
    * VDK, NSIMOSCI: Enable ARC PGU
 
-### 4.7
- * ARC Timers refactoring
- * Support for reserved memory defined by device tree
- * Platforms
+### Linux 4.7 ([changes](https://kernelnewbies.org/Linux_4.7))
+ * ARC: ARC built-in timers refactoring
+ * ARC: Support for reserved memory defined by device tree
+ * ARC: Platforms
    * AXS10x: Add support of ARC PGU
    * NPS400: Add new platform
 
-### 4.6
- * Enable LOCKDEP 
- * DMA: Support DMA to/from memory beyond 4Gb
- * PCI: Add support in ARC architecture
- * Platforms
+### Linux 4.6 ([changes](https://kernelnewbies.org/Linux_4.6))
+ * ARC: Enable LOCKDEP 
+ * ARC: DMA: Support DMA to/from memory beyond 4Gb
+ * ARC: PCI: Add support in ARC architecture
+ * ARC: Platforms
    * NSIMOSCI: Use NPS_ENET driver for Ethernet controller
 
-### 4.5
- * DMA: Convert ARC to dma_map_ops
- * ARCv2
+### Linux 4.5 ([changes](https://kernelnewbies.org/Linux_4.5))
+ * ARC: DMA: Convert to dma_map_ops
+ * ARC: ARCv2
    * MCIP (ARConnect): IPI Cross-core interrupts fixes and improvements
    * Introduce MMU Super Page Size support (2 and 16MB)
 
-### 4.4, LTS - projected EOL Feb, 2022
- * UNWINDER: Dwarf2 fixes and improvements
- * ARCv2
+### Linux 4.4 ([changes](https://kernelnewbies.org/Linux_4.4)), LTS - projected EOL Feb, 2022
+ * ARC: Dwarf2 fixes and improvements
+ * ARC: ARCv2
    * Add PAE40 support
    * Add HIGHMEM support
    * Add Transparent Huge Pages support
 
-### 4.3
- * ARCv2
+### Linux 4.3 ([changes](https://kernelnewbies.org/Linux_4.3))
+ * ARC: ARCv2
    * Improvements for perf (support of SMP, overflow IRQs, user-/kernel-mode selection)
    * Initial support of IO-Coherency
 
-### 4.2
- * ARCv2
-   * Introduced initial port for ARCv2 ISA
+### Linux 4.2 ([changes](https://kernelnewbies.org/Linux_4.2))
+ * ARC: ARCv2
+   * Introduce initial port for ARCv2 ISA
