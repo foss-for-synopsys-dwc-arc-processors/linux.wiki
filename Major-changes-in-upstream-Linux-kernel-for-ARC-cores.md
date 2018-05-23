@@ -13,7 +13,7 @@ Lengthy changelogs for entire source tree (not only ARC-related) could be found 
  * ARC: Platforms
    * HSDK: Switch DisplayLink driver from FBDEV to DRM version
 
-### 4.14 ([changes](https://kernelnewbies.org/Linux_4.14)), LTS - projected EOL Jan, 2020, 
+### Linux 4.14 ([changes](https://kernelnewbies.org/Linux_4.14)), LTS - projected EOL Jan, 2020, 
  * ARC: Platforms
    * HSDK: Added initial support
    * AXS10x: Switch to CLK driver
