@@ -1,3 +1,9 @@
+It is important to note that ARC-port of the Linux kernel is an essential part of upstream projects which means:
+ a) ARC port benefits from all the fixes and improvements that were done across the entire source tree like new device drivers, file-systems or even brand new subsystems, as well as fixes for existing code
+ b) All ARC-specific changes are introduced in new kernel releases and only fixes that conform to  so-called ["stable kernel" rules](https://www.kernel.org/doc/Documentation/process/stable-kernel-rules.rst) are back-ported to older kernel versions. That said major changes in existing ARC code or any new features we add in arch/arc/ won't ever be back-ported to upstream stable releases.
+
+Lengthy changelogs for entire source tree (not only ARC-related) could be found here: https://kernelnewbies.org/LinuxVersions. Given above note about ARC port we strongly recommend to take generic changes into account as serious as ARC-only changes.  
+
 ### 4.16
  * MCIP (ARConnect): Minor improvements
 
