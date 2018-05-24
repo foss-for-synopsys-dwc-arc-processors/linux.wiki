@@ -1,8 +1,9 @@
-It is important to note that ARC-port of the Linux kernel is an essential part of upstream projects which means:
- a) ARC port benefits from all the fixes and improvements that were done across the entire source tree like new device drivers, file-systems or even brand new subsystems, as well as fixes for existing code
- b) All ARC-specific changes are introduced in new kernel releases and only fixes that conform to  so-called ["stable kernel" rules](https://www.kernel.org/doc/Documentation/process/stable-kernel-rules.rst) are back-ported to older kernel versions. That said major changes in existing ARC code or any new features we add in arch/arc/ won't ever be back-ported to upstream stable releases.
+This page provides highlights of Linux kernel changes relevant to the ARC architecture, broken down by release. These include architecture specific as well as any generic code updates and any relevant driver updates.
 
-Lengthy changelogs for entire source tree (not only ARC-related) could be found here: https://kernelnewbies.org/LinuxVersions. Given above note about ARC port we strongly recommend to take generic changes into account as serious as ARC-only changes.  
+Lengthy changelogs per release for the entire source tree can be found here: https://kernelnewbies.org/LinuxVersions.
+
+Note: the ARC Linux port is developed and maintained with upstream first mindset. All of the new code and fixes are submitted to upstream kernel.org repository via pull requests to Linus. This model brings all the benefits from community review and feedback as well as sweeping cross-architecture and generic changes. We follow upstream practices including back-porting of patches. Only patches that conform to defined ["stable kernel" rules](https://www.kernel.org/doc/Documentation/process/stable-kernel-rules.rst) are back-ported to older kernel versions. Specifically, one consequence of backporting rules is that new features or new compiler support can't be back-ported to upstream stable kernels by ARC Linux developers.
+
 
 ### Linux 4.16 ([changes](https://kernelnewbies.org/Linux_4.16))
  * ARC: MCIP (ARConnect): Minor improvements
