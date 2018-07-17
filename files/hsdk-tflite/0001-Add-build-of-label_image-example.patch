@@ -1,4 +1,4 @@
-From c457be89b356864dc376e7d2eaea309818c2849c Mon Sep 17 00:00:00 2001
+From f47ca9dc9ecba4a8d48e284907df2f72d1033b4a Mon Sep 17 00:00:00 2001
 From: Evgeniy Didin <didin@synopsys.com>
 Date: Mon, 18 Jun 2018 16:01:58 +0300
 Subject: [PATCH] Add build of label_image example
@@ -9,9 +9,9 @@ Also add script for building lib and exmples for ARC boards.
 Signed-off-by: Evgeniy Didin <didin@synopsys.com>
 ---
  tensorflow/contrib/lite/Makefile                 | 24 +++++++++++++++++++++---
- tensorflow/contrib/lite/build_arc_lib.sh         | 19 +++++++++++++++++++
+ tensorflow/contrib/lite/build_arc_lib.sh         | 18 ++++++++++++++++++
  tensorflow/contrib/lite/download_dependencies.sh |  2 +-
- 3 files changed, 41 insertions(+), 4 deletions(-)
+ 3 files changed, 40 insertions(+), 4 deletions(-)
  create mode 100755 tensorflow/contrib/lite/build_arc_lib.sh
 
 diff --git a/tensorflow/contrib/lite/Makefile b/tensorflow/contrib/lite/Makefile
@@ -87,10 +87,10 @@ index cc8a8035d1..f5ec47ef60 100644
  	rm -rf $(MAKEFILE_DIR)/gen
 diff --git a/tensorflow/contrib/lite/build_arc_lib.sh b/tensorflow/contrib/lite/build_arc_lib.sh
 new file mode 100755
-index 0000000000..f3a4d5ab41
+index 0000000000..b490a74745
 --- /dev/null
 +++ b/tensorflow/contrib/lite/build_arc_lib.sh
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,18 @@
 +#!/bin/bash 
 +# Copyright 2017 The ARC. All Rights Reserved.
 +
@@ -98,7 +98,6 @@ index 0000000000..f3a4d5ab41
 +del=`grep -n 'byteswap.h' ./downloads/farmhash/src/farmhash.cc | cut -d':' -f 1`
 +if [ ! -z "$del"  ]
 +then
-+echo "$del"
 +sed  "$(( del-4 )),${del}d" ./downloads/farmhash/src/farmhash.cc > tmp
 +mv tmp ./downloads/farmhash/src/farmhash.cc
 +fi
@@ -109,7 +108,7 @@ index 0000000000..f3a4d5ab41
 +cd "$SCRIPT_DIR/../../.."
 +
 +#CC_ARC=<PATH-to-toolchain>/arc-linux-uclibc-
-+CC_PREFIX=$CC_ARC make -j 3 -f tensorflow/contrib/lite/Makefile
++CC_PREFIX=$CC_ARC make -j 30 -f tensorflow/contrib/lite/Makefile
 diff --git a/tensorflow/contrib/lite/download_dependencies.sh b/tensorflow/contrib/lite/download_dependencies.sh
 index 436c3e1d4c..13c5760b6b 100755
 --- a/tensorflow/contrib/lite/download_dependencies.sh
