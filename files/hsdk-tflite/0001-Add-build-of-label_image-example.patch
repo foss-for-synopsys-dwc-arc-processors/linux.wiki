@@ -1,0 +1,128 @@
+From c457be89b356864dc376e7d2eaea309818c2849c Mon Sep 17 00:00:00 2001
+From: Evgeniy Didin <didin@synopsys.com>
+Date: Mon, 18 Jun 2018 16:01:58 +0300
+Subject: [PATCH] Add build of label_image example
+
+This patch modifies Makefile, so label_image example is buidling with lib.
+Also add script for building lib and exmples for ARC boards.
+
+Signed-off-by: Evgeniy Didin <didin@synopsys.com>
+---
+ tensorflow/contrib/lite/Makefile                 | 24 +++++++++++++++++++++---
+ tensorflow/contrib/lite/build_arc_lib.sh         | 19 +++++++++++++++++++
+ tensorflow/contrib/lite/download_dependencies.sh |  2 +-
+ 3 files changed, 41 insertions(+), 4 deletions(-)
+ create mode 100755 tensorflow/contrib/lite/build_arc_lib.sh
+
+diff --git a/tensorflow/contrib/lite/Makefile b/tensorflow/contrib/lite/Makefile
+index cc8a8035d1..f5ec47ef60 100644
+--- a/tensorflow/contrib/lite/Makefile
++++ b/tensorflow/contrib/lite/Makefile
+@@ -43,16 +43,18 @@ INCLUDES := \
+ -I$(MAKEFILE_DIR)/downloads/neon_2_sse \
+ -I$(MAKEFILE_DIR)/downloads/farmhash/src \
+ -I$(MAKEFILE_DIR)/downloads/flatbuffers/include \
++-I$(MAKEFILE_DIR)/downloads/googletest/googlemock/include \
++-I$(MAKEFILE_DIR)/downloads/googletest/googletest/include \
+ -I$(GENDIR)
+ # This is at the end so any globally-installed frameworks like protobuf don't
+ # override local versions in the source tree.
+-INCLUDES += -I/usr/local/include
++
+ 
+ LIBS := \
+ -lstdc++ \
+ -lpthread \
+ -lm \
+--lz
++-latomic
+ 
+ # If we're on Linux, also link in the dl library.
+ ifeq ($(HOST_OS),LINUX)
+@@ -75,6 +77,15 @@ tensorflow/contrib/lite/examples/minimal/minimal.cc
+ MINIMAL_OBJS := $(addprefix $(OBJDIR), \
+ $(patsubst %.cc,%.o,$(patsubst %.c,%.o,$(MINIMAL_SRCS))))
+ 
++
++LABLE_PATH := $(BINDIR)label_image
++
++LABLE_SRCS := \
++tensorflow/contrib/lite/examples/label_image/label_image.cc \
++tensorflow/contrib/lite/examples/label_image/bitmap_helpers.cc # tensorflow/contrib/lite/examples/label_image/label_image_test.cc
++LABLE_OBJS := $(addprefix $(OBJDIR), \
++$(patsubst %.cc,%.o,$(patsubst %.c,%.o,$(LABLE_SRCS))))
++
+ # What sources we want to compile, must be kept in sync with the main Bazel
+ # build files.
+ 
+@@ -99,6 +110,7 @@ $(wildcard tensorflow/contrib/lite/*/*test.cc) \
+ $(wildcard tensorflow/contrib/lite/*/*/*test.cc) \
+ $(wildcard tensorflow/contrib/lite/*/*/*/*test.cc) \
+ $(wildcard tensorflow/contrib/lite/kernels/test_util.cc) \
++$(LABLE_SRCS) \
+ $(MINIMAL_SRCS)
+ # Filter out all the excluded files.
+ TF_LITE_CC_SRCS := $(filter-out $(CORE_CC_EXCLUDE_SRCS), $(CORE_CC_ALL_SRCS))
+@@ -118,7 +130,7 @@ $(OBJDIR)%.o: %.c
+ 	$(CC) $(CCFLAGS) $(INCLUDES) -c $< -o $@
+ 
+ # The target that's compiled if there's no command-line arguments.
+-all: $(LIB_PATH)  $(MINIMAL_PATH)
++all: $(LIB_PATH)  $(MINIMAL_PATH) $(LABLE_PATH)
+ 
+ # Gathers together all the objects we've compiled into a single '.a' archive.
+ $(LIB_PATH): $(LIB_OBJS)
+@@ -131,6 +143,12 @@ $(MINIMAL_PATH): $(MINIMAL_OBJS) $(LIB_PATH)
+ 	-o $(MINIMAL_PATH) $(MINIMAL_OBJS) \
+ 	$(LIBFLAGS) $(LIB_PATH) $(LDFLAGS) $(LIBS)
+ 
++$(LABLE_PATH): $(LABLE_OBJS) $(LIB_PATH)
++	@mkdir -p $(dir $@)
++	$(CXX) $(CXXFLAGS) $(INCLUDES) \
++	-o $(LABLE_PATH) $(LABLE_OBJS) \
++	$(LIBFLAGS) $(LIB_PATH) $(LDFLAGS) $(LIBS)
++
+ # Gets rid of all generated files.
+ clean:
+ 	rm -rf $(MAKEFILE_DIR)/gen
+diff --git a/tensorflow/contrib/lite/build_arc_lib.sh b/tensorflow/contrib/lite/build_arc_lib.sh
+new file mode 100755
+index 0000000000..f3a4d5ab41
+--- /dev/null
++++ b/tensorflow/contrib/lite/build_arc_lib.sh
+@@ -0,0 +1,19 @@
++#!/bin/bash 
++# Copyright 2017 The ARC. All Rights Reserved.
++
++# Removing #undef bswap_32/64 in farmhash which causes build failures  
++del=`grep -n 'byteswap.h' ./downloads/farmhash/src/farmhash.cc | cut -d':' -f 1`
++if [ ! -z "$del"  ]
++then
++echo "$del"
++sed  "$(( del-4 )),${del}d" ./downloads/farmhash/src/farmhash.cc > tmp
++mv tmp ./downloads/farmhash/src/farmhash.cc
++fi
++
++set -e
++
++SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++cd "$SCRIPT_DIR/../../.."
++
++#CC_ARC=<PATH-to-toolchain>/arc-linux-uclibc-
++CC_PREFIX=$CC_ARC make -j 3 -f tensorflow/contrib/lite/Makefile
+diff --git a/tensorflow/contrib/lite/download_dependencies.sh b/tensorflow/contrib/lite/download_dependencies.sh
+index 436c3e1d4c..13c5760b6b 100755
+--- a/tensorflow/contrib/lite/download_dependencies.sh
++++ b/tensorflow/contrib/lite/download_dependencies.sh
+@@ -37,7 +37,7 @@ GOOGLETEST_URL="https://github.com/google/googletest/archive/release-1.8.0.tar.g
+ ABSL_URL="$(grep -o 'https://github.com/abseil/abseil-cpp/.*tar.gz' "${BZL_FILE_PATH}" | head -n1)"
+ NEON_2_SSE_URL="https://github.com/intel/ARM_NEON_2_x86_SSE/archive/master.zip"
+ FARMHASH_URL="https://mirror.bazel.build/github.com/google/farmhash/archive/816a4ae622e964763ca0862d9dbd19324a1eaf45.tar.gz"
+-FLATBUFFERS_URL="https://github.com/google/flatbuffers/archive/master.zip"
++FLATBUFFERS_URL="https://github.com/google/flatbuffers/archive/v1.9.0.zip"
+ FFT2D_URL="https://mirror.bazel.build/www.kurims.kyoto-u.ac.jp/~ooura/fft.tgz"
+ 
+ # TODO(petewarden): Some new code in Eigen triggers a clang bug with iOS arm64,
+-- 
+2.16.2
+
