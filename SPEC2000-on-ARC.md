@@ -19,10 +19,6 @@ Table of Contents
       * [Run SPEC](#run-spec)
          * [Build and run all integer benchmarks](#build-and-run-all-integer-benchmarks)
          * [Re-run benchmarks keeping everything previously built](#re-run-benchmarks-keeping-everything-previously-built)
-   * [ARC Linux Documentation](#arc-linux-documentation)
-   * [Building Linux](#building-linux)
-   * [Running Linux](#running-linux)
-   * [Debugging Linux](#debugging-linux)
 
 # Prerequisites
 
