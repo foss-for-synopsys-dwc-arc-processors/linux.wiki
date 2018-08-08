@@ -97,38 +97,42 @@ Now we're ready to start a target board and do all the rest right on target.
 
 # Actions on target
 
-1. Add native tools' `bin` folder to `PATH` environment variable:
-   ```
-   export PATH=/opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/bin/:$PATH
-   ```
+## Prepare environment
 
-2. Create a symlink from native GCC to CC (Perl configuration scripts looks strictly for `cc`):
-   ```
-   cd /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/bin/
-   ln -s gcc cc
-   ```
-3. Create a symlink from native tools' `include` folder to `/usr/local/include`
-   ```
-   ln -s /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/ /usr/local
-   ```
-   This is requires because Perl's Errno module tries to find `errno.h` only in `/usr/include` or `/usr/local/include` (see https://perl5.git.perl.org/perl.git/blob/HEAD:/ext/Errno/Errno_pm.PL).
+### Add native tools' `bin` folder to `PATH` environment variable:
+```
+export PATH=/opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/bin/:$PATH
+```
 
-4. Build SPEC tools
-   ```
-   cd /spec2000/tools/src
-   ./buildtools
-   ```
-5. Run SPEC.
-   This will first build benchmarks an then execute them
-   ```
-   cd /spec2000
-   . ./shrc
-   runspec --config linux-arc-gcc.cfg int
-   ```
-   Note Busybox has no `source` applet so we use `.` instead.
+### Create a symlink from native GCC to CC (Perl configuration scripts looks strictly for `cc`):
+```
+cd /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/bin/
+ln -s gcc cc
+```
+### Create a symlink from native tools' `include` folder to `/usr/local/include`
+```
+ln -s /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/ /usr/local
+```
+This is requires because Perl's Errno module tries to find `errno.h` only in `/usr/include` or `/usr/local/include` (see https://perl5.git.perl.org/perl.git/blob/HEAD:/ext/Errno/Errno_pm.PL).
 
-6. Rerun SPEC keeping eveything built
-   ```
-   runspec --config linux-arc-gcc.cfg --make_no_clobber int 
-   ```
+## Build SPEC tools
+```
+cd /spec2000/tools/src
+./buildtools
+```
+
+## Run SPEC
+
+### Build and run all integer benchmarks
+```
+cd /spec2000
+. ./shrc
+runspec --config linux-arc-gcc.cfg int
+```
+Note Busybox has no `source` applet so we use `.` instead.
+
+### Re-run benchmarks keeping everything previously built
+```
+runspec --config linux-arc-gcc.cfg --make_no_clobber int 
+```
    Otherwise all previously produced binaries will be nuked and we'll start over from scratch.
