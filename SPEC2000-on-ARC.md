@@ -124,13 +124,18 @@ cd /spec2000/tools/src
 
 ## Run SPEC
 
-### Build and run all integer benchmarks
+### Prepare SPEC environment
 ```
 cd /spec2000
 . ./shrc
-runspec --config linux-arc-gcc.cfg --iterations 1 --noreportable int
 ```
 Note Busybox has no `source` applet so we use `.` instead.
+
+### Build and run all integer benchmarks
+```
+runspec --config linux-arc-gcc.cfg --iterations 1 --noreportable int
+```
+Note `--iterations 1` instructs SPEC to run all benchmarks once.
 
 ### Re-run benchmarks keeping everything previously built
 ```
