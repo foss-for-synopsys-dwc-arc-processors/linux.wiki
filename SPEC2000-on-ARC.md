@@ -97,30 +97,38 @@ Now we're ready to start a target board and do all the rest right on target.
 
 # Actions on target
 
-1. Make native tools available for a target, i.e. copy it over to target's `/opt`
-2. Create a smlink from native GCC to CC (Perl configuration scripts looks strictly for `cc`):
+1. Add native tools' `bin` folder to `PATH` environment variable:
+   ```
+   export PATH=/opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/bin/:$PATH
+   ```
+
+2. Create a symlink from native GCC to CC (Perl configuration scripts looks strictly for `cc`):
    ```
    cd /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/bin/
    ln -s gcc cc
    ```
-3. Perl's Errno module tries to find `errno.h` only in `/usr/include` or `/usr/local/include` (see https://perl5.git.perl.org/perl.git/blob/HEAD:/ext/Errno/Errno_pm.PL), satisfy this requirement with symlink this way:
+3. Create a symlink from native tools' `include` folder to `/usr/local/include`
    ```
    ln -s /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/ /usr/local
    ```
-4. Build SPEC tools:
+   This is requires because Perl's Errno module tries to find `errno.h` only in `/usr/include` or `/usr/local/include` (see https://perl5.git.perl.org/perl.git/blob/HEAD:/ext/Errno/Errno_pm.PL).
+
+4. Build SPEC tools
    ```
-   cd tools/src
+   cd /spec2000/tools/src
    ./buildtools
    ```
-5. Run SPEC. This will first build benchmarks an then execute them:
+5. Run SPEC.
+   This will first build benchmarks an then execute them
    ```
+   cd /spec2000
    . ./shrc
-   runspec --config linux-arc-gcc.cfg --reportable int
+   runspec --config linux-arc-gcc.cfg int
    ```
    Note Busybox has no `source` applet so we use `.` instead.
 
 6. Rerun SPEC keeping eveything built
    ```
-   runspec --config linux-arc-gcc.cfg --reportable int --make_no_clobber
+   runspec --config linux-arc-gcc.cfg --make_no_clobber int 
    ```
    Otherwise all previously produced binaries will be nuked and we'll start over from scratch.
