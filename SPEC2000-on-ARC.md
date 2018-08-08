@@ -71,7 +71,10 @@ BR2_PACKAGE_HOST_MTOOLS=y
 
 ### Deploy resulting `sdcard.img` on SD-card
 
- * On Linux hosts, use `dd` command as follows: `sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M`
+ * On Linux hosts, use `dd` command as follows:
+   ```
+   sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M
+   ```
  * On Windows hosts, use `Win32 Disk Imager` utility, available here: https://sourceforge.net/projects/win32diskimager/
 
 # Actions on target
