@@ -74,7 +74,7 @@ BR2_PACKAGE_HOST_MTOOLS=y
    ```
    sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M
    ```
- * On Windows hosts, use `Win32 Disk Imager` utility, available here: https://sourceforge.net/projects/win32diskimager/
+ * On Windows hosts, use **Win32 Disk Imager** utility, available here: https://sourceforge.net/projects/win32diskimager/
 
 ### Resize Ext partition of SD-card
 Buildroot prepares SD-card image of the smallest size possible and for that creates partitions of sizes exactly matching contents to be put there by Buildroot. But since more contents need to be installed on the same SD-card it's required to resize the second (`ext`) partition of SD-card.
@@ -112,7 +112,8 @@ This is required because Perl configuration scripts looks strictly for `cc`.
 
 ### Create a symlink to /usr/local/include
 ```
-ln -s /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/ /usr/local
+mkdir /usr/local
+ln -s /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/include /usr/local/include
 ```
 This is requires because Perl's Errno module tries to find `errno.h` only in `/usr/include` or `/usr/local/include` (see https://perl5.git.perl.org/perl.git/blob/HEAD:/ext/Errno/Errno_pm.PL).
 
