@@ -1,7 +1,6 @@
 Table of Contents
 =================
 
-   * [Table of Contents](#table-of-contents)
    * [Prerequisites](#prerequisites)
       * [Prepare SD-card image](#prepare-sd-card-image)
          * [Accommodate pre-built native tools configuration specifics](#accommodate-pre-built-native-tools-configuration-specifics)
@@ -14,11 +13,13 @@ Table of Contents
       * [Prepare environment](#prepare-environment)
          * [Add native tools' bin folder to <code>PATH</code> environment variable:](#add-native-tools-bin-folder-to-path-environment-variable)
          * [Create a symlink from native GCC to CC](#create-a-symlink-from-native-gcc-to-cc)
-         * [Create a symlink from native tools' include folder to <code>/usr/local/include</code>](#create-a-symlink-from-native-tools-include-folder-to-usrlocalinclude)
+         * [Create a symlink to /usr/local/include](#create-a-symlink-to-usrlocalinclude)
       * [Build SPEC tools](#build-spec-tools)
       * [Run SPEC](#run-spec)
          * [Build and run all integer benchmarks](#build-and-run-all-integer-benchmarks)
          * [Re-run benchmarks keeping everything previously built](#re-run-benchmarks-keeping-everything-previously-built)
+   * [ARC Linux Documentation](#arc-linux-documentation)
+
 
 # Prerequisites
 
