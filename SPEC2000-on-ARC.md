@@ -132,7 +132,7 @@ ln -s gcc cc
 ```
 This is required because Perl configuration scripts looks strictly for `cc`.
 
-### Create a symlink from native tools' `include` folder to `/usr/local/include`
+### Create a symlink to /usr/local/include
 ```
 ln -s /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/ /usr/local
 ```
