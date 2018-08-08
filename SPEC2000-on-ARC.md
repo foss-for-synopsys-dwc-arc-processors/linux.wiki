@@ -1,32 +1,3 @@
-# Actions on target
-
-1. Make native tools available for a target, i.e. copy it over to target's `/opt`
-2. Create a smlink from native GCC to CC (Perl configuration scripts looks strictly for `cc`):
-   ```
-   cd /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/bin/
-   ln -s gcc cc
-   ```
-3. Perl's Errno module tries to find `errno.h` only in `/usr/include` or `/usr/local/include` (see https://perl5.git.perl.org/perl.git/blob/HEAD:/ext/Errno/Errno_pm.PL), satisfy this requirement with symlink this way:
-   ```
-   ln -s /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/ /usr/local
-   ```
-4. Build SPEC tools:
-   ```
-   cd tools/src
-   ./buildtools
-   ```
-5. Run SPEC. This will first build benchmarks an then execute them:
-   ```
-   . ./shrc
-   runspec --config linux-arc-gcc.cfg --reportable int
-   ```
-   Note Busybox has no `source` applet so we use `.` instead.
-
-6. Rerun SPEC keeping eveything built
-   ```
-   runspec --config linux-arc-gcc.cfg --reportable int --make_no_clobber
-   ```
-   Otherwise all previously produced binaries will be nuked and we'll start over from scratch.
 
 # Prerequisites
 
@@ -52,7 +23,9 @@ index 7de9219873..da2605cb24 100644
  else
 ```
 
-Buildroot defconfig used for building initial SD-card image:
+### Configure and build SD-card image with Buildroot
+
+Use the most recent Buildroot release and the following defconfig:
 ```
 BR2_arcle=y
 BR2_archs38=y
@@ -95,3 +68,38 @@ BR2_PACKAGE_HOST_DOSFSTOOLS=y
 BR2_PACKAGE_HOST_GENIMAGE=y
 BR2_PACKAGE_HOST_MTOOLS=y
 ```
+
+### Deploy resulting `sdcard.img` on SD-card
+
+ * On Linux hosts, use `dd` command as follows: `sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M`
+ * On Windows hosts, use `Win32 Disk Imager` utility, available here: https://sourceforge.net/projects/win32diskimager/
+
+# Actions on target
+
+1. Make native tools available for a target, i.e. copy it over to target's `/opt`
+2. Create a smlink from native GCC to CC (Perl configuration scripts looks strictly for `cc`):
+   ```
+   cd /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/bin/
+   ln -s gcc cc
+   ```
+3. Perl's Errno module tries to find `errno.h` only in `/usr/include` or `/usr/local/include` (see https://perl5.git.perl.org/perl.git/blob/HEAD:/ext/Errno/Errno_pm.PL), satisfy this requirement with symlink this way:
+   ```
+   ln -s /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/ /usr/local
+   ```
+4. Build SPEC tools:
+   ```
+   cd tools/src
+   ./buildtools
+   ```
+5. Run SPEC. This will first build benchmarks an then execute them:
+   ```
+   . ./shrc
+   runspec --config linux-arc-gcc.cfg --reportable int
+   ```
+   Note Busybox has no `source` applet so we use `.` instead.
+
+6. Rerun SPEC keeping eveything built
+   ```
+   runspec --config linux-arc-gcc.cfg --reportable int --make_no_clobber
+   ```
+   Otherwise all previously produced binaries will be nuked and we'll start over from scratch.
