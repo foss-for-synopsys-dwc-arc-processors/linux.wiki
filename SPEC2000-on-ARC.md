@@ -1,3 +1,27 @@
+Table of Contents
+=================
+
+   * [Prerequisites](#prerequisites)
+      * [Prepare SD-card image](#prepare-sd-card-image)
+         * [Accommodate pre-built native tools configuration specifics](#accommodate-pre-built-native-tools-configuration-specifics)
+         * [Configure and build SD-card image with Buildroot](#configure-and-build-sd-card-image-with-buildroot)
+         * [Deploy resulting sdcard.img on SD-card](#deploy-resulting-sdcardimg-on-sd-card)
+         * [Resize Ext partition of SD-card](#resize-ext-partition-of-sd-card)
+         * [Install native toolchain](#install-native-toolchain)
+         * [Install SPEC2000 sources](#install-spec2000-sources)
+   * [Actions on target](#actions-on-target)
+      * [Prepare environment](#prepare-environment)
+         * [Add native tools' bin folder to <code>PATH</code> environment variable:](#add-native-tools-bin-folder-to-path-environment-variable)
+         * [Create a symlink from native GCC to CC (Perl configuration scripts looks strictly for cc):](#create-a-symlink-from-native-gcc-to-cc-perl-configuration-scripts-looks-strictly-for-cc)
+         * [Create a symlink from native tools' include folder to <code>/usr/local/include</code>](#create-a-symlink-from-native-tools-include-folder-to-usrlocalinclude)
+      * [Build SPEC tools](#build-spec-tools)
+      * [Run SPEC](#run-spec)
+         * [Build and run all integer benchmarks](#build-and-run-all-integer-benchmarks)
+         * [Re-run benchmarks keeping everything previously built](#re-run-benchmarks-keeping-everything-previously-built)
+   * [ARC Linux Documentation](#arc-linux-documentation)
+   * [Building Linux](#building-linux)
+   * [Running Linux](#running-linux)
+   * [Debugging Linux](#debugging-linux)
 
 # Prerequisites
 
