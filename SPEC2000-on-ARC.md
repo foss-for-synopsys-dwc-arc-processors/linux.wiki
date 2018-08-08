@@ -128,11 +128,13 @@ Now we're ready to start a target board and do all the rest right on target.
 export PATH=/opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/bin/:$PATH
 ```
 
-### Create a symlink from native GCC to CC (Perl configuration scripts looks strictly for `cc`):
+### Create a symlink from native GCC to CC
 ```
 cd /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/bin/
 ln -s gcc cc
 ```
+This is required because Perl configuration scripts looks strictly for `cc`.
+
 ### Create a symlink from native tools' `include` folder to `/usr/local/include`
 ```
 ln -s /opt/arc_gnu_2018.03_prebuilt_uclibc_le_archs_native_install/ /usr/local
