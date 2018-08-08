@@ -128,12 +128,18 @@ cd /spec2000/tools/src
 ```
 cd /spec2000
 . ./shrc
-runspec --config linux-arc-gcc.cfg int
+runspec --config linux-arc-gcc.cfg --iterations 1 --noreportable int
 ```
 Note Busybox has no `source` applet so we use `.` instead.
 
 ### Re-run benchmarks keeping everything previously built
 ```
-runspec --config linux-arc-gcc.cfg --make_no_clobber int 
+runspec --config linux-arc-gcc.cfg --iterations 1 --noreportable --make_no_clobber int 
 ```
-   Otherwise all previously produced binaries will be nuked and we'll start over from scratch.
+Otherwise all previously produced binaries will be nuked and we'll start over from scratch.
+
+### Generate reportable results
+```
+runspec --config linux-arc-gcc.cfg --reportable int
+```
+This will force rebuild all benchmarks from scratch and run each benchmark 3 times in a row.
