@@ -124,6 +124,8 @@ cd /spec2000/tools/src
 
 ## Run SPEC
 
+Many command-line options and configuration tricks are explained in `docs/runspec.txt` document that's distributed as a part of SPEC2000 sources.
+
 ### Prepare SPEC environment
 ```
 cd /spec2000
