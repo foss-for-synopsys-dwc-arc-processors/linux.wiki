@@ -1,6 +1,7 @@
 Table of Contents
 =================
 
+   * [Table of Contents](#table-of-contents)
    * [Prerequisites](#prerequisites)
       * [Prepare SD-card image](#prepare-sd-card-image)
          * [Accommodate pre-built native tools configuration specifics](#accommodate-pre-built-native-tools-configuration-specifics)
@@ -12,7 +13,7 @@ Table of Contents
    * [Actions on target](#actions-on-target)
       * [Prepare environment](#prepare-environment)
          * [Add native tools' bin folder to <code>PATH</code> environment variable:](#add-native-tools-bin-folder-to-path-environment-variable)
-         * [Create a symlink from native GCC to CC (Perl configuration scripts looks strictly for cc):](#create-a-symlink-from-native-gcc-to-cc-perl-configuration-scripts-looks-strictly-for-cc)
+         * [Create a symlink from native GCC to CC](#create-a-symlink-from-native-gcc-to-cc)
          * [Create a symlink from native tools' include folder to <code>/usr/local/include</code>](#create-a-symlink-from-native-tools-include-folder-to-usrlocalinclude)
       * [Build SPEC tools](#build-spec-tools)
       * [Run SPEC](#run-spec)
