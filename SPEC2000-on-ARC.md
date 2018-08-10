@@ -139,6 +139,7 @@ Note Busybox has no `source` applet so we use `.` instead.
 runspec --config linux-arc-gcc.cfg --iterations 1 --noreportable -I int
 ```
 Note `--iterations 1` instructs SPEC to run all benchmarks once.
+
 Put `-I` flag to ignore failed tests.
 
 ### Re-run benchmarks keeping everything previously built
