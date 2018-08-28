@@ -6,7 +6,7 @@ Note! In case if there is no `0001-Fix-obsolete-ARC-asm-constraints.patch` file 
 After that it will be necessary to build first cross toolchain and secondly native toolchain.
 
 ## Building cross toolchain
-In some work-flow directory create file "defconfig" and put next line into that:
+In some work-flow directory create file `defconfig` and put next line into that:
 ```
 CT_PREFIX_DIR="${PWD}/cross_toolchain"
 CT_ARCH_ARC=y
