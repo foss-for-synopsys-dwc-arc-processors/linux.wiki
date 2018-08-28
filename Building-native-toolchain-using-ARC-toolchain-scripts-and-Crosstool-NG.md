@@ -1,7 +1,7 @@
 # Crosstool-NG way.
 Following the instructions provided by https://crosstool-ng.github.io/docs/install/ download and install Crosstool-ng on your machine.
 
-Note! In case if there is no 0001-Fix-obsolete-ARC-asm-constraints.patch file in packages/mpfr/4.0.1/ build of native toolchain will fail. To prevent errors download patch file from https://git.busybox.net/buildroot/tree/package/mpfr/0001-Fix-obsolete-ARC-asm-constraints.patch and place it into packages/mpfr/4.0.1/ directory. Than repeat Crosstool-ng installing steps starting with ```./bootstrap``` command. 
+Note! In case if there is no `0001-Fix-obsolete-ARC-asm-constraints.patch` file in `packages/mpfr/4.0.1/` build of native toolchain will fail. To prevent errors download patch file from https://git.busybox.net/buildroot/tree/package/mpfr/0001-Fix-obsolete-ARC-asm-constraints.patch and put it into `packages/mpfr/4.0.1/` directory. Than repeat Crosstool-ng installing steps starting with ```./bootstrap``` command. 
  
 After that it will be necessary to build first cross toolchain and secondly native toolchain.
 ## Building cross toolchain
