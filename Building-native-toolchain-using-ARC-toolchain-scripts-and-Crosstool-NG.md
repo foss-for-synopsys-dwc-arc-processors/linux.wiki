@@ -29,7 +29,7 @@ After build of cross toolchain was done remove any available arc_gnu toolchains 
 export PATH=$PATH:${PWD}/cross_toolchain/bin
 ```
 ## Building native toolchain
-In some work-flow directory create file "defconfig" and put next line into that:
+In some work-flow directory create file `defconfig` and put next line into that:
 ```
 CT_PREFIX_DIR="${PWD}/NATIVE"
 CT_ARCH_ARC=y
