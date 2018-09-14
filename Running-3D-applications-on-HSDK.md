@@ -25,28 +25,28 @@ export MESA_LOADER_DRIVER_OVERRIDE=imx-drm
 #### With X11 back-end:
 ```
 export DISPLAY=:0
-X&
-weston&
+X &
+weston &
 ```
 
 #### With FBDEV back-end:
 ```
-weston --backend=fbdev-backend.so --tty=63&
+weston --backend=fbdev-backend.so --tty=63 &
 ```
 
 #### With DRM back-end via GPU:
 ```
-weston --backend=drm-backend.so --tty=63&
+weston --backend=drm-backend.so --tty=63 &
 ```
 
 #### With DRM back-end via software renderer:
 ```
 export MESA_LOADER_DRIVER_OVERRIDE=kms_swrast
-weston --backend=drm-backend.so --tty=63
+weston --backend=drm-backend.so --tty=63 &
 
 or use Pixman SW renderer:
 
-weston --backend=drm-backend.so --tty=63 --use-pixman
+weston --backend=drm-backend.so --tty=63 --use-pixman &
 ```
 
 In graphical terminal window execute:
