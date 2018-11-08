@@ -74,7 +74,7 @@ mdb -pset=2 -psetname=core1 -digilent -prop=download=2 output/images/vmlinux
 mdb -multifiles=core0,core1 -run -cl
 ```
 
-As an alternative to MDB for downloading elf to AXS103 it's possible to use OpenOCD and Digilent HS1/HS2 probe - more information on how to do it avaialble in this article: [AXS10x and OpenOCD](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/AXS10x-and-OpenOCD).
+As an alternative to MDB for downloading elf to AXS103 it's possible to use OpenOCD and Digilent HS1/HS2 probe - more information on how to do it avaialble in this article: [AXS10x and OpenOCD](https://embarc.org/toolchain/baremetal/openocd-axs.html).
 
 At this point the following log messages should appear in the console:
 ```
