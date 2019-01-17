@@ -87,42 +87,45 @@ $ tar -Jxf linux-4.20.3.tar.xz ; cd linux-4.20.3
 Note that the initramfs extracted in step [Prebuilt Busybox-based root file sysystem](#prebuilt-busybox-based-root-file-sysystem) and kernel source need to be at same directory hierarchy.
 
 ### Configure Linux kernel
-Configure Linux kernel for one of the many supported ARC platforms / target systems.
-  For each supported platform, ARC Linux contains a "defconfig" which configures the kernel appropriately: preselects the right ISA, Processor, Device Tree, relevant device drivers etc.<br>
-       nSIM (HS38)       : `$ make ARCH=arc nsim_hs_defconfig`<br>
-       nSIM (ARC770)     : `$ make ARCH=arc nsim_700_defconfig`<br>
-       AXS103 SDP        : `$ make ARCH=arc axs103_smp_defconfig`<br>
-       AXS101 SDP        : `$ make ARCH=arc axs101_defconfig`<br>
-       OSCI VP for HS38  : `$ make ARCH=arc nsimosci_hs_defconfig`<br>
-       OSCI VP for HS38x2: `$ make ARCH=arc nsimosci_hs_smp_defconfig`<br>
-       OSCI VP for ARC770: `$ make ARCH=arc nsimosci_defconfig`<br>
-       HAPS/ZeBu for HS38: `$ make ARCH=arc zebu_hs_defconfig`<br>
-       HAPS/ZeBu for HS38x2: `$ make ARCH=arc zebu_hs_smp_defconfig`<br>
 
-Note that starting 4.10 kernel onwards, the HAPS/Zebu defconfigs have been renamed to haps_hs_* instead of zebu_hs_*
+Before compiling the kernel it's required to configure it for a particular board.
+For each supported platform, ARC Linux contains a "defconfig" which configures the kernel appropriately: preselects the right ISA, Processor, Device Tree, relevant device drivers etc.
 
-(4). **Build** the kernel image for standalone nSIM (nsim_hs_defconfig)
+ * nSIM (HS38): `$ make ARCH=arc nsim_hs_defconfig`<br>
+ * nSIM (ARC770): `$ make ARCH=arc nsim_700_defconfig`<br>
+ * AXS103 SDP: `$ make ARCH=arc axs103_smp_defconfig`<br>
+ * AXS101 SDP: `$ make ARCH=arc axs101_defconfig`<br>
+ * HAPS/ZeBu for HS38: `$ make ARCH=arc zebu_hs_defconfig`<br>
+ * HAPS/ZeBu for HS38x2: `$ make ARCH=arc zebu_hs_smp_defconfig`<br>
+
+Note that starting 4.10 kernel onwards, the HAPS/Zebu defconfigs have been renamed to `haps_hs_`* instead of `zebu_hs_`*
+
+### Build the kernel image
+
+Here we're building kernel image for standalone nSIM (`nsim_hs_defconfig`)
 
 ```bash
-$ make ARCH=arc -j
+$ make ARCH=arc CROSS_COMPILE=arc-linux-
 ```
-The kernel binary vmlinux is generated
+The kernel binary `vmlinux` is generated.
 
-(5). **Run** Linux with nSIM
+### Run Linux with nSIM
 
 ```bash
 $ nsimdrv -tcf=$NSIM_HOME/etc/tcf/templates/hs38_full.tcf -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24 vmlinux
 ```
-Without using tcf file, full set of toggles need to be passed to nsimdrv
+Without using .tcf file, full set of toggles need to be passed to `nsimdrv`
 
 ```bash
 $ nsimdrv -prop=nsim_isa_family=av2hs -prop=nsim_isa_core=1 -prop=chipid=0xffff -prop=nsim_isa_atomic_option=1 -prop=nsim_isa_ll64_option=1 -prop=nsim_mmu=4 -prop=mmu_pagesize=8192 -prop=mmu_super_pagesize=2097152 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 -prop=icache=32768,64,4,0 -prop=dcache=16384,64,2,0 -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_div_rem_option=1 -prop=nsim_isa_mpy_option=9 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_isa_number_of_interrupts=32 -prop=nsim_isa_number_of_external_interrupts=32 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 -prop=nsim_isa_pct_interrupt=1 -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24 -prop=nsim_isa_aps_feature=1 -prop=nsim_isa_num_actionpoints=4 vmlinux
 ```
 
-# (D) Troubleshooting
+# Troubleshooting
 
- 1. On SNPS Farm Machines, default versions of make or git might not work<br>
-/depot/git-1.8.4.3/bin/git<br>
-/depot/make-3.82.bin/make
+ 1. On SNPS Farm Machines, default versions of make or git might not work, work-around that by loading corresponding `module`:
+  ```
+  module load git
+  module load gmake/3.81
+  ```
 
  2. Trouble accessing github
