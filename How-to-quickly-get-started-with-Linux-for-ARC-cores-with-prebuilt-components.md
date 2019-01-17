@@ -61,23 +61,30 @@ Prebuilt toolchains can be downloaded from our [GitHub toolchain releases](https
 
 # Building ARC Linux kernel
 
- (1). Downloading/building kernel might require some **additional host packages** (git, make, ncurses-devel...) to be installed on Host machine. This might vary for your host distro (RedHat or Debian etc)
+## Get sources
+Downloading/building kernel might require some **additional host packages** (`git`, `make`, `ncurses-devel` etc) to be installed on host machine. This might vary for your host Linux distribution (RedHat or Debian etc)
 
- (2). **Downloading ARC Linux** kernel sources
 ARC Linux is supported in upstream kernel repository maintained by Linus Torvalds (https://www.kernel.org/). As of August 2015 (v4.2 release), supports both ARC700 as well as ARC HS38x cores.
 
-  * Using git to fetch the kernel repository
+### Clone entire Linux kernel repository locally with `git`
+This is a preferred way for subsequent experiments or even development of the kernel because:
+ * Entire history of changes is available so it's possible to check which change was done, when and what was the reason for it.
+ * Easy to track your own changes and compare to what was there before
+ * Easy to apply random changes from other developers (typically back-ports with fixes and improvements) as well as switch to newer version of entire source tree
+
 ```bash
-$ git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+$ git clone https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 $ cd linux
-$ git checkout -b arc-4.9 v4.9
 ```
-  * Alternately, a quicker way is to download the source tarball (which lacks any git revision history)
+
+### Download archive with the latest release from https://www.kernel.org
+
+A quicker way is to download the source tarball (which lacks any git revision history) with a particular Linux kernel release:
 ```bash
-$ wget https://kernel.org/pub/linux/kernel/v4.x/linux-4.9.tar.xz
-$ tar -Jxf linux-4.9.tar.xz ; mv linux-4.9 linux; cd linux
+$ wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.20.3.tar.xz
+$ tar -Jxf linux-4.20.3.tar.xz ; cd linux-4.20.3
 ```
-Note that the initramfs extracted in step (B)2 and kernel source need to be at same directory hierarchy.
+Note that the initramfs extracted in step [Prebuilt Busybox-based root file sysystem](#prebuilt-busybox-based-root-file-sysystem) and kernel source need to be at same directory hierarchy.
 
  (3). **Configure Linux kernel** for one of the many supported ARC platforms / target systems.
   For each supported platform, ARC Linux contains a "defconfig" which configures the kernel appropriately: preselects the right ISA, Processor, Device Tree, relevant device drivers etc.<br>
