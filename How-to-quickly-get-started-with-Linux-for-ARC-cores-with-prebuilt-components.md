@@ -86,7 +86,8 @@ $ tar -Jxf linux-4.20.3.tar.xz ; cd linux-4.20.3
 ```
 Note that the initramfs extracted in step [Prebuilt Busybox-based root file sysystem](#prebuilt-busybox-based-root-file-sysystem) and kernel source need to be at same directory hierarchy.
 
- (3). **Configure Linux kernel** for one of the many supported ARC platforms / target systems.
+### Configure Linux kernel
+Configure Linux kernel for one of the many supported ARC platforms / target systems.
   For each supported platform, ARC Linux contains a "defconfig" which configures the kernel appropriately: preselects the right ISA, Processor, Device Tree, relevant device drivers etc.<br>
        nSIM (HS38)       : `$ make ARCH=arc nsim_hs_defconfig`<br>
        nSIM (ARC770)     : `$ make ARCH=arc nsim_700_defconfig`<br>
