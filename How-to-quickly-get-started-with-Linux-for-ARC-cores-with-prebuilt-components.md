@@ -123,9 +123,9 @@ $ nsimdrv -prop=nsim_isa_family=av2hs -prop=nsim_isa_core=1 -prop=chipid=0xffff 
 # Troubleshooting
 
  1. On SNPS Farm Machines, default versions of make or git might not work, work-around that by loading corresponding `module`:
-  ```
-  module load git
-  module load gmake/3.81
-  ```
+    ```
+    module load git
+    module load gmake/3.81
+    ```
 
  2. Trouble accessing github
