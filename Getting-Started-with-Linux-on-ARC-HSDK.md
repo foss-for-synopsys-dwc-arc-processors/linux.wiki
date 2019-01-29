@@ -40,10 +40,49 @@ Note that build will produce following files in `output/images/` folder:
 * u-boot.bin - this is a binary image of U-Boot bootloader, it is meant to be programmed in the ARC HSDK SPI flash and then autostart on power-on.
 * uImage - this is Linux kernel prepared for loading by U-Boot bootloader. When "u-boot.bin" is programmed in AXS' SPI flash and autostarts on power-on it will attempt to find uImage on the first partition of the SD-card. But if one wants to load Linux kernel directly via JTAG then "vmlinux" should be built, for that run ```make menuconfig```, go to "Kernel -> Kernel binary format" and  select "vmlinux" (BR2_LINUX_KERNEL_VMLINUX).
 
+# Installation of prebuild image on microSD-card
+
+Prebuilt software is avaialble  as a form of an microSD-card image containing all required software, 
+including uImage, root file system as well as U-Boot environment. The image can be obtained following this link: [scard.img](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/download/arc-2017.11-hsdk-release/sdcard.img). To deploy that image on microSD-card:
+
+* On Linux hosts, use dd command as follows: 
+`sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M,`
+ note it is required to first make sure no partitions 
+of this SD-card is mounted currently, otherwise results of dd command 
+will be overridden by previous contents of the card producing completely unexpected results.
+* On Windows hosts, use "Win32 Disk Imager" utility, available here: 
+https://sourceforge.net/projects/win32diskimager/
+
+# Preparation of HSDK board
+
+## IO connections for Console
+Preparation of HSDK board consists of following steps:
+1) Insert prepared microSD-card in the microSD-card slot of the HSDK board.
+2) DIP-switch BIM should be in 1:off, 2:on state while both BMC and BCS should be in 1: on, 2:on state.
+3) Connect HSDK board to host PC using microUSB<->USB cable and insert power adapter.
+
+The image below shows correct board setup:
+![HSDK board setup](https://raw.githubusercontent.com/wiki/foss-for-synopsys-dwc-arc-processors/linux/images/hsdk_page/connection_setup.jpeg)
+
+## Setup debug console
+Debug console will be instantiated on so-called "data-port".
+As a result, we may interact with running Linux distribution by means of serial console.
+
+To use serial console we must setup serial-port terminal on host PC/laptop. In case of Windows we may use HyperTerminal or Putty, in case of Linux host we may use minicom, gtkterm or cutecom.
+Terminal client must be set to **baud-rate 115200, 8 data bits, No parity, 1 stop Bit, No HW/SW flow control** .
+
+Once board is booted in debug terminal next message will appear:
+```
+Welcome to the ARC Software Development Platform
+hsdk login: root
+# 
+```
+Enter **root** to log in.
 
 # Execution of Linux image on the target board with MetaWare debugger via JTAG
 
 After Buildroot has successfully created the image we need to load this Linux image onto the target and run it. And that's exactly the case when we want to have "vmlinux" created by Buildroot instead of "uImage", so follow instructions above and enable BR2_LINUX_KERNEL_VMLINUX.
+
 
 ## Preparation of the target board
 
