@@ -222,7 +222,7 @@ pip install h5py
 
 ## Natively building python grpcio package
 
-Modify file **/root/grpcio-1.18.0/third_party/boringssl/include/openssl/base.h** the same way like in [diff](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/_new#build-tensorflow-wheel-file), which fixes boringssl issue in TensorFlow build. After that run next commands:
+Modify file **/root/grpcio-1.18.0/third_party/boringssl/include/openssl/base.h** the same way like in [diff](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/How-to-prepare-image-and-build-TensorFlow-for-ARC-HSDK#build-tensorflow-wheel-file), which fixes boringssl issue in TensorFlow build. After that run next commands:
 ```
 cd /root/grpcio-1.18.0
 pip install .
