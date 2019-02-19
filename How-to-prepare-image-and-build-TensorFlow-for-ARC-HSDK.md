@@ -29,7 +29,7 @@ export WORKFLOW=${PWD}
 ```
  ## Prepare cross toolchain
  Because of huge size of result TensorFlow binary it is necessary to build cross-toolchain with "-mlong-calls" and "-mno-millicode" flags.
- In **crosstoolchain** directory create file defconfig with next content:
+ In **crosstoolchain** directory create file **defconfig** with next content:
  
 ```
 CT_EXPERIMENTAL=y
@@ -68,7 +68,7 @@ Now we have proper tools for next steps.
 
 ## Prepare Native toolchain
 For some packages which are required by tensorflow it is necessary to have native tools build on host.
-In **nativetoolchain** directory create file defconfig with next content:
+In **nativetoolchain** directory create file **defconfig** with next content:
 ```
 CT_EXPERIMENTAL=y
 CT_PREFIX_DIR="${PWD}/NATIVE"
@@ -93,6 +93,7 @@ CT_GCC_DEVEL_URL="https://github.com/foss-for-synopsys-dwc-arc-processors/gcc/"
 CT_GCC_DEVEL_BRANCH="arc-2018.09"
 CT_GCC_V_8_2_0=y
 CT_CC_GCC_LIBQUADMATH=y
+CT_CC_LANG_CXX=y
 ```
 After creation of file run:
 ```
@@ -150,7 +151,7 @@ To build microSD card image enter next commands:
 
 ```
 cd ${WORKFLOW}/buildroot
-make snps_snps_archs38_hsdk_defconfig
+make snps_archs38_hsdk_defconfig
 make
 ```
 Building image will take some time. After it ends deploy prepared sdcard.img to microSD card with next commands:
