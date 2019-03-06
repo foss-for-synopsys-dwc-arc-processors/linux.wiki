@@ -122,27 +122,10 @@ bazel build --sandbox_debug  -c opt    --cpu=arc   --crosstool_top=@local_config
 
 During build process there will be some errors:
 1) With high probability sha256 of crosstoolchain archive will not be correct. 
-If error occurs replace **wanted** hash value with **was** value in tensorflow/workspace.bzl file and rerun build command.
-2) Boringssl build fails due missing ARC support in this package(Adding support patch is not yet in master).
-Edit file  ~/.cache/bazel/_bazel_{USER}/{BUILD_HASH}/external/boringssl/src/include/openssl/base.h
-the way below
-```
-diff --git a/include/openssl/base.h b/include/openssl/base.h
-index 7fe232f3b..8d062eab5 100644
---- a/include/openssl/base.h
-+++ b/include/openssl/base.h
-@@ -114,6 +114,8 @@ extern "C" {
- #define OPENSSL_32_BIT
- #elif defined(__myriad2__)
- #define OPENSSL_32_BIT
-+#elif defined(__arc__)
-+#define OPENSSL_32_BIT
- #else
-```
-After that rerun bazel build command. When build finishes run next commands:
+If error occurs replace **wanted** hash value with **was** value in tensorflow/workspace.bzl file and rerun build command. When build finishes run next commands:
 ```
 ./bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_pkg
-sudo cp /tmp/tensorflow_pkg/tensorflow-1.10.0-cp36-cp36m-linux_x86_64.whl ${WORKFLOW}/tensorflow-1.10.0-cp36-none-any.whl
+cp /tmp/tensorflow_pkg/tensorflow-1.10.0-cp36-cp36m-linux_x86_64.whl ${WORKFLOW}/tensorflow-1.10.0-cp36-none-any.whl
 ```
 # Prepare microSD card image
 ## Prepare image with buildroot
@@ -166,15 +149,16 @@ Using diskmanager like *gparted* increase to maximum size of Ext4 partition.
 Tensorflow requires hdf5, h5py and grpcio, which will be build natively on board.
 ```
 cd ${WORKFLOW}
-wget -O hdf5-1.10.4.zip  "https://www.hdfgroup.org/package/source-zip-4/?wpdmdl=13049&refresh=5c66d24f665361550242383"
-unzip hdf5-1.10.4.zip
+wget -O hdf5-1.10.5.tar.gz "https://www.hdfgroup.org/package/hdf5-1-10-5-tar-gz/?wpdmdl=13571&refresh=5c7d2846249701551706182"
+tar -xvf hdf5-1.10.5.tar.gz
 wget https://files.pythonhosted.org/packages/90/2e/f432e69f86961393c22a6c4490aafdbb94533deba33f5ea2d5651770aa21/grpcio-1.18.0.tar.gz
 tar -xvf grpcio-1.18.0.tar.gz
-sudo cp -r ${WORKFLOW}/hdf5-1.10.4 /<<<path-to-sdcard-ext4-partition>>>/root
+sudo cp -r ${WORKFLOW}/hdf5-1.10.5 /<<<path-to-sdcard-ext4-partition>>>/root
 sudo cp -r ${WORKFLOW}/grpcio-1.18.0 /<<<path-to-sdcard-ext4-partition>>>/root
 sudo cp -r ${WORKFLOW}/nativetoolchain/NATIVE /<<<path-to-sdcard-ext4-partition>>>/opt/arc_gnu
 sudo cp -r ${WORKFLOW}/buildroot/output/host/arc-buildroot-linux-gnu/sysroot/usr/include /<<<path-to-sdcard-ext4-partition>>>/usr/include
 sudo cp ${WORKFLOW}/tensorflow-1.10.0-cp36-none-any.whl /<<<path-to-sdcard-ext4-partition>>>/root
+sync
 ```
 Unmount microSD card's partitions and insert card into HSDK board.
 
@@ -204,7 +188,7 @@ cd /opt/arc_gnu/bin
 remove=arc-linux-
 for i in "$remove"*;do ln -s "$i" "${i#"$remove"}";done
 cd /root/hdf5
-/root/hdf5-1.10.4/configure
+/root/hdf5-1.10.5/configure
 make -j4
 ```
 
@@ -212,7 +196,7 @@ make -j4
 
 h5py is a python api of HDF5 package, so installed HDF5 package is required:
 ```
-cd /root/hdf5-1.10.4/
+cd /root/hdf5-1.10.5/
 find . -name *.h -exec cp {} /opt/arc_gnu/arc-snps-linux-gnu/sysroot/usr/include/ \;
 cd ../hdf5
 find . -name *.h -exec cp {} /opt/arc_gnu/arc-snps-linux-gnu/sysroot/usr/include/ \;
@@ -223,7 +207,21 @@ pip install h5py
 
 ## Natively building python grpcio package
 
-Modify file **/root/grpcio-1.18.0/third_party/boringssl/include/openssl/base.h** the same way like in [diff](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/How-to-prepare-image-and-build-TensorFlow-for-ARC-HSDK#build-tensorflow-wheel-file), which fixes boringssl issue in TensorFlow build. After that run next commands:
+Modify file **/root/grpcio-1.18.0/third_party/boringssl/include/openssl/base.h** 
+```
+diff --git a/include/openssl/base.h b/include/openssl/base.h
+index 7fe232f3b..8d062eab5 100644
+--- a/include/openssl/base.h
++++ b/include/openssl/base.h
+@@ -114,6 +114,8 @@ extern "C" {
+ #define OPENSSL_32_BIT
+ #elif defined(__myriad2__)
+ #define OPENSSL_32_BIT
++#elif defined(__arc__)
++#define OPENSSL_32_BIT
+ #else
+```
+ After that run next commands:
 ```
 cd /root/grpcio-1.18.0
 pip install .
