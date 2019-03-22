@@ -1,4 +1,4 @@
-_**Starting with gcc 6.x based tools and Linux kernel v4.8 syscall ABI for ARC Linux will become v4 **_
+_**Starting with gcc 6.x based tools and Linux kernel v4.8 syscall ABI for ARC Linux has been v4 and stable **_
 
 # 1. Introduction
 
