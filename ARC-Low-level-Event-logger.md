@@ -24,4 +24,4 @@ We dump those structures in statically-allocated array `timeline_log`.
 And now the most interesting part - how do we human beings read/interpret that binary dump?
 We just ask debugger to do interpretation as it knows how that structure looks like and even which definitions mean what. Just open `timeline_log` in MDB's `Global Variables` view.
 
-![timeline_log in MDB's Global Variables view](https://user-images.githubusercontent.com/1618098/55858586-c15fe080-5b78-11e9-8f0a-3b8b5666cdd4.png)
+![timeline_log in MDB's Global Variables view](https://user-images.githubusercontent.com/1618098/55858716-156ac500-5b79-11e9-961a-52a2db82d7d5.png)
