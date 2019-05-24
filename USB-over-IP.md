@@ -117,7 +117,7 @@ Run `make` to build everything.
 make
 ```
 ## START USBIP-SERVER ON HSDK
-Load usbip modules:
+**Load usbip modules:**
 ```
 modprobe usbip-core
 modprobe usbip-host
@@ -127,11 +127,11 @@ To check if everything is working run:
 ```
 lsmod | grep usbip
 ```
-Run usbip server:
+**Run usbip server:**
 ```
 usbipd -D
 ```
-To get Bus ID of USB device, that will be shared, run:
+**To get Bus ID of USB device, that will be shared, run:**
 ```
 usbip list -l
 ```
@@ -141,7 +141,7 @@ Output example:
  - busid 1-1.1 (3538:0058)
    Power Quotient International Co., Ltd : unknown product (3538:0058)
 ```
-To share USB device run:
+**To share USB device run:**
 ```
 usbip bind --busid=<busid>
 ```
@@ -151,4 +151,39 @@ Output example:
 usbip-host 1-1.1: usbip-host: register new device (bus 1 dev 4)
 usbip: info: bind device on busid 1-1.1: complete
 ```
-Now server is ready for work!
+Now server is ready for work! **To check if device is exportable, run:**
+```
+usbip list -r localhost
+```
+Output example:
+```
+Exportable USB devices
+======================
+ - localhost
+      1-1.1: Power Quotient International Co., Ltd : unknown product (3538:0058)
+           : /sys/devices/platform/soc/f0040000.ehci/usb1/1-1/1-1.1
+           : (Defined at Interface level) (00/00/00)
+```
+## Client setup
+**Firstly install usbip packages.**
+For Fedora run:
+```
+sudo dnf install usbip
+```
+**Then load required modules:**
+```
+sudo modprobe usbip-core
+sudo modprobe usbip-host
+```
+To check if everything is working run:
+```
+lsmod | grep usbip
+```
+**Run usbip server:**
+```
+usbipd -D
+```
+**To attach to shared device run:**
+```
+sudo usbip attach --remote=<remote_ip> --busid=<busid>
+```
