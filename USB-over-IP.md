@@ -112,3 +112,43 @@ CONFIG_USBIP_HOST=m
 CONFIG_USBIP_VUDC=m
 CONFIG_USB_GADGET=y
 ```
+Run `make` to build everything.
+```
+make
+```
+## START USBIP-SERVER ON HSDK
+Load usbip modules:
+```
+modprobe usbip-core
+modprobe usbip-host
+modprobe vhci-hcd
+```
+To check if everything is working run:
+```
+lsmod | grep usbip
+```
+Run usbip server:
+```
+usbipd -D
+```
+To get Bus ID of USB device, that will be shared, run:
+```
+usbip list -l
+```
+Output example:
+```
+# usbip list -l
+ - busid 1-1.1 (3538:0058)
+   Power Quotient International Co., Ltd : unknown product (3538:0058)
+```
+To share USB device run:
+```
+usbip bind --busid=<busid>
+```
+Output example:
+```
+# usbip bind --busid=1-1.1
+usbip-host 1-1.1: usbip-host: register new device (bus 1 dev 4)
+usbip: info: bind device on busid 1-1.1: complete
+```
+Now server is ready for work!
