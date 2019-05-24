@@ -1,4 +1,4 @@
-## CONFIGURING BUILDROOT
+## BUILDROOT CONFIGURATION
 To make USBIP available in Buildroot as a package use this **patch**:
 ```
 From 1ff7033e499d5d7b9dc5d429ff82a6679b802488 Mon Sep 17 00:00:00 2001
@@ -97,7 +97,7 @@ BR2_PACKAGE_HOST_DOSFSTOOLS=y
 BR2_PACKAGE_HOST_GENIMAGE=y
 BR2_PACKAGE_HOST_MTOOLS=y
 ```
-## CONFIGURING KERNEL
+## KERNEL CONFIGURATION
 To enable all modules, that are required for work of usbip tool, call:
 ```
 make linux-menuconfig
