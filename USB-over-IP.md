@@ -123,7 +123,7 @@ modprobe usbip-core
 modprobe usbip-host
 modprobe vhci-hcd
 ```
-To check if everything is working run:
+To check if everything is working right, run:
 ```
 lsmod | grep usbip
 ```
@@ -175,7 +175,7 @@ sudo dnf install usbip
 sudo modprobe usbip-core
 sudo modprobe usbip-host
 ```
-To check if everything is working run:
+To check if everything is working right, run:
 ```
 lsmod | grep usbip
 ```
