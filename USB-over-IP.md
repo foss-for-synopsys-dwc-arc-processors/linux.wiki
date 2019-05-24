@@ -1,5 +1,5 @@
 ## BUILDROOT CONFIGURATION
-To make USBIP available in Buildroot as a package use this **patch**:
+To make **usbip** available in Buildroot as a package use this **patch**:
 ```
 From 1ff7033e499d5d7b9dc5d429ff82a6679b802488 Mon Sep 17 00:00:00 2001
 From: Nikita Sobolev <Nikita.Sobolev@synopsys.com>
