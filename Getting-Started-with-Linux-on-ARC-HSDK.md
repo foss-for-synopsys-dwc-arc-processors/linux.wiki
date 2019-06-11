@@ -26,17 +26,18 @@ $ make
 Building takes some time but usually less than an hour on modern machines.
 Note that build will produce following files in `output/images/` folder:
 
-* rootfs.cpio, rootfs.tar - these 2 files contain minimalistic rootfs, for example "rootfs.cpio" could be re-used when manually building Linux kernel for ARC boards.
-* u-boot.bin - this is a binary image of U-Boot bootloader, it is meant to be programmed in the ARC HSDK SPI flash and then autostart on power-on.
-* uImage - this is Linux kernel prepared for loading by U-Boot bootloader. When "u-boot.bin" is programmed in AXS' SPI flash and autostarts on power-on it will attempt to find uImage on the first partition of the SD-card. But if one wants to load Linux kernel directly via JTAG then "vmlinux" should be built, for that run ```make menuconfig```, go to "Kernel -> Kernel binary format" and  select "vmlinux" (BR2_LINUX_KERNEL_VMLINUX).
+* `sdcard.img` - binary image to be deployed on a micro-SD card, containing everything required to boot into user shell
+* `rootfs.cpio`, rootfs.tar - these 2 files contain minimalistic rootfs, for example "rootfs.cpio" could be re-used when manually building Linux kernel for ARC boards.
+* `u-boot.bin` - this is a binary image of U-Boot bootloader, it is meant to be programmed in the ARC HSDK SPI flash and then autostart on power-on.
+* `uImage` - this is Linux kernel prepared for loading by U-Boot bootloader. When `u-boot.bin` is programmed in AXS' SPI flash and autostarts on power-on it will attempt to find uImage on the first partition of the SD-card. But if one wants to load Linux kernel directly via JTAG then `vmlinux` should be built, for that run `make menuconfig`, go to "Kernel -> Kernel binary format" and  select `vmlinux` (`BR2_LINUX_KERNEL_VMLINUX`).
 
-# Installation of prebuild image on microSD-card
+# Installation of prebuild image on micro-SD card
 
-Prebuilt software is avaialble  as a form of an microSD-card image containing all required software, 
-including uImage, root file system as well as U-Boot environment. The image can be obtained following this link: [scard.img](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/download/arc-2017.11-hsdk-release/sdcard.img). To deploy that image on microSD-card:
+Prebuilt software is available  as a form of an micro-SD card image containing all required software, 
+including uImage, root file system as well as U-Boot environment. The image can be obtained following this link: [sdcard.img](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/download/arc-2017.11-hsdk-release/sdcard.img). To deploy that image on micro-SD card:
 
 * On Linux hosts, use dd command as follows: 
-`sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M,`
+`sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M`
  note it is required to first make sure no partitions 
 of this SD-card is mounted currently, otherwise results of dd command 
 will be overridden by previous contents of the card producing completely unexpected results.
@@ -47,9 +48,9 @@ https://sourceforge.net/projects/win32diskimager/
 
 ## IO connections for Console
 Preparation of HSDK board consists of following steps:
-1) Insert prepared microSD-card in the microSD-card slot of the HSDK board.
+1) Insert prepared micro-SD card in the micro-SD card slot of the HSDK board.
 2) DIP-switch BIM should be in 1:off, 2:on state while both BMC and BCS should be in 1: on, 2:on state.
-3) Connect HSDK board to host PC using microUSB<->USB cable and insert power adapter.
+3) Connect HSDK board to host PC using micro-USB<->USB cable and insert power adapter.
 
 The image below shows correct board setup:
 ![HSDK board setup](https://raw.githubusercontent.com/wiki/foss-for-synopsys-dwc-arc-processors/linux/images/hsdk_page/connection_setup.jpeg)
