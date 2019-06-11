@@ -1,5 +1,3 @@
-*** WORK IN PROGRESS ***
-
 This article provides basic information on how to get linux up and running on the ARC HS Development Kit (HSDK) platform.
 
 # ARC HSDK Hardware setup
@@ -12,21 +10,13 @@ Please refer to the [ARC HSDK User guide](https://embarc.org/pdf/dev_systems/hsd
 
 This process involves using Buildroot.  Users not already familiar with Buildroot should first read this article which covers Buildroot usage in more details: [How to build filesystem and kernel images for ARC cores with Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
 
-Download Buildroot from upstream Buildroot project repository:
+Download Buildroot from upstream Buildroot project:
 ```bash
-$ wget http://buildroot.uclibc.org/downloads/buildroot-2017.02.tar.gz
-$ tar -xvf buildroot-2017.02.tar.gz
-$ cd buildroot-2017.02
+$ wget https://buildroot.org/downloads/buildroot-2019.05.tar.gz
+$ tar -xvf buildroot-2019.05.tar.gz
+$ cd buildroot-2019.05
 ```
-Download the following patches for this version of Buildroot that are not yet accepted upstream.
- * [0001-toolchain-Disable-PIE-for-ARC.patch](patches/0001-toolchain-Disable-PIE-for-ARC.patch)
- * [0002-axs103-v1.1-Prepare-for-release.patch](patches/0002-axs103-v1.1-Prepare-for-release.patch)
 
-Apply those patches on top of extracted source tree of Buildroot:
-```bash
-$ patch -p1 < 0001-toolchain-Disable-PIE-for-ARC.patch
-$ patch -p1 < 0002-axs103-v1.1-Prepare-for-release.patch
-```
 Now configure Buildroot to use default configuration for ARC HSDK and execute building procedure:
 ```bash
 $ make snps_hsdk_defconfig
