@@ -4,7 +4,7 @@ This article provides basic information on how to get linux up and running on th
 
 The ARC HSDK development system is based on a custom designed Synopsys ARC SoC containing the ARC HS38x4 (quad core) processor.  
 
-Please refer to the [ARC HSDK User guide](https://embarc.org/pdf/dev_systems/hsdk/HSDK_UserGuide.pdf) document for detailed information about how to setup the board for initial operation.
+Please refer to the [ARC HSDK User guide](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/docs/ARC_HSDK_User_Guide.pdf) document for detailed information about how to setup the board for initial operation.
 
 # Creation of software image including Linux kernel and filesystem with Buildroot
 
@@ -29,7 +29,7 @@ Note that build will produce following files in `output/images/` folder:
 * `sdcard.img` - binary image to be deployed on a micro-SD card, containing everything required to boot into user shell
 * `rootfs.cpio`, rootfs.tar - these 2 files contain minimalistic rootfs, for example "rootfs.cpio" could be re-used when manually building Linux kernel for ARC boards.
 * `u-boot.bin` - this is a binary image of U-Boot bootloader, it is meant to be programmed in the ARC HSDK SPI flash and then autostart on power-on.
-* `uImage` - this is Linux kernel prepared for loading by U-Boot bootloader. When `u-boot.bin` is programmed in AXS' SPI flash and autostarts on power-on it will attempt to find uImage on the first partition of the SD-card. But if one wants to load Linux kernel directly via JTAG then `vmlinux` should be built, for that run `make menuconfig`, go to "Kernel -> Kernel binary format" and  select `vmlinux` (`BR2_LINUX_KERNEL_VMLINUX`).
+* `uImage` - this is Linux kernel prepared for loading by U-Boot bootloader. When `u-boot.bin` is programmed in HSDK' SPI flash and autostarts on power-on it will attempt to find uImage on the first partition of the SD-card. But if one wants to load Linux kernel directly via JTAG then `vmlinux` should be built, for that run `make menuconfig`, go to "Kernel -> Kernel binary format" and  select `vmlinux` (`BR2_LINUX_KERNEL_VMLINUX`).
 
 # Installation of prebuild image on micro-SD card
 
@@ -74,7 +74,6 @@ Enter **root** to log in.
 
 After Buildroot has successfully created the image we need to load this Linux image onto the target and run it. And that's exactly the case when we want to have "vmlinux" created by Buildroot instead of "uImage", so follow instructions above and enable BR2_LINUX_KERNEL_VMLINUX.
 
-
 ## Preparation of the target board
 
 ### IO connections for Console
@@ -101,204 +100,298 @@ mdb -multifiles=core0,core1 -run -cl
 
 In case of Digilent HS1/HS2 the following command-line should be used:
 ```bash
-mdb -pset=1 -psetname=core0 -digilent -prop=dig_speed=10000000 output/images/vmlinux
-mdb -pset=2 -psetname=core1 -digilent -prop=download=2 output/images/vmlinux
-mdb -multifiles=core0,core1 -run -cl
+
+mdb -pset=1 -psetname=core0 -digilent  output/images/vmlinux
+mdb -pset=2 -psetname=core1 -digilent -prop=download=2  output/images/vmlinux
+mdb -pset=2 -psetname=core1 -digilent -prop=download=2  output/images/vmlinux
+mdb -multifiles=core0,core1 -OK
 ```
 
 As an alternative to MDB for downloading elf to ARC HSDK it's possible to use OpenOCD and Digilent HS1/HS2 probe - more information on how to do it avaialble in this article: [AXS10x and OpenOCD](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/AXS10x-and-OpenOCD).
 
 At this point the following log messages should appear in the console:
 ```
-Linux version 4.10.8 (abrodkin@ru20arcgnu1) (gcc version 6.2.1 20160824 (Buildroot 2017.02-00002-g1ad32dd67-dirty) ) #2 SMP PREEMPT Wed Apr 5 21:24:07 MSK 2017
-Memory @ 80000000 [512M] 
-OF: fdt:Machine model: snps,axs103-smp
-earlycon: uart8250 at MMIO32 0xe0022000 (options '115200n8')
+Linux version 4.19.9 (didin@ru20arcgnu1) (gcc version 8.2.1 20180814 (Buildroot 2018.11-rc1-04991-gb17b76d030)) #3 SMP PREEMPT Wed Apr 24 16:26:10 MSK 2019
+Memory @ 80000000 [1536M] 
+OF: fdt: Machine model: snps,hsdk
+earlycon: uart8250 at MMIO32 0xf0005000 (options '115200n8')
 bootconsole [uart8250] enabled
-Freq is 100MHz
-AXS: AXC003 CPU Card FPGA Date: 7-3-2017
-AXS: MainBoard v3 FPGA Date: 7-3-2017
-archs-intc      : 2 priority levels (default 1)
+Failed to get possible-cpus from dtb, pretending all 4 cpus exist
+archs-intc      : 2 priority levels (default 1) FIRQ (not used)
 
-IDENTITY        : ARCVER [0x53] ARCNUM [0x0] CHIPID [ 0x0]
-processor [0]   : ARC HS38 R3.0 (ARCv2 ISA) 
-Timers          : Timer0 Timer1 GFRC [SMP 64-bit] 
+IDENTITY        : ARCVER [0x52] ARCNUM [0x0] CHIPID [ 0x0]
+processor [0]   : ARC HS38 R2.1 (ARCv2 ISA) 
+Timers          : Timer0 Timer1 RTC [UP 64-bit] GFRC [SMP 64-bit] 
 ISA Extn        : atomic ll64 unalign (not used)
                 : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
-BPU             : full match, cache:512, Predict Table:8192
-MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 512 (128x4), uDTLB 8, uITLB 4, PAE40 (not used) 
+BPU             : full match, cache:2048, Predict Table:16384
+MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 1024 (256x4), uDTLB 8, uITLB 4, PAE40 (not used) 
 I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
 D-Cache         : 64K, 2way/set, 64B Line, PIPT
-SLC             : 512K, 64B Line
-Peripherals     : 0xe0000000, IO-Coherency 
-Vector Table    : 0x80000000
+SLC             : 512K, 128B Line
+Peripherals     : 0xf0000000, IO-Coherency (per-device) 
+Vector Table    : 0x90000000
 FPU             : SP DP 
 DEBUG           : ActionPoint smaRT RTT 
 OS ABI [v4]     : 64-bit data any register aligned
-Extn [SMP]      : ARConnect (v2): 2 cores with IPI IDU DEBUG GFRC
-CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
-Reserved memory: created DMA memory pool at 0xbe000000, size 32 MiB
-OF: reserved mem: initialized node frame_buffer@be000000, compatible id shared-dma-pool
-percpu: Embedded 6 pages/cpu @9fd64000 s16384 r8192 d24576 u49152
-Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 65248
-Kernel command line: earlycon=uart8250,mmio32,0xe0022000,115200n8 console=tty0 console=ttyS3,115200n8 print-fatal-signals=1 consoleblank=0 video=1280x720@60
-PID hash table entries: 2048 (order: 0, 8192 bytes)
-Dentry cache hash table entries: 65536 (order: 5, 262144 bytes)
-Inode-cache hash table entries: 32768 (order: 4, 131072 bytes)
-Memory: 504528K/524288K available (4558K kernel code, 150K rwdata, 888K rodata, 10112K init, 273K bss, 19760K reserved, 0K cma-reserved)
-Preemptible hierarchical RCU implementation.
-        Build-time adjustment of leaf fanout to 32.
-NR_IRQS:128
-MCIP: IDU referenced from Devicetree 2 irqs
-clocksource: ARConnect GFRC: mask: 0xffffffffffffffff max_cycles: 0x171024e7e0, max_idle_ns: 440795205315 ns
+Extn [SMP]      : ARConnect (v2): 4 cores with IPI IDU DEBUG GFRC
+percpu: Embedded 8 pages/cpu @(ptrval) s35968 r8192 d21376 u65536
+Built 1 zonelists, mobility grouping on.  Total pages: 195744
+Kernel command line: earlycon=uart8250,mmio32,0xf0005000,115200n8 console=ttyS0,115200n8 print-fatal-signals=1 root=/dev/mmcblk0p2 rootwait
+Dentry cache hash table entries: 262144 (order: 7, 1048576 bytes)
+Inode-cache hash table entries: 131072 (order: 6, 524288 bytes)
+Memory: 1554656K/1572864K available (5592K kernel code, 448K rwdata, 1472K rodata, 224K init, 301K bss, 18208K reserved, 0K cma-reserved)
+
+**********************************************************
+**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+**                                                      **
+** trace_printk() being used. Allocating extra memory.  **
+**                                                      **
+** This means that this is a DEBUG kernel and it is     **
+** unsafe for production use.                           **
+**                                                      **
+** If you see this message and you are not debugging    **
+** the kernel, report this immediately to your vendor!  **
+**                                                      **
+**   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+**********************************************************
+rcu: Preemptible hierarchical RCU implementation.
+        Tasks RCU enabled.
+NR_IRQS: 512
+MCIP: IDU supports 64 common irqs
+clocksource: ARConnect GFRC: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
 Console: colour dummy device 80x25
-console [tty0] enabled
-Calibrating delay loop... 99.22 BogoMIPS (lpj=496128)
+Calibrating delay loop... 996.14 BogoMIPS (lpj=4980736)
 pid_max: default: 32768 minimum: 301
-Mount-cache hash table entries: 2048 (order: 0, 8192 bytes)
-Mountpoint-cache hash table entries: 2048 (order: 0, 8192 bytes)
+Mount-cache hash table entries: 4096 (order: 1, 16384 bytes)
+Mountpoint-cache hash table entries: 4096 (order: 1, 16384 bytes)
+rcu: Hierarchical SRCU implementation.
 smp: Bringing up secondary CPUs ...
-Idle Task [1] 9f053880
+Idle Task [1] (ptrval)
 Trying to bring up CPU1 ...
-archs-intc      : 2 priority levels (default 1)
+archs-intc      : 2 priority levels (default 1) FIRQ (not used)
 
-IDENTITY        : ARCVER [0x53] ARCNUM [0x1] CHIPID [ 0x0]
-processor [1]   : ARC HS38 R3.0 (ARCv2 ISA) 
-Timers          : Timer0 Timer1 
+IDENTITY        : ARCVER [0x52] ARCNUM [0x1] CHIPID [ 0x0]
+processor [1]   : ARC HS38 R2.1 (ARCv2 ISA) 
+Timers          : Timer0 Timer1 RTC [UP 64-bit] 
 ISA Extn        : atomic ll64 unalign (not used)
                 : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
-BPU             : full match, cache:512, Predict Table:8192
-MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 512 (128x4), uDTLB 8, uITLB 4, PAE40 (not used) 
+BPU             : full match, cache:2048, Predict Table:16384
+MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 1024 (256x4), uDTLB 8, uITLB 4, PAE40 (not used) 
 I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
 D-Cache         : 64K, 2way/set, 64B Line, PIPT
-SLC             : 512K, 64B Line
-Peripherals     : 0xe0000000, IO-Coherency 
-Vector Table    : 0x80000000
+SLC             : 512K, 128B Line
+Peripherals     : 0xf0000000, IO-Coherency (per-device) 
+Vector Table    : 0x90000000
+FPU             : SP DP 
+DEBUG           : ActionPoint smaRT RTT 
+Extn [CCM]      : DCCM @ 80000000, 256 KB / ICCM: @ 70000000, 256 KB
+OS ABI [v4]     : 64-bit data any register aligned
+Extn [SMP]      : ARConnect (v2): 4 cores with IPI IDU DEBUG GFRC
+## CPU1 LIVE ##: Executing Code...
+Idle Task [2] (ptrval)
+Trying to bring up CPU2 ...
+archs-intc      : 2 priority levels (default 1) FIRQ (not used)
+
+IDENTITY        : ARCVER [0x52] ARCNUM [0x2] CHIPID [ 0x0]
+processor [2]   : ARC HS38 R2.1 (ARCv2 ISA) 
+Timers          : Timer0 Timer1 RTC [UP 64-bit] 
+ISA Extn        : atomic ll64 unalign (not used)
+                : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
+BPU             : full match, cache:2048, Predict Table:16384
+MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 1024 (256x4), uDTLB 8, uITLB 4, PAE40 (not used) 
+I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
+D-Cache         : 64K, 2way/set, 64B Line, PIPT
+SLC             : 512K, 128B Line
+Peripherals     : 0xf0000000, IO-Coherency (per-device) 
+Vector Table    : 0x90000000
 FPU             : SP DP 
 DEBUG           : ActionPoint smaRT RTT 
 OS ABI [v4]     : 64-bit data any register aligned
-Extn [SMP]      : ARConnect (v2): 2 cores with IPI IDU DEBUG GFRC
-CONFIG_ARC_FPU_SAVE_RESTORE needed for working apps
-## CPU1 LIVE ##: Executing Code...
-Idle Task [2] 9f0533c0
-Trying to bring up CPU2 ...
-Timeout: CPU2 FAILED to comeup !!!
-Idle Task [3] 9f052f00
+Extn [SMP]      : ARConnect (v2): 4 cores with IPI IDU DEBUG GFRC
+## CPU2 LIVE ##: Executing Code...
+Idle Task [3] (ptrval)
 Trying to bring up CPU3 ...
-random: fast init done
-Timeout: CPU3 FAILED to comeup !!!
-smp: Brought up 1 node, 2 CPUs
+archs-intc      : 2 priority levels (default 1) FIRQ (not used)
+
+IDENTITY        : ARCVER [0x52] ARCNUM [0x3] CHIPID [ 0x0]
+processor [3]   : ARC HS38 R2.1 (ARCv2 ISA) 
+Timers          : Timer0 Timer1 RTC [UP 64-bit] 
+ISA Extn        : atomic ll64 unalign (not used)
+                : mpy[opt 9] div_rem norm barrel-shift swap minmax swape
+BPU             : full match, cache:2048, Predict Table:16384
+MMU [v4]        : 8k PAGE, 2M Super Page (not used) JTLB 1024 (256x4), uDTLB 8, uITLB 4, PAE40 (not used) 
+I-Cache         : 64K, 4way/set, 64B Line, VIPT aliasing
+D-Cache         : 64K, 2way/set, 64B Line, PIPT
+SLC             : 512K, 128B Line
+Peripherals     : 0xf0000000, IO-Coherency (per-device) 
+Vector Table    : 0x90000000
+FPU             : SP DP 
+DEBUG           : ActionPoint smaRT RTT 
+Extn [CCM]      : DCCM @ 80000000, 256 KB / ICCM: @ 70000000, 256 KB
+OS ABI [v4]     : 64-bit data any register aligned
+Extn [SMP]      : ARConnect (v2): 4 cores with IPI IDU DEBUG GFRC
+## CPU3 LIVE ##: Executing Code...
+smp: Brought up 1 node, 4 CPUs
 devtmpfs: initialized
+random: get_random_u32 called from bucket_table_alloc+0x64/0x188 with crng_init=0
 clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
-futex hash table entries: 1024 (order: 3, 65536 bytes)
+futex hash table entries: 1024 (order: 4, 131072 bytes)
 NET: Registered protocol family 16
-irq: no irq domain found for /cpu_card/dw-apb-gpio@0x2000/gpio-controller@0 !
 SCSI subsystem initialized
 usbcore: registered new interface driver usbfs
 usbcore: registered new interface driver hub
 usbcore: registered new device driver usb
-i2c_designware e001e000.i2c: Unknown Synopsys component type: 0x00000030
+media: Linux media interface: v0.10
+videodev: Linux video capture interface: v2.00
 pps_core: LinuxPPS API ver. 1 registered
 pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
 PTP clock support registered
 clocksource: Switched to clocksource ARConnect GFRC
 NET: Registered protocol family 2
-TCP established hash table entries: 4096 (order: 1, 16384 bytes)
-TCP bind hash table entries: 4096 (order: 2, 32768 bytes)
-TCP: Hash tables configured (established 4096 bind 4096)
-UDP hash table entries: 256 (order: 0, 8192 bytes)
-UDP-Lite hash table entries: 256 (order: 0, 8192 bytes)
+tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 12288 bytes)
+TCP established hash table entries: 16384 (order: 3, 65536 bytes)
+TCP bind hash table entries: 16384 (order: 4, 131072 bytes)
+TCP: Hash tables configured (established 16384 bind 16384)
+UDP hash table entries: 1024 (order: 2, 32768 bytes)
+UDP-Lite hash table entries: 1024 (order: 2, 32768 bytes)
 NET: Registered protocol family 1
 RPC: Registered named UNIX socket transport module.
 RPC: Registered udp transport module.
 RPC: Registered tcp transport module.
 RPC: Registered tcp NFSv4.1 backchannel transport module.
-ARC perf        : 8 counters (48 bits), 121 conditions, [overflow IRQ support]
-workingset: timestamp_bits=30 max_order=16 bucket_order=0
-ntfs: driver 2.1.32 [Flags: R/O].
+arc-pct pct: use dma_noncoherent_ops cache ops
+ARC perf        : 8 counters (48 bits), 113 conditions
+workingset: timestamp_bits=30 max_order=18 bucket_order=0
 Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
 io scheduler noop registered
 io scheduler deadline registered
 io scheduler cfq registered (default)
+io scheduler mq-deadline registered
+io scheduler kyber registered
+hsdk-reset f00008a0.reset-controller: use dma_noncoherent_ops cache ops
 Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
-f0005000.dw-apb-uart: ttyS0 at MMIO 0xf0005000 (irq = 6, base_baud = 2083312) is a 16550A
-e0020000.uart: ttyS1 at MMIO 0xe0020000 (irq = 17, base_baud = 2083333) is a 16550A
-e0021000.uart: ttyS2 at MMIO 0xe0021000 (irq = 18, base_baud = 2083333) is a 16550A
-e0022000.uart: ttyS3 at MMIO 0xe0022000 (irq = 22, base_baud = 2083333) is a 16550A
-console [ttyS3] enabled
-console [ttyS3] enabled
+dw-apb-uart f0005000.serial: use dma_noncoherent_ops cache ops
+console [ttyS0] disabled
+f0005000.serial: ttyS0 at MMIO 0xf0005000 (irq = 6, base_baud = 2083125) is a 16550A
+console [ttyS0] enabled
+console [ttyS0] enabled
 bootconsole [uart8250] disabled
 bootconsole [uart8250] disabled
-loop: module loaded
+usbcore: registered new interface driver udl
+etnaviv-gpu f0090000.gpu: use dma_noncoherent_ops cache ops
+ (null): use dma_noncoherent_ops cache ops
+etnaviv etnaviv: bound f0090000.gpu (ops 0x905e03d4)
+etnaviv-gpu f0090000.gpu: model: GC880, revision: 5124
+[drm] Initialized etnaviv 1.2.0 20151214 for etnaviv on minor 0
 libphy: Fixed MDIO Bus: probed
-stmmaceth e0018000.ethernet: no reset control found
-stmmac - user ID: 0x10, Synopsys ID: 0x37
-stmmaceth e0018000.ethernet: Ring mode enabled
-stmmaceth e0018000.ethernet: DMA HW capability register supported
-stmmaceth e0018000.ethernet: Normal descriptors
-stmmaceth e0018000.ethernet: RX Checksum Offload Engine supported
-stmmaceth e0018000.ethernet: COE Type 2
-stmmaceth e0018000.ethernet: TX Checksum insertion supported
-stmmaceth e0018000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+stmmaceth f0008000.ethernet: use dma_direct_ops cache ops
+stmmaceth f0008000.ethernet: PTP uses main clock
+random: fast init done
+stmmaceth f0008000.ethernet: User ID: 0x10, Synopsys ID: 0x37
+stmmaceth f0008000.ethernet:    DWMAC1000
+stmmaceth f0008000.ethernet: DMA HW capability register supported
+stmmaceth f0008000.ethernet: RX Checksum Offload Engine supported
+stmmaceth f0008000.ethernet: COE Type 2
+stmmaceth f0008000.ethernet: TX Checksum insertion supported
+stmmaceth f0008000.ethernet: Normal descriptors
+stmmaceth f0008000.ethernet: Ring mode enabled
+stmmaceth f0008000.ethernet: Enable RX Mitigation via HW Watchdog Timer
 libphy: stmmac: probed
-stmmaceth e0018000.ethernet (unnamed net_device) (uninitialized): PHY ID 20005c7a at 1 IRQ POLL (stmmac-0:01) active
 ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
 ehci-platform: EHCI generic platform driver
-ehci-platform e0040000.ehci: EHCI Host Controller
-ehci-platform e0040000.ehci: new USB bus registered, assigned bus number 1
-ehci-platform e0040000.ehci: irq 8, io mem 0xe0040000
-ehci-platform e0040000.ehci: USB 2.0 started, EHCI 1.00
+ehci-platform f0040000.ehci: use dma_direct_ops cache ops
+ehci-platform f0040000.ehci: EHCI Host Controller
+ehci-platform f0040000.ehci: new USB bus registered, assigned bus number 1
+ehci-platform f0040000.ehci: irq 15, io mem 0xf0040000
+ehci-platform f0040000.ehci: USB 2.0 started, EHCI 1.00
+usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 4.19
+usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb1: Product: EHCI Host Controller
+usb usb1: Manufacturer: Linux 4.19.9 ehci_hcd
+usb usb1: SerialNumber: f0040000.ehci
 hub 1-0:1.0: USB hub found
 hub 1-0:1.0: 1 port detected
 ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
 ohci-platform: OHCI generic platform driver
-ohci-platform e0060000.ohci: Generic Platform OHCI controller
-ohci-platform e0060000.ohci: new USB bus registered, assigned bus number 2
-ohci-platform e0060000.ohci: irq 8, io mem 0xe0060000
+ohci-platform f0060000.ohci: use dma_direct_ops cache ops
+ohci-platform f0060000.ohci: Generic Platform OHCI controller
+ohci-platform f0060000.ohci: new USB bus registered, assigned bus number 2
+ohci-platform f0060000.ohci: irq 15, io mem 0xf0060000
+usb usb2: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 4.19
+usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb2: Product: Generic Platform OHCI controller
+usb usb2: Manufacturer: Linux 4.19.9 ohci_hcd
+usb usb2: SerialNumber: f0060000.ohci
 hub 2-0:1.0: USB hub found
 hub 2-0:1.0: 1 port detected
 usbcore: registered new interface driver usb-storage
-mousedev: PS/2 mouse device common for all mice
-usbcore: registered new interface driver synaptics_usb
-i2c /dev entries driver
 sdhci: Secure Digital Host Controller Interface driver
 sdhci: Copyright(c) Pierre Ossman
 Synopsys Designware Multimedia Card Interface Driver
-dw_mmc e0015000.mmc: IDMAC supports 32-bit address mode.
-dw_mmc e0015000.mmc: Using internal DMA controller.
-dw_mmc e0015000.mmc: Version ID is 290a
-dw_mmc e0015000.mmc: DW MMC controller at irq 7,32 bit host data width,16 deep fifo
+dw_mmc f000a000.mmc: use dma_direct_ops cache ops
+dw_mmc f000a000.mmc: IDMAC supports 32-bit address mode.
+dw_mmc f000a000.mmc: Using internal DMA controller.
+dw_mmc f000a000.mmc: Version ID is 290a
+dw_mmc f000a000.mmc: DW MMC controller at irq 12,32 bit host data width,16 deep fifo
 mmc_host mmc0: Bus speed (slot 0) = 50000000Hz (slot req 400000Hz, actual 396825HZ div = 63)
-dw_mmc e0015000.mmc: 1 slots initialized
 sdhci-pltfm: SDHCI platform and OF driver helper
+hidraw: raw HID events driver (C) Jiri Kosina
 usbcore: registered new interface driver usbhid
 usbhid: USB HID core driver
+most_core: init()
+usbcore: registered new interface driver hdm_usb
+NET: Registered protocol family 10
+Segment Routing with IPv6
+sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
 NET: Registered protocol family 17
-NET: Registered protocol family 15
-ttyS3 - failed to request DMA
-Freeing unused kernel memory: 10112K
-This architecture does not have kernel memory protection.
+ttyS0 - failed to request DMA
+Waiting for root device /dev/mmcblk0p2...
+mmc_host mmc0: Bus speed (slot 0) = 50000000Hz (slot req 25000000Hz, actual 25000000HZ div = 1)
+mmc0: new SDHC card at address 59b4
+blk_queue_max_segment_size: set to minimum 8192
+mmcblk0: mmc0:59b4 USDU1 7.51 GiB 
+ mmcblk0: p1 p2
 usb 1-1: new high-speed USB device number 2 using ehci-platform
+EXT4-fs (mmcblk0p2): recovery complete
+EXT4-fs (mmcblk0p2): mounted filesystem with ordered data mode. Opts: (null)
+VFS: Mounted root (ext4 filesystem) on device 179:2.
+devtmpfs: mounted
+Freeing unused kernel memory: 224K
+This architecture does not have kernel memory protection.
+Run /sbin/init as init process
+usb 1-1: New USB device found, idVendor=0424, idProduct=2422, bcdDevice= 0.a0
+usb 1-1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+hub 1-1:1.0: USB hub found
+hub 1-1:1.0: 2 ports detected
+EXT4-fs (mmcblk0p2): re-mounted. Opts: (null)
 Starting logging: OK
+Populating /dev using udev: udevd[100]: starting version 3.2.5
+random: udevd: uninitialized urandom read (16 bytes read)
+random: udevd: uninitialized urandom read (16 bytes read)
+random: udevd: uninitialized urandom read (16 bytes read)
+udevd[102]: starting eudev-3.2.5
+done
 Initializing random number generator... done.
-Starting network: stmmaceth e0018000.ethernet eth0: device MAC address ba:24:55:7e:f8:4f
-stmmaceth e0018000.ethernet eth0: fail to init PTP.
-udhcpc: started, v1.26.2
+Starting system message bus: dbus[129]: Unknown username "pulse" in message bus configuration file
+done
+Starting network: stmmaceth f0008000.ethernet eth0: device MAC address 56:46:65:60:1b:08
+Micrel KSZ9031 Gigabit PHY stmmac-0:00: attached PHY driver [Micrel KSZ9031 Gigabit PHY] (mii_bus:phy_addr=stmmac-0:00, irq=POLL)
+stmmaceth f0008000.ethernet eth0: No Safety Features support found
+stmmaceth f0008000.ethernet eth0: PTP not supported by HW
+IPv6: ADDRCONF(NETDEV_UP): eth0: link is not ready
+udhcpc: started, v1.29.3
 udhcpc: sending discover
-stmmaceth e0018000.ethernet eth0: Link is Up - 100Mbps/Full - flow control off
 udhcpc: sending discover
-udhcpc: sending select for 10.42.0.225
-udhcpc: lease of 10.42.0.225 obtained, lease time 3600
-deleting routers
-adding dns 10.42.0.1
-OK
-ssh-keygen: generating new host keys: RSA DSA 
-ECDSA ED25519 
-Starting sshd: OK
 random: crng init done
+random: 5 urandom warning(s) missed due to ratelimiting
+udhcpc: sending discover
+udhcpc: no lease, failing
+FAIL
+Starting mpd: OK
 
-Welcome to the ARC Software Development Platform
-axs103 login: root
+Welcome to the HSDK Platform
+hsdk login:
 ```
 
 Enter login `root` and press Enter.
@@ -367,7 +460,7 @@ tty0                tty42
 
 # Execution of Linux image on the target board with U-Boot
 
-It's possible to use U-Boot bootloader for loading and starting Linux image on AXS103 board.
+It's possible to use U-Boot bootloader for loading and starting Linux image on HSDK board.
 U-Boot itself could be whether pre-programmed in on-board SPI flash and start automatically on power-on or user may load it via JTAG similarly to how kernel image was loaded above.
 
 ## Preparing image with Linux kernel for loading with U-Boot
