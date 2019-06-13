@@ -103,8 +103,9 @@ In case of Digilent HS1/HS2 the following command-line should be used:
 
 mdb -pset=1 -psetname=core0 -digilent  output/images/vmlinux
 mdb -pset=2 -psetname=core1 -digilent -prop=download=2  output/images/vmlinux
-mdb -pset=2 -psetname=core1 -digilent -prop=download=2  output/images/vmlinux
-mdb -multifiles=core0,core1 -OK
+mdb -pset=3 -psetname=core2 -digilent -prop=download=2  output/images/vmlinux
+mdb -pset=4 -psetname=core3 -digilent -prop=download=2  output/images/vmlinux
+mdb -multifiles=core0,core1,core2,core3 -OK
 ```
 
 As an alternative to MDB for downloading elf to ARC HSDK it's possible to use OpenOCD and Digilent HS1/HS2 probe - more information on how to do it avaialble in this article: [AXS10x and OpenOCD](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/AXS10x-and-OpenOCD).
@@ -461,83 +462,70 @@ tty0                tty42
 # Execution of Linux image on the target board with U-Boot
 
 It's possible to use U-Boot bootloader for loading and starting Linux image on HSDK board.
-U-Boot itself could be whether pre-programmed in on-board SPI flash and start automatically on power-on or user may load it via JTAG similarly to how kernel image was loaded above.
+U-Boot itself could be whether pre-programmed in on-board SPI flash and start automatically on power-on or user may load it via JTAG similarly to how kernel image was loaded above. Linux image file executed by U-Boot is stored in "output/images" directory and has a name **uImage**. Put that file in the root of FAT32-formatted SD-card or in shared folder on TFTP server.
 
-## Preparing image with Linux kernel for loading with U-Boot
+## Building U-Boot for HSDK board
 
-Linux kernel built with Buildroot as described above will not be suitable for use with U-Boot as it requires post-processing resulting ELF-file to add U-Boot specific header in the beginning of the image.
-
-Fortunately Buildroot may handle it easily. Just start Buildroot's configuration utility with ```make menuconfig```, go to ***Kernel -> Kernel binary format*** and select ***uImage***. Save your new configuration, exit configuration utility and issue ```make``` command once again. You'll get "uImage" file in "output/images/vmlinux" folder. Now put that file in the root of FAT32-formatted SD-card or in shared folder on TFTP server.
-
-## Building U-Boot for AXS103 board
-
-Anyway U-Boot for AXS103 board could be built from upstream sources starting from v2015.10 (as of the writing this is the most recent release of U-Boot) that way:
+First of all U-Boot sources are fetch using next commands:
 ```bash
-wget ftp://ftp.denx.de/pub/u-boot/u-boot-2017.01.tar.bz2
-tar -xf u-boot-2017.01.tar.bz2
-cd u-boot-2017.01/
+wget ftp://ftp.denx.de/pub/u-boot/u-boot-2019.04.tar.bz2
+tar -xf u-boot-2019.04.tar.bz2
+cd u-boot-2019.04/
 ```
-Download the following patches that are missing from the current U-Boot release:
-```
-curl http://git.denx.de/?p=u-boot.git;a=patch;h=0b0db98be7e22f5b862b62f63db7ff6ab02a3a7f > 0001-axs103-Clean-up-smp_kick_all_cpus.patch
-curl http://git.denx.de/?p=u-boot.git;a=patch;h=2a5062ca9ecc22b88af2babf812b05dd97ecde46 > 0002-axs103-Support-slave-core-kick-start-on-axs103-v1.1-.patch
-```
-Apply those patches on top of unpacked U-Boot source tree:
-```
-patch -p1 < 0001-axs103-Clean-up-smp_kick_all_cpus.patch
-patch -p1 < 0002-axs103-Support-slave-core-kick-start-on-axs103-v1.1-.patch
-```
+To build U-Boot binaries arc-toolchain is required. You can use toolchain built by Buildroot, in this case add path **<path_to_buildroot>/output/host/bin** to $PATH environment variable. It is also possible to use prebuilt toolchain which is available here [arc-toolchain](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2018.09-release/arc_gnu_2018.09_prebuilt_uclibc_le_archs_linux_install.tar.gz). In this unpack downloaded archive in some place and add path **<path_to_archive>/arc_gnu_2018.09_prebuilt_uclibc_le_archs_linux_install/bin/** to $PATH environment variable.
 
 Configure U-Boot before building:
 ```
-make axs103_defconfig
+export CROSS_COMPILE=arc-linux-
+make hsdk_defconfig
 ```
 
 Now depending on use-case 2 different commands should be used.
- * for programming in on-board SPI flash: ```make u-boot.bin```
+ * for programming in on-board SPI flash: ```make ```
  * for loading U-Boot with debugger via JTAG: ```make mdbtrick```
 
-## Flashing U‐Boot in ARC AXS10x Software Development Platforms (SDP)  
-ARC AXS10x Software Development Platforms (SDP) have built-in SPI-flash storage which may be used to host auto-started applications such as bootloaders, etc.  
-Detailed instructions are available in this article:  
-[Flashing U‐Boot in ARC AXS10x Software Development Platforms (SDP)](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/Flashing-U%E2%80%90Boot-in-ARC-AXS10x-Software-Development-Platforms-%28SDP%29)
 
 ## Loading U-Boot with debugger via JTAG
-```bash
-### Ashling Opella-XD
-mdb -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -nooptions -OK -memxfersize=0x8000 u-boot
 
-### Digilent
+Ashling Opella-XD
+```
+ mdb -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -nooptions -OK -memxfersize=0x8000 u-boot
+```
+Digilent
+```
 mdb -digilent -prop=dig_speed=10000000 u-boot
 ```
 
 ## Preparing U-Boot for automatic load of Linux kernel
 
-Once U-Boot is loaded on the AXS103 board it could be used for loading Linux kernel image from different media manually and automatically.
+Once U-Boot is loaded on the HSDK board it could be used for loading Linux kernel image from different media manually and automatically.
 
 On execution of U-Boot you'll see this in serial console:
 ```
-U-Boot 2017.01 (Apr 05 2017 - 15:52:58 +0300)
+U-Boot 2019.4 (May 5 2019 - 18:43:19 +0300)
 
-I2C:   ready
-DRAM:  512 MiB
-NAND:  512 MiB
+CPU:   ARC HS38 v2.1c
+Model: snps,hsdk
+DRAM:  1 GiB
+Relocation Offset is: 3ef7f000
 MMC:   Synopsys Mobile storage: 0
-In:    serial0@e0022000
-Out:   serial0@e0022000
-Err:   serial0@e0022000
+Loading Environment from FAT... OK
+In:    serial0@f0005000
+Out:   serial0@f0005000
+Err:   serial0@f0005000
+Clock values are saved to environment
 Net:   
-Warning: ethernet@e0018000 (eth0) using random MAC address - ba:24:55:7e:f8:4f
-eth0: ethernet@e0018000
-Hit any key to stop autoboot:  0
-AXS#
+Warning: ethernet@f0008000 (eth0) using random MAC address - 96:f3:fa:6c:19:d9
+eth0: ethernet@f0008000
+Hit any key to stop autoboot:  0 
+hsdk#
 ```
 
 Press any key to stop count-down and make sure U-Boot doesn't go to execute automatic boot sequence.
 
 U-Boot is controlled with its specific set of commands. List of available commands could be obtained with ```?``` or ```help``` command like that:
 ```bash
-AXS# ?
+hsdk# ?
 ?       - alias for 'help'
 base    - print or set address offset
 bdinfo  - print Board Info structure
@@ -602,32 +590,7 @@ And so we may tune that script for our purposes.
  * To load Linux image from SD-card: ```setenv bootcmd fatload mmc 0\; bootm```
  * To load Linux image from TFTP server: ```setenv bootcmd dhcp\; bootm```
 
-Note that for loading image from TFTP server it's required:
- 1. To assign a valid MAC-address to AXS103 board with the following command: ```setenv ethaddr 66:55:44:33:22:11```
- 2. Specify IP-address of TFTP server with command: ```setenv serverip 10.11.12.13```
-
 When all preparations are done it's good to save modifications of U-Boot environment with ```saveenv``` command.
 
 And with ```boot``` command or with restart of U-Boot (whether with reset button if U-Boot is pre-programmed in SPI flash or with reload of U-Boot elf with MDB) you'll be able to load and start Linux kernel.
 
-# Video output via HDMI
-
-It is possible to attach a modern TV or computer monitor to ARC SDP board via HDMI cable.
-Even though on ARC SDP board there's only HDMI connector it's possible to use DVI monitor as well through DVI-HDVI converter.
-
-By default in Linux kernels starting from 4.10 device driver for ARC PGU is built as a kernel module and so is not loaded automatically on start. Moreover if initramfs is built outside of Buildroot there's a chance to not have corresponding modules there which makes it impossible to get video output working. But Buildroot takes care of copying kernel modules onto roofs so on target user may just say:
-```
-# modprobe arcpgu.ko
-# modprobe adv7511.ko
-```
-At this point debug console will appear on the screen.
-
-# Play video with mplayer on HDMI monitor
-
-Copy Big Buck Bunny video on USB flash-drive or on SD card from here http://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4
-
-Insert you storage media into ARC SDP, mount your storage and start playback with:
-```
-mplayer -vo fbdev2 BigBuckBunny_320x180.mp4
-```
-Note playback will be really-really slow on axs103 due to absent hardware acceleration of mp4 decoding and CPU frequency of only 100 MHz.
