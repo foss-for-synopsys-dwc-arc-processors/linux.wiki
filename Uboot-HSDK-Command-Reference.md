@@ -1,4 +1,4 @@
-The U-Boot bootloader is a powerful and flexible tool for an loading executable from different sources and running it on the target platform. 
+The U-Boot bootloader is a powerful and flexible tool for loading an executable from different sources and running it on the target platform. 
 
 The U-Boot implementation for the ARC HSDK was further extended with additional functionality that allows users to better manage the broad configurability of the ARC HSDK. 
 
