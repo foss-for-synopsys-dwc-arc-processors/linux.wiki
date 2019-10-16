@@ -23,11 +23,13 @@ Running ARC Linux on Various Supported Platforms
 ------------------------------------------------
  * [Getting Started with Linux on ARC AXS103 Software Development Platform (SDP)](Getting-Started-with-Linux-on-ARC-AXS103-Software-Development-Platform-(SDP))
  * [How to run ARC Linux on HS38 VDK](How-to-run-ARC-Linux-on-HS38-VDK)
+ * [Getting Started with Linux on ARC HSDK Platform](Getting-Started-with-Linux-on-ARC-HSDK)
 
 Kernel Internals
 ----------------
  * [ARC Linux Syscall ABI Compatibility](ARC-Linux-Syscall-ABI-Compatibility)
  * [Page tables implementation on ARC](Page-tables-implementation-on-ARC)
+ * [ARC MMU features ASID and SASID](ARC-MMU-features-ASID-and-SASID)
 
 Tips and Tricks
 ---------------
