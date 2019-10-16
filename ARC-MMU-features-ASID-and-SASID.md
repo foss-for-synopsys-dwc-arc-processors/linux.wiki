@@ -19,9 +19,10 @@ The issue it addresses is as follows: When a shared library is loaded and mapped
 Consider a libc code page containing code for malloc (assume it fits in 1 MMU page and also assume this page is dynamically loaded and mapped at same vaddr in each task). Every task that maps libc and calls malloc will incur a TLB Miss for that page, leading to a unique entry in MMU with same vaddr (and paddr since only 1 physical page exists) but distinct task ASID. SASID alleviates this extra TLB Miss / capacity overhead by decoupling the shared TLB entries from TLB entries.
 
 In terms of programming model:
-    * SASID mechanism in only enabled on **PID.S** being set.
-    * Shared TLB entries have **TLB.S** bit set and **TLB.ASID** actually contains SASID value (e.g. 0 for libc, 1 for libm, 2 for libpthead, 3 for libssp)
-    * MMU **SASID1:SASID0** contains a bitmap allowing up to 64 libraries to be shared, each bit representing contains pow2 of library SASID value (e.g. 0x1 for libc, 0x8 for libssp etc) thus represent the task shared library "subscriptions" e.g. if it maps only libc and libpthread it would be 0x5.
+
+* SASID mechanism in only enabled on `PID.S` being set.
+* Shared TLB entries have `TLB.S` bit set and `TLB.ASID`` actually contains SASID value (e.g. 0 for libc, 1 for libm, 2 for libpthead, 3 for libssp)
+* MMU `SASID1:SASID0` contain a bitmap, allowing up to 64 libraries to be shared, each bit representing pow2 of library SASID value (e.g. 0x1 for libc, 0x8 for libssp etc) thus represent the task shared library "subscriptions" e.g. if task maps only libc and libpthread `SASID0` is 0x5, `SASID1` is 0
 
 The requirement from OS is that libraries need to ba mapped at same virtual address across tasks.
 
