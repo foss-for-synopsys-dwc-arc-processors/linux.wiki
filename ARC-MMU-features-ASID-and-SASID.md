@@ -14,9 +14,9 @@ SASID is orthogonal and effectively opposite to ASID. It is a unique optimizatio
 
 It is useful for a high level OS (not an RTOS) which supports features such as mmap, Shared libraries and Dynamic loading of libraries \[[Note 1](#note-1)\]
 
-The issue it addresses is as follows: When a shared library is loaded and mapped by multiple tasks, the underlying code and rodata pages are shared and by definition only 1 copy exists in physical memory (and possibly cache) with each task simply "mmap" it in it's virtual address space. However at the MMU TLB level, the same library page requires distinct translation entries per task, due to ASID, even if mapping virtual address is the same.
+The issue it addresses is as follows: When a shared library is loaded and mapped by multiple tasks, the underlying code and rodata pages are by definition shared and only 1 copy exists in physical memory (and possibly cache). However at the MMU TLB level, the same library page requires distinct translation entries per task, due to ASID, even if mapping virtual address is same.
 
-Consider a libc code page containing code for malloc (assume it fits in 1 MMU page and also assume this page is dynamically loaded and mapped at same vaddr in each task). Every task that maps libc and calls malloc will incur a TLB Miss for that page, leading to a unique entry in MMU with same vaddr (and paddr since only 1 physical page exists) but distinct task ASID. SASID alleviates this extra TLB Miss / capacity overhead by decoupling the shared TLB entries from TLB entries.
+Consider a libc code page containing codr for malloc (assume it fits in 1 MMU page and that this page is mapped at same vaddr in each task). Every task that maps libc and calls malloc will incur a TLB Miss for that page, leading to a unique entry in MMU, with same vaddr (and paddr since only 1 physical page exists) but distinct ASID. SASID alleviates this extra TLB Miss / capacity overhead by decoupling the regular TLB entries from ones which can be shared.
 
 In terms of programming model:
 
@@ -24,9 +24,9 @@ In terms of programming model:
 * Shared TLB entries have `TLB.S` bit set and `TLB.ASID`` actually contains SASID value (e.g. 0 for libc, 1 for libm, 2 for libpthead, 3 for libssp)
 * MMU `SASID1:SASID0` contain a bitmap, allowing up to 64 libraries to be shared, each bit representing pow2 of library SASID value (e.g. 0x1 for libc, 0x8 for libssp etc) thus represent the task shared library "subscriptions" e.g. if task maps only libc and libpthread `SASID0` is 0x5, `SASID1` is 0
 
-The requirement from OS is that libraries need to ba mapped at same virtual address across tasks.
+The requirement from OS is that libraries need to be mapped at exactly same virtual address across tasks.
 
-Support for SASID feature was added in 2.6.35 kernel (out of tree) but the changes never made it to upstream kernel. It also required pairing changes in uClibc dynamic loader
+Support for SASID feature was added in 2.6.35 ARC Linux kernel (out of tree) but the changes never made it to upstream kernel. It also required pairing changes in uClibc dynamic loader
 
 The 2.6.35 kernel implementation can be found at:
 https://git.kernel.org/pub/scm/linux/kernel/git/vgupta/arc.git/log/?h=arc-history-pre-upstream&ofs=400
