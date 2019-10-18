@@ -18,7 +18,7 @@ The issue it addresses is as follows: When a shared library is loaded and mapped
 
 Consider a libc code page containing codr for malloc (assume it fits in 1 MMU page and that this page is mapped at same vaddr in each task). Every task that maps libc and calls malloc will incur a TLB Miss for that page, leading to a unique entry in MMU, with same vaddr (and paddr since only 1 physical page exists) but distinct ASID. SASID alleviates this extra TLB Miss / capacity overhead by decoupling the regular TLB entries from ones which can be shared.
 
-It must be noted that page sharing doesn't rely on SASID and works fine even without it. SASID allows more efficient access to shared pages by reducing the TLB Misses for such misses and decreasing the overall TLB pressure.
+It must be noted that page sharing in ARC Linux works well without SASID. It just enables more efficient access to such pages by reducing the TLB Misses and fewer entries overall decreases the TLB pressure of the system.
 
 In terms of programming model:
 
