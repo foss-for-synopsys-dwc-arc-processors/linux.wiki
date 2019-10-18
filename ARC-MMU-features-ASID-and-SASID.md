@@ -10,13 +10,15 @@ The TLB entries with Global bit set ignore the ASID and are always considered fo
 
 # 2. Shared Address Space Identifier: SASID
 
-SASID is orthogonal and effectively opposite to ASID. It is a unique optimization feature of ARC MMU which allows for sharing and reusing of TLB entries between tasks. In a nutshell, ASID allows segregation of TLB entries per task (even for same vaddr) while SASID allows aggregation of TLB entries between tasks.
+SASID is a unique optimization feature of ARC MMU which allows for sharing of TLB entries between tasks. It is converse of ASID: while ASID allows segregation of TLB entries across tasks (even for same vaddr), SASID allows reuse of TLB entries between tasks.
 
 It is useful for a high level OS (not an RTOS) which supports features such as mmap, Shared libraries and Dynamic loading of libraries \[[Note 1](#note-1)\]
 
 The issue it addresses is as follows: When a shared library is loaded and mapped by multiple tasks, the underlying code and rodata pages are by definition shared and only 1 copy exists in physical memory (and possibly cache). However at the MMU TLB level, the same library page requires distinct translation entries per task, due to ASID, even if mapping virtual address is same.
 
 Consider a libc code page containing codr for malloc (assume it fits in 1 MMU page and that this page is mapped at same vaddr in each task). Every task that maps libc and calls malloc will incur a TLB Miss for that page, leading to a unique entry in MMU, with same vaddr (and paddr since only 1 physical page exists) but distinct ASID. SASID alleviates this extra TLB Miss / capacity overhead by decoupling the regular TLB entries from ones which can be shared.
+
+Do note SASID is not fundamental to page sharing, it works fine when this feature is not available or disabled. It just enables more efficient access to such pages.
 
 In terms of programming model:
 
