@@ -46,7 +46,14 @@ mdb -pset=2 -psetname=core1 -prop=ident=0x00000150 -cmpd=soc -nsim -av2hs -core1
 mdb -multifiles=core0,core1 -cmpd=soc -run -cl
 ```
 
-Starting from nSIM 2019.06-eng003 is possible to use DW UART instead of ARC UART. For that use `-prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24` instead of previously used `-prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24`.
+## v5.5+ linux kernel NOTE:
+Starting from nSIM 2019.06 is possible to use DW UART instead of ARC UART. That allowd us to merge nSIM HS and HAPS HS defconfigs. So, with kernel version v5.5-rc1 (and newer) we get rid of "nsim_hs_smp_defconfig" and "nsim_hs_defconfig" defconfigs. nSIM 700 still exists but we switch it to DW UART too for consistent uart settings for all processor builds. IOW, starting from v5.5-rc1 kernel version:
+
+ * ARC HS38 default configuration matches "haps_hs_defconfig". Use `-prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24` instead of previously used `-prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24`
+
+ * ARC HS38 multi-core configuration matches "haps_hs_smp_defconfig". Use `-prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=0,use_connect=1` instead of previously used `-prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=0,use_connect=1`
+
+*  ARC770 defaut configuration matches "nsim_700_defconfig". Use `-prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24` instead of previously used `-prop=nsim_mem-dev=uart0`
 
 # Real hardware (ASIC/FPGA) via JTAG
 
