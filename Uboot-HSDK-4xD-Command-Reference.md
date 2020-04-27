@@ -226,11 +226,11 @@ u-boot update: OK
 ## U-Boot image recovery in on-board SPI-flash
 If U-boot image in on-board SPI-flash is damaged it is possible to recover it by sideloading new U-Boot executable in DDR of HSDK-4xD via JTAG with subsequent writing of binary image into SPI-flash.
 
-But before sideloading U-Boot executable to HSDK-4xD's DDR please deploy the most recent `sdcard.img` to your micro SD-card that will be used with HSDK-4xD. Check [ARC HSDK-4xD Buildroot release page](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot-demos/tree/hsdk-4xD-rc2) page for instructions on how to deploy `sdcard.img` to micro SD-card.
+But before sideloading U-Boot executable to HSDK-4xD's DDR please deploy the most recent `sdcard.img` to your micro SD-card that will be used with HSDK-4xD. Check [ARC HSDK-4xD Buildroot release page](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot-demos/releases/tag/hsdk-4xD-rc2) page for instructions on how to deploy `sdcard.img` to micro SD-card.
 
 Once micro SD-card is prepared and inserted into HSDK-4xD make sure DIP-switches in the corner of the board are in their default positions: `BIM` in `1:on, 2:on` state while both `BMC` and `BCS` should be in `1: on, 2:on` state.
 
-Now reset the HSDK-4xD board by pressing "Reset" button and load U-Boot Elf (download `u-boot` file from [ARC HSDK-4xD Buildroot release page](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot-demos/tree/hsdk-4xD-rc2)) using MDB:
+Now reset the HSDK-4xD board by pressing "Reset" button and load U-Boot Elf (download `u-boot` file from [ARC HSDK-4xD Buildroot release page](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot-demos/releases/tag/hsdk-4xD-rc2)) using MDB:
 ```
 mdb -digilent -cl -run u-boot
 ```
