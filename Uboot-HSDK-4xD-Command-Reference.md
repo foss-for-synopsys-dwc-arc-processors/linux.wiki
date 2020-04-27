@@ -102,9 +102,9 @@ bootm 0x82000000 - 0x81000000
 
 HSDK-4xD U-Boot contains several configuration patterns which can be used to
 setup HSDK-4xD hardware. Each configuration pattern contains information about instruction (L1), data (L1) and system-level (L2) caches
-state (enabled/disabled), iccm, dccm and csm mappings, non_volatile_limit value and CPU mask (`core_mask` variable) value.
+state (enabled/disabled), ICCM, DCCM and CSM mappings, `non_volatile_limit` value and CPU mask (`core_mask` variable) value.
 
-As of today HSDK-4xD U-Boot contains next configuration patterns:
+As of today HSDK-4xD U-Boot contains the following configuration patterns:
 ```
 hsdk_hs45d
 hsdk_hs47d
@@ -119,7 +119,7 @@ hsdk_hs48x3     (same configuration as 'hsdk_hs47dx3')
 hsdk_hs48x4     (same configuration as 'hsdk_hs47dx4')
 ```
 
-To choose a configuration use `run` command with configuration pattern name:
+To choose a configuration use `run` command with the configuration pattern name:
 ```
 run hsdk_hs48x2
 ```
@@ -135,7 +135,7 @@ CPU start mask is 0x3
 ```
 
 To launch a baremetal application on HSDK-4xD you need to setup entry points for all
-used cpus, load application binary to DDR, configure HW with `hsdk_init` command
+used CPUs, load application binary to DDR, configure HW with `hsdk_init` command
 and run application with `hsdk_go` command:
 ```
 fatload mmc 0:1 0x90000000 app.bin
@@ -146,19 +146,19 @@ hsdk_init
 hsdk_go
 ```
 
-`hsdk_go` is command to jump each CPU chosen by CPU mask (`core_mask` variable) to its entry point (`core_entry_X` variable). All CPUs which aren't chosen by CPU mask will be halted.
+`hsdk_go` is a command to jump each CPU chosen by CPU mask (`core_mask` variable) to its entry point (`core_entry_X` variable). All CPUs which aren't chosen by CPU mask will be halted.
 `hsdk_go` can be used with `halt` option to halt all CPUs before jump to entry points:
 ```
 hsdk_go halt
 ```
-CPUs can be start manually with debugger.
+CPUs can then be started manually with debugger connected via JTAG.
 
 ### hsdk_init and hsdk_go test
 You can test `hsdk_init` and `hsdk_go` commands with simple demo app.
 
 [Demo application source code](files/hsdk-uboot/demo-app.S)
 
-You can use [pebuild demo application binary](files/hsdk-uboot/app.bin) or build it yourself with next commands:
+You can use [pebuild demo application binary](files/hsdk-uboot/app.bin) or build it yourself with the following commands:
 * for GNU toolchain:
 ```
 arc-linux-gcc -mcpu=hs -nostdlib -e _start -Wl,-Ttext=0x90000000 -o app.elf demo-app.S
@@ -171,16 +171,16 @@ elf2bin app.elf app.bin
 ```
 
 
-Demo app has next functionality:
+Demo app has the following functionality:
 ```
 write 0x12345678 to (0xD0000000 + CPU_ID * 128)
 write ARC_IDENTITY to (0xD000004 + CPU_ID * 128)
 flush d$
 halt cpu
 ```
-Before test launching please deploy the most recent sdcard.img to your micro SD-card that will be used with HSDK-4xD and copy demo application binary to first SD-card partition. Check ARC HSDK-4xD Buildroot release page page for instructions on how to deploy sdcard.img to micro SD-card.
+Before test launching please deploy the most recent `sdcard.img` to your micro SD-card that will be used with HSDK-4xD and copy demo application binary to the first SD-card partition. Check ARC HSDK-4xD Buildroot release page page for instructions on how to deploy `sdcard.img` to micro SD-card.
 
-There is an example of launching demo application on hsdk_hs48x4 (quard core) configuration:
+There is an example of launching demo application on `hsdk_hs48x4` (quard-core) configuration:
 ```
 fatload mmc 0:1 0x90000000 app.bin
 run hsdk_hs48x4;
@@ -192,13 +192,13 @@ hsdk_init
 hsdk_go
 ```
 
-To check demo app execution result simply read 0xD0000XXX addresses
-with MDB or restart u-boot (by pressing "Reset" button) and read memory with next u-boot command:
+To check demo app execution result simply read `0xD0000XXX` addresses
+with MDB or restart U-Boot (by pressing "Reset" button) and read memory with the following U-Boot command:
 ```
 md 0xd0000000 64
 ```
 
-Check 0xd0000000, 0xd0000080, 0xd0000100 and 0xd0000180 addresses in MDB "Memory" palette or in `md` u-boot command output. You will see next pattern:
+Check `0xd0000000`, `0xd0000080`, `0xd0000100` and `0xd0000180` addresses in MDB's "Memory" palette or in U-Boot's `md` command output. You will see the following:
 ```
 d0000000: 12345678 00000054 XXXXXXXX XXXXXXXX
 d0000080: 12345678 00000154 XXXXXXXX XXXXXXXX
