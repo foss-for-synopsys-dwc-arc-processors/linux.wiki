@@ -201,13 +201,13 @@ d0000180: 12345678 00000352 XXXXXXXX XXXXXXXX
 ```
 
 ## U-Boot image update in on-board SPI-flash
-It is possible to update the U-Boot image that is automatically started by boot-ROM with a newer image using the `update_uboot` command provided in the default U-Boot environment:
+It is possible to update the U-Boot image that is automatically started by boot-ROM with a newer image using the `upgrade` command provided in the default U-Boot environment:
 ```
-run update_uboot
+run upgrade
 ```
-`update_uboot` command output:
+`upgrade` command output:
 ```
-hsdk# run update_uboot
+hsdk# run upgrade
 reading u-boot.head
 355204 bytes read in 25 ms (13.5 MiB/s)
 SF: Detected sst26wf016 with page size 256 Bytes, erase size 4 KiB, total 2 MiB
@@ -231,7 +231,7 @@ mdb -digilent -cl -run u-boot
 
 Once U-Boot on HSDK boots into command prompt just issue the following command:
 ```
-run update_uboot
+run upgrade
 ```
 
 ## Show help informations about generic U-Boot commands
