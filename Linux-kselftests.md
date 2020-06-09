@@ -22,3 +22,9 @@ BR2_TOOLCHAIN_BUILDROOT_CXX=y
 
 # Files you need to have in your image
 Copy ```linux/tools/testing/selftests/kselftest_module.sh``` into a directory with selftests in your image.
+
+# Run tests on target
+```
+cd /usr/lib/kselftests/
+./run_kselftest.sh
+```
