@@ -49,20 +49,21 @@ $ make list-defconfigs
 To configure Buildroot for generating images of filesystems and Linux kernel for ARC cores you may need one of the following minimal defconfigs:
  * `snps_arc700_axs101_defconfig` (build for AXS101 board), 
  * `snps_archs38_axs103_defconfig` (build for AXS103 board), 
- * `snps_archs38_haps_defconfig` (build for ZeBU or HAPS boards),
+ * `snps_archs38_haps_defconfig` (build for ZeBU or HAPS boards or nSIM simulation),
  * `snps_hs38_vdk_defconfig` (build for VDK with quad-core ARC HS38), 
  * `snps_hsdk_defconfig` (build for HSDK board)
 
-For example to build an image for the AXS103 board, configure it as simple as:
+To build an image for nSIM simulation (binary compatible with HAPS FPGA board)
 ```bash
-$ make snps_axs103_defconfig
+$ make snps_archs38_haps_defconfig
 ```
-However to build an image for standalone nSIM, we need to update the kernel configuration (as that is what differs for various targets)
+This builds a SMP Linux kernel by default. The kernel config for this buildroot configuration can be modified in several ways
 
 ```bash
-$ gvim configs/snps_axs103_defconfig
-change BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs"
-$ make snps_axs103_defconfig
+$ gvim configs/snps_archs38_haps_defconfig
+change BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs"     # picks a different kernel config in kernel sources
+$ make snps_archs38_haps_defconfig
+$ make linux-menuconfig                         # launches the kernel configuration menu 
 ```
 
 # Changing configuration for big-endian target
