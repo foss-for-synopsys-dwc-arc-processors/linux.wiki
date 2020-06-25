@@ -44,7 +44,7 @@ CONFIG_FW_LOADER_USER_HELPER=y
 CONFIG_IKCONFIG=y
 CONFIG_IKCONFIG_PROC=y
 ```
-Firmware test can execute with errors because of ```diff``` util difference in busybox.
+Firmware test can execute with errors because of ```diff``` util limitations in busybox.
 The script uses ```-Z``` option, that is not supported in ```diff``` from busybox. But ```-Z``` can be changed to ```-b``` option.
 Then test runs as it should. Nevertheless, it will fail on one of tests (test_request_firmware_nowait_custom_nofile ). 
 This test makes the system wait forever (checked on nsim and HSDK).
