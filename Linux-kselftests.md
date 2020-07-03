@@ -21,6 +21,8 @@ Enable these options in buildroot config:
 ```
 BR2_PACKAGE_PYTHON=y
 BR2_TOOLCHAIN_BUILDROOT_CXX=y
+BR2_PACKAGE_BUSYBOX_SHOW_OTHERS=y
+BR2_PACKAGE_LINUX_TOOLS_SELFTESTS=y
 ```
 
 # Files you need to have in your image
