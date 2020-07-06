@@ -34,6 +34,8 @@ cd /usr/lib/kselftests/
 ./run_kselftest.sh
 ```
 
+See example with [results](files/linux-kselftest/kselftest-result.log).
+
 # Known issues
 **Firmware test problem.**
 To make firmware test work we need to have some options to be activated in kernel config:
