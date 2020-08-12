@@ -22,7 +22,7 @@ Please refer to Buildroot documentation and in particular section [System requir
 Depending on Linux distribution installed on development host procedure of package installation will differ.
 On RedHat-based distros (RedHat, CentOS, Fedora etc) user needs to run:
 ```bash
-yum install -y subversion binutils bzip2 gcc gcc-c++ gawk gettext flex ncurses-devel zlib-devel make patch unzip perl-ExtUtils-MakeMaker glibc glibc-devel glibc-static quilt ncurses-lib sed sdcc intltool sharutils bison wget perl-devel
+sudo dnf install subversion binutils bzip2 gcc gcc-c++ gawk gettext flex ncurses-devel zlib-devel make patch unzip perl-ExtUtils-MakeMaker glibc glibc-devel glibc-static quilt ncurses-lib sed sdcc intltool sharutils bison wget perl-devel
 ```
 
 On Debian-based distros (Debian, Ubuntu, Mint etc) user needs to run:
