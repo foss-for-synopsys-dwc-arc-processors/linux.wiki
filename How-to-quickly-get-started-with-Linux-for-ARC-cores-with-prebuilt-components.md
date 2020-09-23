@@ -110,14 +110,24 @@ $ make ARCH=arc CROSS_COMPILE=arc-linux-
 The kernel binary `vmlinux` is generated.
 
 ### Run Linux with nSIM
-
-```bash
+* For Linux for ARC HS38:
+```
 $ nsimdrv -tcf=$NSIM_HOME/etc/tcf/templates/hs38_full.tcf -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24 vmlinux
 ```
 Without using .tcf file, full set of toggles need to be passed to `nsimdrv`
 
-```bash
+```
 $ nsimdrv -prop=nsim_isa_family=av2hs -prop=nsim_isa_core=1 -prop=chipid=0xffff -prop=nsim_isa_atomic_option=1 -prop=nsim_isa_ll64_option=1 -prop=nsim_mmu=4 -prop=mmu_pagesize=8192 -prop=mmu_super_pagesize=2097152 -prop=mmu_stlb_entries=16 -prop=mmu_ntlb_ways=4 -prop=mmu_ntlb_sets=128 -prop=icache=32768,64,4,0 -prop=dcache=16384,64,2,0 -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_div_rem_option=1 -prop=nsim_isa_mpy_option=9 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_isa_number_of_interrupts=32 -prop=nsim_isa_number_of_external_interrupts=32 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 -prop=nsim_isa_pct_interrupt=1 -prop=nsim_mem-dev=uart0,base=0xc0fc1000,irq=24 -prop=nsim_isa_aps_feature=1 -prop=nsim_isa_num_actionpoints=4 vmlinux
+```
+
+* For Linux for ARC 770D:
+```
+$ nsimdrv -tcf=$NSIM_HOME/etc/tcf/templates/arc770d.tcf -prop=nsim_mem-dev=uart0,base=0xf0000000,kind=dwuart,irq=24 -on=nsim_trace -prop=nsim_trace-output=trace.txt -prop=nsim_isa_atomic_option=1 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=icache=32768,64,2,0 -prop=dcache=32768,64,4,0 vmlinux
+```
+Without using .tcf file, full set of toggles need to be passed to `nsimdrv`
+
+```
+$ nsimdrv -prop=nsim_isa_family=a700 -prop=nsim_isa_atomic_option=1 -prop=nsim_mmu=3 -prop=icache=32768,64,2,0 -prop=dcache=32768,64,4,0 -prop=nsim_isa_dpfp=none -prop=nsim_isa_shift_option=2 -prop=nsim_isa_swap_option=1 -prop=nsim_isa_bitscan_option=1 -prop=nsim_isa_sat=1 -prop=nsim_isa_mpy32=1 -prop=nsim_isa_enable_timer_0=1 -prop=nsim_isa_enable_timer_1=1 -prop=nsim_mem-dev=uart0,kind=dwuart,base=0xf0000000,irq=24 -prop=isa_counters=1 -prop=nsim_isa_pct_counters=8 -prop=nsim_isa_pct_size=48 vmlinux
 ```
 
 # Troubleshooting
@@ -128,4 +138,8 @@ $ nsimdrv -prop=nsim_isa_family=av2hs -prop=nsim_isa_core=1 -prop=chipid=0xffff 
     module load gmake/3.81
     ```
 
- 2. Trouble accessing github
+2. If you've got an error `Makefile: *** source directory cannot contain spaces or colons.  Stop`, you should check the paths to `gmake` binary. You can obtain correct path by typing `module load gmake/4.3`.
+ 
+ 3. If you've got an error `flex: -Cf/-CF and %option yylineno are incompatible`, you should remove all occurrences of `/usr/local/bin`, `/usr/local/sbin` and `~/.local/bin` from `$PATH`. 
+ 
+ 4. If you have no output after loading vmlinux in nSim using .tcf, please make sure that hardware options are also present in nSim configuration section in .tcf.
