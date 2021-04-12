@@ -24,6 +24,7 @@ Running ARC Linux on Various Supported Platforms
  * [Getting Started with Linux on ARC AXS103 Software Development Platform (SDP)](Getting-Started-with-Linux-on-ARC-AXS103-Software-Development-Platform-(SDP))
  * [How to run ARC Linux on HS38 VDK](How-to-run-ARC-Linux-on-HS38-VDK)
  * [Getting Started with Linux on ARC HSDK Platform](Getting-Started-with-Linux-on-ARC-HSDK)
+ * [How to run and debug ARC Linux kernel (with MetaWare Debugger)](How-to-run-ARC-Linux-kernel-and-debug-(with-MetaWare-Debugger))
 
 Kernel Internals
 ----------------
