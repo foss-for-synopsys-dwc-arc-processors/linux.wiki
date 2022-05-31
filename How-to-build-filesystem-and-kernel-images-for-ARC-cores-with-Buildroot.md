@@ -61,7 +61,7 @@ This builds a SMP Linux kernel by default. The kernel config for this buildroot 
 
 ```bash
 $ gvim configs/snps_archs38_haps_defconfig
-change BR2_LINUX_KERNEL_DEFCONFIG="nsim_hs"     # picks a different kernel config in kernel sources
+change BR2_LINUX_KERNEL_DEFCONFIG="haps_hs"     # picks a different kernel config in kernel sources
 $ make snps_archs38_haps_defconfig
 $ make linux-menuconfig                         # launches the kernel configuration menu 
 ```
