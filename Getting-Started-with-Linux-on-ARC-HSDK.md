@@ -12,14 +12,14 @@ This process involves using Buildroot.  Users not already familiar with Buildroo
 
 Download Buildroot from upstream Buildroot project:
 ```bash
-$ wget https://buildroot.org/downloads/buildroot-2019.05.tar.gz
-$ tar -xvf buildroot-2019.05.tar.gz
-$ cd buildroot-2019.05
+$ wget https://buildroot.org/downloads/buildroot-2022.08.tar.gz
+$ tar -xvf buildroot-2022.08.tar.gz
+$ cd buildroot-2022.08
 ```
 
 Now configure Buildroot to use default configuration for ARC HSDK and execute building procedure:
 ```bash
-$ make snps_hsdk_defconfig
+$ make snps_archs38_hsdk_defconfig
 $ make
 ```
 
