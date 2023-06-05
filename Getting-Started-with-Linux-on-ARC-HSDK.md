@@ -33,6 +33,19 @@ Note that build will produce following files in `output/images/` folder:
 * `u-boot.bin` - this is a binary image of U-Boot bootloader, it is meant to be programmed in the ARC HSDK SPI flash and then autostart on power-on.
 * `uImage` - this is Linux kernel prepared for loading by U-Boot bootloader. When `u-boot.bin` is programmed in HSDK' SPI flash and autostarts on power-on it will attempt to find uImage on the first partition of the SD-card.
 
+# Installation of prebuild image on micro-SD card
+
+Prebuilt software is available  as a form of an micro-SD card image containing all required software, 
+including uImage, root file system as well as U-Boot environment. The image can be obtained following this link: [sdcard.img](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/download/arc-2017.11-hsdk-release/sdcard.img). To deploy that image on micro-SD card:
+
+* On Linux hosts, use dd command as follows: 
+`sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M`
+ note it is required to first make sure no partitions 
+of this SD-card is mounted currently, otherwise results of dd command 
+will be overridden by previous contents of the card producing completely unexpected results.
+* On Windows hosts, use "Win32 Disk Imager" utility, available here: 
+https://sourceforge.net/projects/win32diskimager/
+
 # Building Linux Kernel for Loading Using a Debugger
 
 If you want to use a debugger for loading and running your Linux kernel then you need to modify
@@ -55,19 +68,6 @@ Completely delete content for this option (`BR2_ROOTFS_POST_IMAGE_SCRIPT=""`):
 ```plain
 System configuration -> Custom scripts to run after creating filesystem images
 ```
-
-# Installation of prebuild image on micro-SD card
-
-Prebuilt software is available  as a form of an micro-SD card image containing all required software, 
-including uImage, root file system as well as U-Boot environment. The image can be obtained following this link: [sdcard.img](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/download/arc-2017.11-hsdk-release/sdcard.img). To deploy that image on micro-SD card:
-
-* On Linux hosts, use dd command as follows: 
-`sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M`
- note it is required to first make sure no partitions 
-of this SD-card is mounted currently, otherwise results of dd command 
-will be overridden by previous contents of the card producing completely unexpected results.
-* On Windows hosts, use "Win32 Disk Imager" utility, available here: 
-https://sourceforge.net/projects/win32diskimager/
 
 # Preparation of HSDK board
 
