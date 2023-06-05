@@ -2,22 +2,24 @@ This article provides basic information on how to get linux up and running on th
 
 # ARC HSDK Hardware setup
 
-The ARC HSDK development system is based on a custom designed Synopsys ARC SoC containing the ARC HS38x4 (quad core) processor.  
+The ARC HSDK development system is based on a custom designed Synopsys ARC SoC containing the ARC HS38x4 (quad core) processor. Please refer to the [ARC HSDK User guide](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/docs/ARC_HSDK_User_Guide.pdf) document for detailed information about how to setup the board for initial operation.
 
-Please refer to the [ARC HSDK User guide](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/docs/ARC_HSDK_User_Guide.pdf) document for detailed information about how to setup the board for initial operation.
+# Preparing Buildroot for Building Linux Images
 
-# Creation of software image including Linux kernel and filesystem with Buildroot
-
-This process involves using Buildroot.  Users not already familiar with Buildroot should first read this article which covers Buildroot usage in more details: [How to build filesystem and kernel images for ARC cores with Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
+Users which are not familiar with Buildroot should read this article first: [How to build filesystem and kernel images for ARC cores with Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot). It covers Buildroot usage in more details.
 
 Download Buildroot from upstream Buildroot project:
+
 ```bash
 $ wget https://buildroot.org/downloads/buildroot-2022.08.tar.gz
 $ tar -xvf buildroot-2022.08.tar.gz
 $ cd buildroot-2022.08
 ```
 
-Now configure Buildroot to use default configuration for ARC HSDK and execute building procedure:
+# Building Linux Kernel and Filesystem Images for Loading Using U-Boot
+
+Configure Buildroot to use a default configuration for ARC HSDK and start building:
+
 ```bash
 $ make snps_archs38_hsdk_defconfig
 $ make
@@ -29,7 +31,30 @@ Note that build will produce following files in `output/images/` folder:
 * `sdcard.img` - binary image to be deployed on a micro-SD card, containing everything required to boot into user shell
 * `rootfs.cpio`, rootfs.tar - these 2 files contain minimalistic rootfs, for example "rootfs.cpio" could be re-used when manually building Linux kernel for ARC boards.
 * `u-boot.bin` - this is a binary image of U-Boot bootloader, it is meant to be programmed in the ARC HSDK SPI flash and then autostart on power-on.
-* `uImage` - this is Linux kernel prepared for loading by U-Boot bootloader. When `u-boot.bin` is programmed in HSDK' SPI flash and autostarts on power-on it will attempt to find uImage on the first partition of the SD-card. But if one wants to load Linux kernel directly via JTAG then `vmlinux` should be built, for that run `make menuconfig`, go to "Kernel -> Kernel binary format" and  select `vmlinux` (`BR2_LINUX_KERNEL_VMLINUX`).
+* `uImage` - this is Linux kernel prepared for loading by U-Boot bootloader. When `u-boot.bin` is programmed in HSDK' SPI flash and autostarts on power-on it will attempt to find uImage on the first partition of the SD-card.
+
+# Building Linux Kernel for Loading Using a Debugger
+
+If you want to use a debugger for loading and running your Linux kernel then you need to modify
+the default configuration first. Configure Buildroot to use a default configuration for ARC HSDK and
+go to the configuration menu:
+
+```bash
+$ make snps_archs38_hsdk_defconfig
+$ make menuconfig
+```
+
+Choose this option (corresponds to `BR2_LINUX_KERNEL_UIMAGE=n` and `BR2_LINUX_KERNEL_VMLINUX=y`):
+
+```plain
+Kernel -> Kernel binary format -> vmlinux
+```
+
+Completely delete content for this option (`BR2_ROOTFS_POST_IMAGE_SCRIPT=""`):
+
+```plain
+System configuration -> Custom scripts to run after creating filesystem images
+```
 
 # Installation of prebuild image on micro-SD card
 
