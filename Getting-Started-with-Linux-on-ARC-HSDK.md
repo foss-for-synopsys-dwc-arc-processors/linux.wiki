@@ -1,11 +1,21 @@
-This article provides basic information on how to get linux up and running on the ARC HS Development Kit (HSDK) platform.
+This article provides basic information on how to get Linux up and running on the ARC HS Development Kit (HSDK) platform.
 
-# ARC HSDK Hardware setup
+# Preparing ARC HS Development Kit
 
 The ARC HSDK development system is based on a custom designed Synopsys ARC SoC containing the ARC HS38x4 (quad core) processor. Please refer to board's documentation for detailed information about how to setup the board for initial operation:
 
 * [ARC HS Development Kit](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home#arc-hs-development-kit-1)
 * [ARC HS4x/HS4xD Development Kit](https://github.com/foss-for-synopsys-dwc-arc-processors/ARC-Development-Systems-Forum/wiki/ARC-Development-Systems-Forum-Wiki-Home#arc-hs4xhs4xd-development-kit-1)
+
+In short, preparation of HSDK board consists of following steps:
+
+1. Insert a prepared micro-SD card in the micro-SD card slot of the HSDK board (read further about how to prepare a micro-SD card).
+2. DIP-switch `BIM` should be in `1:off`, `2:on` state while both `BMC` and `BCS` should be in `1:on`, `2:on` state.
+3. Connect HSDK board to host PC using micro-USB <-> USB cable and insert a power adapter.
+
+The image below shows a correct board setup:
+
+<img src="https://raw.githubusercontent.com/wiki/foss-for-synopsys-dwc-arc-processors/linux/images/hsdk_page/connection_setup.jpeg" width="700">
 
 # Preparing Buildroot for Building Linux Images
 
