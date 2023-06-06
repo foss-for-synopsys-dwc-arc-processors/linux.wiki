@@ -17,6 +17,22 @@ The image below shows a correct board setup:
 
 <img src="https://raw.githubusercontent.com/wiki/foss-for-synopsys-dwc-arc-processors/linux/images/hsdk_page/connection_setup.jpeg" width="700">
 
+# Connecting to a Serial Port Terminal
+
+Debug console will be instantiated on so-called "data-port".
+As a result, we may interact with running Linux distribution by means of serial console.
+
+To use serial console we must setup serial-port terminal on host PC/laptop. In case of Windows we may use HyperTerminal or Putty, in case of Linux host we may use minicom, gtkterm or cutecom.
+Terminal client must be set to **baud-rate 115200, 8 data bits, No parity, 1 stop Bit, No HW/SW flow control** .
+
+Once board is booted in debug terminal next message will appear:
+```
+Welcome to the ARC Software Development Platform
+hsdk login: root
+# 
+```
+Enter **root** to log in.
+
 # Preparing Buildroot for Building Linux Images
 
 Users which are not familiar with Buildroot should read this article first: [How to build filesystem and kernel images for ARC cores with Buildroot](https://github.com/foss-for-synopsys-dwc-arc-processors/linux/wiki/How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot). It covers Buildroot usage in more details.
@@ -29,7 +45,9 @@ $ tar -xvf buildroot-2022.08.tar.gz
 $ cd buildroot-2022.08
 ```
 
-# Building Linux Kernel and Filesystem Images for Loading Using U-Boot
+# Building the Linux Kernel and Booting Using U-Boot
+
+## Building the Linux kernel
 
 > ℹ️ You can find the latest prebuilt image for SD card on
 > [a release page for HSDK](https://github.com/foss-for-synopsys-dwc-arc-processors/buildroot/releases/tag/arc-2017.11-hsdk-release).
@@ -56,7 +74,9 @@ Then you can write `sdcard.img` to micro-SD card:
   otherwise the result is undefined.
 * On Windows hosts, use [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/) utility.
 
-# Building Linux Kernel for Loading Using a Debugger
+# Building the Linux Kernel and Booting Using a Debugger
+
+## Building the Linux kernel
 
 If you want to use a debugger for loading and running your Linux kernel then you need to modify
 the default configuration first. Configure Buildroot to use a default configuration for ARC HSDK and
@@ -69,83 +89,52 @@ $ make menuconfig
 
 Choose this option (corresponds to `BR2_LINUX_KERNEL_UIMAGE=n` and `BR2_LINUX_KERNEL_VMLINUX=y`):
 
-```plain
+```
 Kernel -> Kernel binary format -> vmlinux
 ```
 
 Completely delete content for this option (`BR2_ROOTFS_POST_IMAGE_SCRIPT=""`):
 
-```plain
+```
 System configuration -> Custom scripts to run after creating filesystem images
 ```
 
-# Preparation of HSDK board
+Then build the Linux kernel:
 
-## IO connections for Console
-Preparation of HSDK board consists of following steps:
-1) Insert prepared micro-SD card in the micro-SD card slot of the HSDK board.
-2) DIP-switch BIM should be in 1:off, 2:on state while both BMC and BCS should be in 1: on, 2:on state.
-3) Connect HSDK board to host PC using micro-USB<->USB cable and insert power adapter.
-
-The image below shows correct board setup:
-![HSDK board setup](https://raw.githubusercontent.com/wiki/foss-for-synopsys-dwc-arc-processors/linux/images/hsdk_page/connection_setup.jpeg)
-
-## Setup debug console
-Debug console will be instantiated on so-called "data-port".
-As a result, we may interact with running Linux distribution by means of serial console.
-
-To use serial console we must setup serial-port terminal on host PC/laptop. In case of Windows we may use HyperTerminal or Putty, in case of Linux host we may use minicom, gtkterm or cutecom.
-Terminal client must be set to **baud-rate 115200, 8 data bits, No parity, 1 stop Bit, No HW/SW flow control** .
-
-Once board is booted in debug terminal next message will appear:
+```bash
+$ make
 ```
-Welcome to the ARC Software Development Platform
-hsdk login: root
-# 
-```
-Enter **root** to log in.
 
-# Execution of Linux image on the target board with MetaWare debugger via JTAG
+## Loading Using MDB and Ashling Opella-XD JTAG probe
 
-After Buildroot has successfully created the image we need to load this Linux image onto the target and run it. And that's exactly the case when we want to have "vmlinux" created by Buildroot instead of "uImage", so follow instructions above and enable BR2_LINUX_KERNEL_VMLINUX.
+Make sure that JTAG-probe is attached to the board. Then use these commands for MetaWare Debugger:
 
-## Preparation of the target board
-
-### IO connections for Console
- 1. Connect USB-keyboard to the USB-port of the board
- 2. Connect USB-cable from your host PC to the DataPort (used for serial communication and for built-in Digilent JTAG)
-
-Debug console will be instantiated on so-called "data-port".
-As a result, we may interact with running Linux distribution by means of serial console.
-
-To use serial console we must setup serial-port terminal on host PC/laptop. In case of Windows we may use HyperTerminal or Putty, in case of Linux host we may use minicom, gtkterm or cutecom. Terminal client must be set to baud-rate 115200, 8 bits.
-
-### Execution
-
-Make sure JTAG-probe is attached to the board.
-
-We may use either Ashling Opella-XD JTAG probe or Digilent HS1/HS2 probe to connect to the ARC HSDK.
-
-In case of Ashling Opella-XD the following command-line should be used (for MetaWare Debugger (mdb)):
 ```bash
 mdb -pset=1 -psetname=core0 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -memxfersize=0x8000 output/images/vmlinux
 mdb -pset=2 -psetname=core1 -DLL=opxdarc.so -prop=jtag_frequency=12MHz -prop=jtag_optimise=1 -prop=download=2 output/images/vmlinux
 mdb -multifiles=core0,core1 -run -cl
 ```
 
-In case of Digilent HS1/HS2 the following command-line should be used:
-```bash
+## Loading Using MDB and Digilent HS1/HS2 probe
 
-mdb -pset=1 -psetname=core0 -digilent  output/images/vmlinux
-mdb -pset=2 -psetname=core1 -digilent -prop=download=2  output/images/vmlinux
-mdb -pset=3 -psetname=core2 -digilent -prop=download=2  output/images/vmlinux
-mdb -pset=4 -psetname=core3 -digilent -prop=download=2  output/images/vmlinux
+Make sure that USB cable is attached to the board and [Digilent Adept runtime and utilitied](https://digilent.com/shop/software/digilent-adept/download) are isntalled. Then use these commands for MetaWare Debugger:
+
+```bash
+mdb -pset=1 -psetname=core0 -digilent output/images/vmlinux
+mdb -pset=2 -psetname=core1 -digilent -prop=download=2 output/images/vmlinux
+mdb -pset=3 -psetname=core2 -digilent -prop=download=2 output/images/vmlinux
+mdb -pset=4 -psetname=core3 -digilent -prop=download=2 output/images/vmlinux
 mdb -multifiles=core0,core1,core2,core3 -OK
 ```
 
+## Loading Using OpenOCD and Digilent HS1/HS2 probe
+
 As an alternative to MDB for downloading elf to ARC HSDK it's possible to use OpenOCD and Digilent HS1/HS2 probe - more information on how to do it avaialble in this article: [AXS10x and OpenOCD](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/AXS10x-and-OpenOCD).
 
-At this point the following log messages should appear in the console:
+# Working with Linux After Loading the Kernel
+
+The following log messages should appear in the console after loading and running the kernel:
+
 ```
 Linux version 4.19.9 (didin@ru20arcgnu1) (gcc version 8.2.1 20180814 (Buildroot 2018.11-rc1-04991-gb17b76d030)) #3 SMP PREEMPT Wed Apr 24 16:26:10 MSK 2019
 Memory @ 80000000 [1536M] 
