@@ -19,19 +19,63 @@ The image below shows a correct board setup:
 
 # Connecting to a Serial Port Terminal
 
-Debug console will be instantiated on so-called "data-port".
-As a result, we may interact with running Linux distribution by means of serial console.
+Connecting HSDK to the host computer allows you using a serial port terminal for interacting
+with the board. You can use any software to connect to the serial port terminal:
 
-To use serial console we must setup serial-port terminal on host PC/laptop. In case of Windows we may use HyperTerminal or Putty, in case of Linux host we may use minicom, gtkterm or cutecom.
-Terminal client must be set to **baud-rate 115200, 8 data bits, No parity, 1 stop Bit, No HW/SW flow control** .
+* On Windows you can use HyperTerminal or Putty.
+* On Linux you can use `minicom`, `gtkterm`, `cutecom`, etc.
 
-Once board is booted in debug terminal next message will appear:
+For any of them, you need to configure parameters to interact with the serial port this way:
+
+* baud-rate 115200
+* 8 data bits
+* 1 stop Bit
+* No HW/SW flow control
+
+## An Example for minicom
+
+For `minicom` use this command:
+
+```bash
+$ minicom -8 -b 115200 -D /dev/ttyUSB0 -s
 ```
-Welcome to the ARC Software Development Platform
-hsdk login: root
-# 
+
+Then choose `Serial port setup`, press `F` to disable `Hardware Flow Control`, press `Enter` key
+and then choose `Exit` to close the configuration menu.
+
+After resetting HSDK you will see this output of the bootloader:
+
 ```
-Enter **root** to log in.
+********************************
+**       Synopsys, Inc.       **
+**   ARC HS Development Kit   **
+********************************
+** IC revision: Rev 2.0
+** Bootloader verbosity: Normal
+** Starting HS Core 1
+** HS Core running @ 500 MHz
+fptr = 8** HS Core fetching application from SPI flash
+** HS Core starting application
+<debug_uart> 
+
+U-Boot 2020.01 (Apr 26 2020 - 22:30:20 +0300)
+
+CPU:   ARC HS v4.0 at 500 MHz
+Model: snps,hsdk-4xd
+Board: Synopsys ARC HS4x/HS4xD Development Kit
+DRAM:  1 GiB
+Relocation Offset is: 3ef8a000
+MMC:   mmc0@f000a000: 0
+Loading Environment from FAT... MMC: no card present
+In:    serial0@f0005000
+Out:   serial0@f0005000
+Err:   serial0@f0005000
+Clock values are saved to environment
+Net:   
+Warning: ethernet@f0008000 (eth0) using random MAC address - c2:26:b0:99:98:4a
+eth0: ethernet@f0008000
+hsdk-4xd# 
+```
 
 # Preparing Buildroot for Building Linux Images
 
