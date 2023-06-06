@@ -190,7 +190,7 @@ openocd -f board/snps_hsdk.cfg
 Then GDB servers for all 4 cores are started: 3333 — for 4th core, 3336 — for 1st core. You can debug Linux in a single core mode by connecting to the 1st core (which is on 3336 port):
 
 ```
-$ arc-elf32-gdb vmlinux
+$ arc-elf32-gdb output/images/vmlinux
 (gdb) target remote :3336
 Remote debugging using :3336
 0xbff8a400 in ?? ()
@@ -208,16 +208,16 @@ To run debug cores it’s necessary to run GDB for each core separately (cores 2
 
 ```bash
 # Load and run core #2
-$ arc-elf32-gdb -ex "target remote :3335" -ex "load" -ex "c" vmlinux
+$ arc-elf32-gdb -ex "target remote :3335" -ex "load" -ex "c" output/images/vmlinux
 
 # Load and run core #3
-$ arc-elf32-gdb -ex "target remote :3334" -ex "load" -ex "c" vmlinux
+$ arc-elf32-gdb -ex "target remote :3334" -ex "load" -ex "c" output/images/vmlinux
 
 # Load and run core #4
-$ arc-elf32-gdb -ex "target remote :3333" -ex "load" -ex "c" vmlinux
+$ arc-elf32-gdb -ex "target remote :3333" -ex "load" -ex "c" output/images/vmlinux
 
 # Load and run core #1 (main one)
-$ arc-elf32-gdb -ex "target remote :3336" -ex "load" -ex "c" vmlinux
+$ arc-elf32-gdb -ex "target remote :3336" -ex "load" -ex "c" output/images/vmlinux
 ```
 
 # Working with Linux After Loading the Kernel
