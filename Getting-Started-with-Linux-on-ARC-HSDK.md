@@ -129,7 +129,52 @@ mdb -multifiles=core0,core1,core2,core3 -OK
 
 ## Loading Using OpenOCD and Digilent HS1/HS2 probe
 
-As an alternative to MDB for downloading elf to ARC HSDK it's possible to use OpenOCD and Digilent HS1/HS2 probe - more information on how to do it avaialble in this article: [AXS10x and OpenOCD](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/AXS10x-and-OpenOCD).
+It's possible to use OpenOCD and Digilent HS1/HS2 probe for loading and debugging the Linux kernel on HSDK. You can find detailed instructions in [AXS SDP and OpenOCD](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/wiki/AXS-SDP-and-OpenOCD) article (the same procedures are applicable for HSDK). There is a short guide for HSDK below.
+
+If you've downloaded IDE bundle for Linux then you can run OpenOCD this way (replace `<ide>` by a path to the directory of IDE bundle):
+
+```bash
+$ <ide>/bin/openocd -s <ide>/share/openocd/scripts -f board/snps_hsdk.cfg
+```
+
+If you've built and installed OpenOCD manually then you can run OpenOCD this way:
+
+```bash
+openocd -f board/snps_hsdk.cfg
+```
+
+Then GDB servers for all 4 cores are started: 3333 — for 4th core, 3336 — for 1st core. You can debug Linux in a single core mode by connecting to the 1st core (which is on 3336 port):
+
+```
+$ arc-elf32-gdb vmlinux
+(gdb) target remote :3336
+Remote debugging using :3336
+0xbff8a400 in ?? ()
+(gdb) load
+Loading section .vector, size 0x2000 lma 0x90000000
+Loading section .init.ramfs, size 0x370d7c lma 0x90002000
+Loading section .init.data, size 0x59c4 lma 0x90372d80
+...
+Start address 0x9037e000, load size 12871904
+Transfer rate: 354 KB/sec, 15019 bytes/write.
+(gdb) c
+```
+
+To run debug cores it’s necessary to run GDB for each core separately (cores 2-4 must be initialized first):
+
+```bash
+# Load and run core #2
+$ arc-elf32-gdb -ex "target remote :3335" -ex "load" -ex "c" vmlinux
+
+# Load and run core #3
+$ arc-elf32-gdb -ex "target remote :3334" -ex "load" -ex "c" vmlinux
+
+# Load and run core #4
+$ arc-elf32-gdb -ex "target remote :3333" -ex "load" -ex "c" vmlinux
+
+# Load and run core #1 (main one)
+$ arc-elf32-gdb -ex "target remote :3336" -ex "load" -ex "c" vmlinux
+```
 
 # Working with Linux After Loading the Kernel
 
