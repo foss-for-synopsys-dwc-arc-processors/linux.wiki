@@ -84,9 +84,9 @@ Users which are not familiar with Buildroot should read this article first: [How
 Download Buildroot from upstream Buildroot project:
 
 ```bash
-$ wget https://buildroot.org/downloads/buildroot-2022.08.tar.gz
-$ tar -xvf buildroot-2022.08.tar.gz
-$ cd buildroot-2022.08
+$ wget https://buildroot.org/downloads/buildroot-2023.02.1.tar.gz
+$ tar -xvf buildroot-2023.02.1.tar.gz
+$ cd buildroot-2023.02.1
 ```
 
 # Building the Linux Kernel and Booting Using U-Boot
