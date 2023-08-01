@@ -19,6 +19,14 @@ Building ARC Linux
 * [[Building Linux kernel and Filesystem Separately]]
 * [[Configuring Buildroot and Linux Kernel]]
 
+Running ARC Linux on Simulators
+-------------------------------
+
+* [[Building Linux for a Simulation and Running on nSIM]]
+* [[Running Linux on nSIM Using MetaWare Debugger]]
+* [[Running Linux on VDK]]
+* [[Running Linux on QEMU]]
+
 Running ARC Linux on Various Supported Platforms
 ------------------------------------------------
  * [How to Build and Run OpenWRT for ARC](How-to-Build-and-Run-OpenWRT-for-ARC)
