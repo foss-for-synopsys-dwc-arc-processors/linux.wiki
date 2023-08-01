@@ -55,6 +55,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 
 * [How to get all dynamic printk messages on boot](How-to-get-all-dynamic-printk-messages-on-boot)
 * [How to enable USB mouse & keyboard in Qt applications](How-to-enable-USB-mouse-&-keyboard-in-Qt-applications)
+* [[Running 3D applications on HSDK]]
 * [[How to build minimalistic kernel image for ARC]]
 * [[ARC low level event logger]]
 * [[Cross compiling perf for ARC]]
