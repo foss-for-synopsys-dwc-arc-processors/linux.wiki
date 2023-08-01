@@ -1,5 +1,3 @@
-.. _ebpf-clang:
-
 Preface
 -------
 
