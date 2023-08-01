@@ -29,6 +29,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 
 * [[Building and Running ARC Linux for HSDK]]
 * [[Building and Running ARC Linux for AXS103 Software Development Platform]]
+* [[Flashing U‐Boot in ARC AXS10x Software Development Platforms (SDP)]]
 * [[Building and Running OpenWRT for ARC]]
 * [[Debugging ARC Linux on Hardware Platforms Using MetaWare Debugger]]
 * [[Debugging ARC Linux on Hardware Platforms Using OpenOCD]]
