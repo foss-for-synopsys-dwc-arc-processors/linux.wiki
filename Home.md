@@ -53,6 +53,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [How to enable USB mouse & keyboard in Qt applications](How-to-enable-USB-mouse-&-keyboard-in-Qt-applications)
 * [[ARC low level event logger]]
 * [[Cross compiling perf for ARC]]
+* [[Dummy wireless access point with bridging]]
 
 # Archive
 
