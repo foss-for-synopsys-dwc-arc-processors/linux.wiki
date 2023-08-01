@@ -33,6 +33,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [[Debugging ARC Linux on Hardware Platforms Using MetaWare Debugger]]
 * [[Debugging ARC Linux on Hardware Platforms Using OpenOCD]]
 * [How to run and debug ARC Linux kernel (with MetaWare Debugger)](How-to-run-ARC-Linux-kernel-and-debug-(with-MetaWare-Debugger))
+* [[Building and Running tflite (Tensorflow Lite) on ARC]]
 
 # eBPF Subsystem
 
