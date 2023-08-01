@@ -544,7 +544,7 @@ sshfs -o idmap=user,allow_other user@10.42.0.1:/nfs /nfs
 
 ### Preparing Tools
 
-`Build Clang for ARC <ebpf-clang>`{.interpreted-text role="ref"} and
+[[Build Clang for ARC|Building Clang with eBPF Target for ARC HS Hosts]] and
 place a directory with `clang` to `/nfs` (the full path to Clang root
 directory must be `/nfs/clang`).
 
