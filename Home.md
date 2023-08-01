@@ -34,6 +34,12 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [[Debugging ARC Linux on Hardware Platforms Using OpenOCD]]
 * [How to run and debug ARC Linux kernel (with MetaWare Debugger)](How-to-run-ARC-Linux-kernel-and-debug-(with-MetaWare-Debugger))
 
+# eBPF Subsystem
+
+* [[Cross compiling eBPF Programs]]
+* [[Building Linux Image for Working with eBPF in QEMU]]
+* [[Building Clang with eBPF Target for ARC HS Hosts]]
+
 # Kernel Internals
 
 * [ARC Linux Syscall ABI Compatibility](ARC-Linux-Syscall-ABI-Compatibility)
