@@ -32,11 +32,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [[Building and Running ARC Linux for HSDK]]
 * [[Uboot HSDK 4xD Command Reference]]
 * [[Uboot HSDK Command Reference]]
-* [[Building and Running tflite (Tensorflow Lite) on ARC]] (revisit)
-* [[How to prepare image and build TensorFlow for ARC HSDK]] (revisit)
 * [[Statistical profiling with Linux perf on HSDK board]]
-* [[DMA test client execution on AXS10x]]
-* [[Running 3D applications on HSDK]]
 
 ### AXS Software Development Platform
 
@@ -77,6 +73,11 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [[Run uClibc testsuite]]
 * [[Simple Wi Fi client on ARC development boards]]
 * [[SPEC2000 on ARC]]
+* [[USB over IP]]
+* [[DMA test client execution on AXS10x]]
+* [[Running 3D applications on HSDK]]
+* [[Building and Running tflite (Tensorflow Lite) on ARC]] (revisit)
+* [[How to prepare image and build TensorFlow for ARC HSDK]] (revisit)
 
 ## Archive
 
