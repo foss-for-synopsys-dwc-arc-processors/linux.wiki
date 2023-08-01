@@ -64,6 +64,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [[Manually build Qt4 from sources for ARC]]
 * [[Run uClibc testsuite]]
 * [[Simple Wi Fi client on ARC development boards]]
+* [[DMA test client execution on AXS10x]]
 
 # Archive
 
