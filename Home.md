@@ -14,13 +14,14 @@ Asking Questions and Reporting Issues with ARC Linux
 
 Building ARC Linux
 ------------------
- * [How to quickly get started with Linux for ARC cores with prebuilt components](How-to-quickly-get-started-with-Linux-for-ARC-cores-with-prebuilt-components)
- * [How to build filesystem and kernel images for ARC cores with Buildroot](How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
- * [How to Build and Run OpenWRT for ARC](How-to-Build-and-Run-OpenWRT-for-ARC)
 
+* [[Building Linux kernel with Filesystem Using Buildroot]]
+* [[Building Linux kernel and Filesystem Separately]]
+* [[Configuring Buildroot and Linux Kernel]]
 
 Running ARC Linux on Various Supported Platforms
 ------------------------------------------------
+ * [How to Build and Run OpenWRT for ARC](How-to-Build-and-Run-OpenWRT-for-ARC)
  * [Getting Started with Linux on ARC AXS103 Software Development Platform (SDP)](Getting-Started-with-Linux-on-ARC-AXS103-Software-Development-Platform-(SDP))
  * [How to run ARC Linux on HS38 VDK](How-to-run-ARC-Linux-on-HS38-VDK)
  * [Getting Started with Linux on ARC HSDK Platform](Getting-Started-with-Linux-on-ARC-HSDK)
@@ -36,3 +37,9 @@ Tips and Tricks
 ---------------
  * [How to get all dynamic printk messages on boot](How-to-get-all-dynamic-printk-messages-on-boot)
  * [How to enable USB mouse & keyboard in Qt applications](How-to-enable-USB-mouse-&-keyboard-in-Qt-applications)
+
+Archive
+-------
+
+ * [How to quickly get started with Linux for ARC cores with prebuilt components](How-to-quickly-get-started-with-Linux-for-ARC-cores-with-prebuilt-components)
+ * [How to build filesystem and kernel images for ARC cores with Buildroot](How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
