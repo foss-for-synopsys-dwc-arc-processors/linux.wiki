@@ -27,15 +27,27 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 
 ## Running ARC Linux on Various Supported Platforms
 
+### HS Development Kit
+
 * [[Building and Running ARC Linux for HSDK]]
+* [[Uboot HSDK 4xD Command Reference]]
+* [[Building and Running tflite (Tensorflow Lite) on ARC]] (revisit)
+* [[How to prepare image and build TensorFlow for ARC HSDK]] (revisit)
+* [[Statistical profiling with Linux perf on HSDK board]]
+* [[DMA test client execution on AXS10x]]
+* [[Running 3D applications on HSDK]]
+
+### AXS Software Development Platform
+
 * [[Building and Running ARC Linux for AXS103 Software Development Platform]]
 * [[Flashing U‐Boot in ARC AXS10x Software Development Platforms (SDP)]]
+
+### Other
+
 * [[Building and Running OpenWRT for ARC]]
 * [[Debugging ARC Linux on Hardware Platforms Using MetaWare Debugger]]
 * [[Debugging ARC Linux on Hardware Platforms Using OpenOCD]]
 * [How to run and debug ARC Linux kernel (with MetaWare Debugger)](How-to-run-ARC-Linux-kernel-and-debug-(with-MetaWare-Debugger)) (revisit)
-* [[Building and Running tflite (Tensorflow Lite) on ARC]] (revisit)
-* [[How to prepare image and build TensorFlow for ARC HSDK]] (revisit)
 
 ## eBPF Subsystem
 
@@ -55,7 +67,6 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 
 * [How to get all dynamic printk messages on boot](How-to-get-all-dynamic-printk-messages-on-boot)
 * [How to enable USB mouse & keyboard in Qt applications](How-to-enable-USB-mouse-&-keyboard-in-Qt-applications)
-* [[Running 3D applications on HSDK]]
 * [[How to build minimalistic kernel image for ARC]]
 * [[ARC low level event logger]]
 * [[Cross compiling perf for ARC]]
@@ -64,9 +75,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [[Manually build Qt4 from sources for ARC]]
 * [[Run uClibc testsuite]]
 * [[Simple Wi Fi client on ARC development boards]]
-* [[DMA test client execution on AXS10x]]
 * [[SPEC2000 on ARC]]
-* [[Statistical profiling with Linux perf on HSDK board]]
 
 ## Archive
 
