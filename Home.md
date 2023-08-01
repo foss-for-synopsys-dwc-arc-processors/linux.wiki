@@ -27,6 +27,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 
 # Running ARC Linux on Various Supported Platforms
 
+* [[Building and Running ARC Linux for HSDK]]
 * [[Building and Running OpenWRT for ARC]]
 * [Getting Started with Linux on ARC AXS103 Software Development Platform (SDP)](Getting-Started-with-Linux-on-ARC-AXS103-Software-Development-Platform-(SDP))
 * [Getting Started with Linux on ARC HSDK Platform](Getting-Started-with-Linux-on-ARC-HSDK)
