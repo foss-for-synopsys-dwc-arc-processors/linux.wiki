@@ -1,7 +1,7 @@
-Cross-compiling eBPF Programs
-=============================
-
 .. contents:: :local:
+
+Preface
+-------
 
 There are several ways of building eBPF applications for Linux. The main and
 most straightforward way consists of these steps:
