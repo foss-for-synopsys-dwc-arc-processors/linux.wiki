@@ -57,3 +57,4 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 
 * [How to quickly get started with Linux for ARC cores with prebuilt components](How-to-quickly-get-started-with-Linux-for-ARC-cores-with-prebuilt-components)
 * [How to build filesystem and kernel images for ARC cores with Buildroot](How-to-build-filesystem-and-kernel-images-for-ARC-cores-with-Buildroot)
+* [[Building native toolchain using ARC toolchain scripts and Crosstool NG]]
