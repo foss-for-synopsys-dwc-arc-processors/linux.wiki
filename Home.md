@@ -60,6 +60,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [[Cross compiling perf for ARC]]
 * [[Dummy wireless access point with bridging]]
 * [[How to build rootfs separately from Linux image for ARC]]
+* [[Manually build Qt4 from sources for ARC]]
 
 # Archive
 
