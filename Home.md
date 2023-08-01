@@ -56,6 +56,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [[ARC low level event logger]]
 * [[Cross compiling perf for ARC]]
 * [[Dummy wireless access point with bridging]]
+* [[How to build rootfs separately from Linux image for ARC]]
 
 # Archive
 
