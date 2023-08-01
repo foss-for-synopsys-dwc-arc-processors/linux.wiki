@@ -66,6 +66,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [[Simple Wi Fi client on ARC development boards]]
 * [[DMA test client execution on AXS10x]]
 * [[SPEC2000 on ARC]]
+* [[Statistical profiling with Linux perf on HSDK board]]
 
 # Archive
 
