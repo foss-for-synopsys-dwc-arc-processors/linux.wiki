@@ -28,9 +28,8 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 # Running ARC Linux on Various Supported Platforms
 
 * [[Building and Running ARC Linux for HSDK]]
+* [[Building and Running ARC Linux for AXS103 Software Development Platform]]
 * [[Building and Running OpenWRT for ARC]]
-* [Getting Started with Linux on ARC AXS103 Software Development Platform (SDP)](Getting-Started-with-Linux-on-ARC-AXS103-Software-Development-Platform-(SDP))
-* [Getting Started with Linux on ARC HSDK Platform](Getting-Started-with-Linux-on-ARC-HSDK)
 * [How to run and debug ARC Linux kernel (with MetaWare Debugger)](How-to-run-ARC-Linux-kernel-and-debug-(with-MetaWare-Debugger))
 
 # Kernel Internals
