@@ -301,6 +301,9 @@ We use `haps_hs5x` configuration file for the Linux kernel - it corresponds to
 a single core (UP) configuration. Here is a corresponding configuration file for Buildroot:
 
 ```shell
+BR2_arcle=y
+BR2_arc32=y
+# BR2_STRIP_strip is not set
 BR2_PACKAGE_HOST_LINUX_HEADERS_CUSTOM_5_16=y
 BR2_ROOTFS_POST_IMAGE_SCRIPT="board/synopsys/arc64/post-image.sh"
 BR2_ROOTFS_POST_SCRIPT_ARGS="$(LINUX_DIR)"
