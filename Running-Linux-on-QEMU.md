@@ -18,13 +18,13 @@ $ qemu-system-arc -M virt -cpu archs -display none -nographic -monitor none -m 2
 > `-M virt,ram_start=0` parameter.
 
 ```
-$ qemu-system-arc -M virt -cpu hs5x -M virt,ram_start=0 -m 2G -display none -nographic -monitor none -kernel loader
+$ qemu-system-arc -M virt,ram_start=0 -cpu hs5x -m 2G -display none -nographic -monitor none -kernel loader
 ```
 
 # Running a Kernel for ARC HS 6x
 
 ```
-$ qemu-system-arc64 -M virt -cpu hs6x -M virt,ram_start=0 -m 2G -display none -nographic -monitor none -kernel loader
+$ qemu-system-arc64 -M virt,ram_start=0 -cpu hs6x -m 2G -display none -nographic -monitor none -kernel loader
 ```
 
 # Networking in QEMU Using a User Level Network Interface
