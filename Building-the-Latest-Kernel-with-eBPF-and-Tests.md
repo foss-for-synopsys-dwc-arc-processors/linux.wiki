@@ -114,6 +114,14 @@ BR2_PACKAGE_ZLIB=y
 BR2_PACKAGE_LIBZLIB=y
 ```
 
+Set these options to build `vmlinux` instead of `uImage`:
+
+```shell
+# BR2_LINUX_KERNEL_UIMAGE=n
+# BR2_ROOTFS_POST_IMAGE_SCRIPT=""
+BR2_LINUX_KERNEL_VMLINUX=y
+```
+
 Configure and build:
 
 ```shell
@@ -126,3 +134,4 @@ Then write `sdcard.img` image to SD-card:
 * On Linux: `sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M`
 * On Windows: use [Balena Etcher](https://etcher.balena.io)
 
+# Building Selftests
