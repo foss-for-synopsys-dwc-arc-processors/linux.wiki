@@ -51,6 +51,7 @@ ARC Licensees and users of ARC-based ICs looking for ARC linux sources should do
 * [[Cross compiling eBPF Programs]]
 * [[Building Linux Image for Working with eBPF in QEMU]]
 * [[Building Clang with eBPF Target for ARC HS Hosts]]
+* [[Building the Latest Kernel with eBPF and Tests]]
 
 ## Kernel Internals
 
