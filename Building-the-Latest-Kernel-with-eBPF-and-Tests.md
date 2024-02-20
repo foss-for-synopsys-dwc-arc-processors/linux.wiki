@@ -114,6 +114,13 @@ BR2_PACKAGE_ZLIB=y
 BR2_PACKAGE_LIBZLIB=y
 ```
 
+Configure and build:
+
+```shell
+make -C .. O=$(pwd) defconfig DEFCONFIG=build/defconfig
+make -j 1 # U-Boot images may be build only with -j 1
+```
+
 # Building the Kernel Separately
 
 ```shell
