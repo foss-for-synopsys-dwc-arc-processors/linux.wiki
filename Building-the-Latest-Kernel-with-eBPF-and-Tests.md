@@ -121,9 +121,8 @@ make -C .. O=$(pwd) defconfig DEFCONFIG=build/defconfig
 make -j 1 # U-Boot images may be build only with -j 1
 ```
 
-# Building the Kernel Separately
+Then write `sdcard.img` image to SD-card:
 
-```shell
-git clone -b shahab-bpf-jit-6 https://github.com/foss-for-synopsys-dwc-arc-processors/linux
-mkdir linu
-```
+* On Linux: `sudo dd if=sdcard.img of=/dev/mmcblk0 bs=1M`
+* On Windows: use [Balena Etcher](https://etcher.balena.io)
+
