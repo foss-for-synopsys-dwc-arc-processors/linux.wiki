@@ -2,7 +2,7 @@
 
 Download, install and add to `PATH` [GCC toolchain for ARC HS3x/4x](https://github.com/foss-for-synopsys-dwc-arc-processors/toolchain/releases/download/arc-2023.09-release/arc_gnu_2023.09_prebuilt_glibc_le_archs_linux_install.tar.bz2).
 
-Clone the latest Buildroot:
+Clone the latest Buildroot. Further configuration will use the latest Pahole (>=1.25) and elfutils (>=0.189) so everything must be built successfully.
 
 ```shell
 git clone https://git.buildroot.net/buildroot
