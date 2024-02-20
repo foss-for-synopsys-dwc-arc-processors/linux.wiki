@@ -145,7 +145,7 @@ mkdir linux/build
 cd linux/build
 ```
 
-Save this minimal configuration file as `defconfig` (note that this configuration file uses `../buildroot/build/images/rootfs.cpio` filesystem image - you must prepare it before building the Linux kernel):
+Save this minimal configuration file as `arch/arc/configs/qemu_hs4x_ebpf_defconfig` (note that this configuration file uses `../buildroot/build/images/rootfs.cpio` filesystem image - you must prepare it before building the Linux kernel):
 
 ```
 # CONFIG_SWAP is not set
