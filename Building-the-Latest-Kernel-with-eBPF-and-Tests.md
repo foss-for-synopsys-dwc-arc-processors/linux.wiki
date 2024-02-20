@@ -329,3 +329,10 @@ CONFIG_SMP=y
 CONFIG_CGROUPS=y
 CONFIG_CGROUP_BPF=y
 ```
+
+Build the kernel and then build selftests:
+
+```shell
+make -C .. O=$(pwd) qemu_hs4x_ebpf_defconfig
+make -C ../tools/testing/selftests/bpf O=$(pwd)
+```
