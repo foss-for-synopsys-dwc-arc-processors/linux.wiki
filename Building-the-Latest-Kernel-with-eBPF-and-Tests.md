@@ -137,7 +137,41 @@ Then write `sdcard.img` image to SD-card:
 
 # Building the Linux Kernel and Selftests Separately
 
-Build and install elfutils for host:
+Build zlib for the target and install to toolchain's sysroot:
+
+```shell
+git clone -b v1.3 https://github.com/madler/zlib
+cd zlib
+CHOST=arc-linux-gnu CFLAGS="-Og -g3 -fPIC" ./configure --prefix=/usr
+make
+make DESTDIR=/tools/gcc-arc-linux-gnu-2023.09/arc-snps-linux-gnu/sysroot LDCONFIG=true install 
+```
+
+Build elfutils for the target and install to toolchain's sysroot:
+
+```shell
+wget https://sourceware.org/elfutils/ftp/0.189/elfutils-0.189.tar.bz2
+tar -xf elfutils-0.189.tar.bz2
+cd elfutils-0.189
+autoreconf -i -f
+CFLAGS="-Og -g3" ./configure \
+    --host=arc-linux-gnu \
+    --target=arc-linux-gnu \
+    --program-prefix=eu- \
+    --disable-libdebuginfod \
+    --disable-debuginfod \
+    --without-bzlib \
+    --without-lzma \
+    --without-zstd \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --localstatedir=/var
+
+make
+make DESTDIR=/tools/gcc-arc-linux-gnu-2023.09/arc-snps-linux-gnu/sysroot install
+```
+
+Build and install elfutils for host and update the environment:
 
 ```shell
 git clone -b elfutils-0.189 https://sourceware.org/git/elfutils.git
@@ -148,18 +182,14 @@ cd build
 ../configure --prefix=/tools/elfutils --enable-maintainer-mode
 make
 make install
-```
 
-Configure the environment:
-
-```shell
 export C_INCLUDE_PATH="/tools/elfutils/include"
 export LIBRARY_PATH="/tools/elfutils/lib"
 export PATH="/tools/elfutils/bin:$PATH"
 export LD_LIBRARY_PATH="/tools/elfutils/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 ```
 
-Build and install Pahole for host:
+Build and install Pahole for host and update the environment:
 
 ```shell
 git clone -b v1.25 https://git.kernel.org/pub/scm/devel/pahole/pahole.git
@@ -175,16 +205,12 @@ cmake -G "Unix Makefiles"                              \
       ..
 
 make install
-```
 
-Configure the environment:
-
-```shell
 export PATH="/tools/pahole/bin:$PATH"
 export LD_LIBRARY_PATH="/tools/pahole/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 ```
 
-Build and install bpftool:
+Build and install bpftool and update the environment:
 
 ```shell
 git clone --recurse-submodules https://github.com/libbpf/bpftool.git
@@ -192,11 +218,7 @@ cd bpftool/src
 make prefix=/tools/bpftool EXTRA_CFLAGS="-I/tools/elfutils/include" \
                            EXTRA_LDFLAGS="-L/tools/elfutils/lib"    \
                            install-bin
-```
 
-Configure the environment:
-
-```shell
 export PATH=/tools/bpftool/sbin/:$PATH
 ```
 
