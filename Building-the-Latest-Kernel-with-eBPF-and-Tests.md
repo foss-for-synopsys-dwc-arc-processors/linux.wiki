@@ -137,6 +137,69 @@ Then write `sdcard.img` image to SD-card:
 
 # Building the Linux Kernel and Selftests Separately
 
+Build and install elfutils for host:
+
+```shell
+git clone -b elfutils-0.189 https://sourceware.org/git/elfutils.git
+cd elfutils
+autoreconf -fi
+mkdir build
+cd build
+../configure --prefix=/tools/elfutils --enable-maintainer-mode
+make
+make install
+```
+
+Configure the environment:
+
+```shell
+export C_INCLUDE_PATH="/tools/elfutils/include"
+export LIBRARY_PATH="/tools/elfutils/lib"
+export PATH="/tools/elfutils/bin:$PATH"
+export LD_LIBRARY_PATH="/tools/elfutils/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+```
+
+Build and install Pahole for host:
+
+```shell
+git clone -b v1.25 https://git.kernel.org/pub/scm/devel/pahole/pahole.git
+mkdir pahole/build
+cd pahole/build
+cmake -G "Unix Makefiles"                              \
+      -D__LIB=lib                                      \
+      -DDWARF_INCLUDE_DIR=/tools/elfutils/include      \
+      -DLIBDW_INCLUDE_DIR=/tools/elfutils/include      \
+      -DDWARF_LIBRARY=/tools/elfutils/lib/libdw.so.1   \
+      -DELF_LIBRARY=/tools/elfutils/lib/libelf.so.1    \
+      -DCMAKE_INSTALL_PREFIX=/tools/pahole             \
+      ..
+
+make install
+```
+
+Configure the environment:
+
+```shell
+export PATH="/tools/pahole/bin:$PATH"
+export LD_LIBRARY_PATH="/tools/pahole/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+```
+
+Build and install bpftool:
+
+```shell
+git clone --recurse-submodules https://github.com/libbpf/bpftool.git
+cd bpftool/src
+make prefix=/tools/bpftool EXTRA_CFLAGS="-I/tools/elfutils/include" \
+                           EXTRA_LDFLAGS="-L/tools/elfutils/lib"    \
+                           install-bin
+```
+
+Configure the environment:
+
+```shell
+export PATH=/tools/bpftool/sbin/:$PATH
+```
+
 Clone the kernel with patches for eBPF tests:
 
 ```shell
