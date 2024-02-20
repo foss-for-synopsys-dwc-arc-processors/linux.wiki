@@ -50,7 +50,7 @@ CONFIG_TIMERLAT_TRACER=y
 CONFIG_FTRACE_SYSCALLS=y
 ```
 
-Create `defconfig` for HSDK:
+Create `defconfig` for HSDK. `BR2_TOOLCHAIN_EXTERNAL_PATH` is empty thus Buildroot will try to find the toolchain in `PATH`. Also we set `BR2_TARGET_ROOTFS_EXT2_SIZE="8000M"` to reserve extra space for filesystem on SD-card.
 
 ```
 BR2_arcle=y
@@ -84,7 +84,7 @@ BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="board/synopsys/hsdk/linux.fragment build
 BR2_LINUX_KERNEL_NEEDS_HOST_PAHOLE=y
 BR2_TARGET_ROOTFS_EXT2=y
 BR2_TARGET_ROOTFS_EXT2_4=y
-BR2_TARGET_ROOTFS_EXT2_SIZE="12000M"
+BR2_TARGET_ROOTFS_EXT2_SIZE="8000M"
 # BR2_TARGET_ROOTFS_TAR is not set
 BR2_TARGET_UBOOT=y
 BR2_TARGET_UBOOT_BUILD_SYSTEM_KCONFIG=y
